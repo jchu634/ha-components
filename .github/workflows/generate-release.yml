@@ -1,0 +1,60 @@
+name: Dated Release
+
+# Creates a dated release (YYYY.MM.DD) when the default branch has commits
+# that are not yet in the latest release. Old releases remain as rollback points.
+
+on:
+    schedule:
+        - cron: "0 2 * * *" # daily at 02:00 UTC
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: dated-release
+    cancel-in-progress: false
+
+jobs:
+    release:
+        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - name: Create release if there are unreleased commits
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  set -euo pipefail
+
+                  last_tag=$(gh release list --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName // empty')
+
+                  if [ -n "$last_tag" ]; then
+                    unreleased=$(git rev-list --count "$last_tag..HEAD")
+                    if [ "$unreleased" -eq 0 ]; then
+                      echo "No commits since $last_tag, skipping release."
+                      exit 0
+                    fi
+                    echo "$unreleased commit(s) since $last_tag."
+                  fi
+
+                  # Append a counter if a release was already made today (e.g. manual re-run).
+                  tag=$(date -u +'%Y.%m.%d')
+                  n=1
+                  while git rev-parse -q --verify "refs/tags/$tag" >/dev/null; do
+                    tag="$(date -u +'%Y.%m.%d').$n"
+                    n=$((n + 1))
+                  done
+
+                  args=(--target "$GITHUB_SHA" --title "$tag" --generate-notes --latest)
+                  if [ -n "$last_tag" ]; then
+                    args+=(--notes-start-tag "$last_tag")
+                  fi
+
+                  gh release create "$tag" "${args[@]}"
+                  echo "Created release $tag" >> "$GITHUB_STEP_SUMMARY"
