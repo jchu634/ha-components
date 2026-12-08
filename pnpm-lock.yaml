@@ -131,7 +131,7 @@ importers:
         specifier: ^5.9.2
         version: 5.9.3
       wrangler:
-        specifier: ^4.41.0
+        specifier: ^4.171.1
         version: 4.171.1(@types/node@24.3.0)
       ws:
         specifier: ^8.18.3
