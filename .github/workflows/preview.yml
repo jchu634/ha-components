@@ -3,6 +3,8 @@ name: Worker Preview
 on:
     pull_request:
         types: [opened, synchronize, reopened, closed]
+        paths-ignore:
+            - "**/README.md"
 
 permissions:
     contents: read
@@ -74,12 +76,19 @@ jobs:
                       ].filter(Boolean);
                       const body = lines.join("\n");
 
-                      const { data: comments } = await github.rest.issues.listComments({
-                          owner: context.repo.owner,
-                          repo: context.repo.repo,
-                          issue_number: context.issue.number,
-                      });
-                      const existing = comments.find((c) => c.body?.includes(marker));
+                      let existing;
+                      for await (const { data: comments } of github.paginate.iterator(
+                          github.rest.issues.listComments,
+                          {
+                              owner: context.repo.owner,
+                              repo: context.repo.repo,
+                              issue_number: context.issue.number,
+                              per_page: 100,
+                          },
+                      )) {
+                          existing = comments.find((c) => c.body?.includes(marker));
+                          if (existing) break;
+                      }
                       if (existing) {
                           await github.rest.issues.updateComment({
                               owner: context.repo.owner,
