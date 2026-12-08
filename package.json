@@ -2,8 +2,9 @@
   "name": "ha-components",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@11.16.0",
   "scripts": {
-    "build": "npm install && shadcn build && next build",
+    "build": "pnpm install && shadcn build && next build",
     "dev": "next dev --turbo",
     "start": "next start",
     "generate:entities": "tsx scripts/generate_entities.ts",
