@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
 import * as SliderPrimitive from "@radix-ui/react-slider";
+import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -36,7 +36,7 @@ function Slider({
                 "relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
                 className,
             )}
-            style={{ ["--slider-width" as any]: typeof size === "number" ? `${size}px` : size }}
+            style={{ "--slider-width": typeof size === "number" ? `${size}px` : size } as React.CSSProperties}
             {...props}
         >
             <SliderPrimitive.Track
@@ -62,6 +62,7 @@ function Slider({
             {Array.from({ length: _values.length }, (_, index) => (
                 <SliderPrimitive.Thumb
                     data-slot="slider-thumb"
+                    // biome-ignore lint/suspicious/noArrayIndexKey: Slider thumbs are positional
                     key={index}
                     className={cn(
                         "block shrink-0 bg-indigo-950 shadow-sm",

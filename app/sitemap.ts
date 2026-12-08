@@ -9,7 +9,7 @@ async function getRegistryEntries() {
         const res = await fetch(`${BASE_URL}/r/registry.json`);
         const registry = await res.json();
 
-        const items: any[] = registry.items || [];
+        const items: { name: string }[] = registry.items || [];
 
         return items.map((item) => ({
             url: `${BASE_URL}/r/${item.name}`,

@@ -1,30 +1,29 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { Icon } from "@mdi/react";
 import {
-    mdiWeatherNight,
+    mdiAlertCircleCheckOutline,
     mdiWeatherCloudy,
     mdiWeatherFog,
-    mdiWeatherLightningRainy,
     mdiWeatherHail,
     mdiWeatherLightning,
-    mdiWeatherPouring,
-    mdiWeatherSunny,
-    mdiWeatherRainy,
+    mdiWeatherLightningRainy,
+    mdiWeatherNight,
     mdiWeatherPartlyCloudy,
-    mdiWeatherSnowyRainy,
+    mdiWeatherPouring,
+    mdiWeatherRainy,
     mdiWeatherSnowy,
+    mdiWeatherSnowyRainy,
+    mdiWeatherSunny,
     mdiWeatherWindy,
     mdiWeatherWindyVariant,
-    mdiAlertCircleCheckOutline,
 } from "@mdi/js";
+import { Icon } from "@mdi/react";
 import { RefreshCcwIcon } from "lucide-react";
-
-import type { EntityId } from "@/types/entity-types";
+import { type ComponentProps, type Dispatch, type SetStateAction, useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { haWebSocket } from "@/lib/haWebsocket";
 import { cn } from "@/lib/utils";
+import type { EntityId } from "@/types/entity-types";
 
 export type OptionalWeatherFeatures = "rain_chance" | "temperature" | "wind_speed" | "humidity";
 export interface WeatherProps {
@@ -59,14 +58,32 @@ export interface WeatherProps {
 
 // ---------- Utility Functions ----------
 
-function fetchForecast(setForecasts: React.Dispatch<React.SetStateAction<any>>, entity: string, forecastType: string) {
+interface WeatherForecastItem {
+    datetime: string;
+    condition: string;
+    humidity?: number;
+    precipitation_probability?: number;
+    temperature?: number;
+    templow?: number;
+    wind_speed?: number;
+}
+
+interface WeatherForecastResponse {
+    response?: Record<string, { forecast?: WeatherForecastItem[] }>;
+}
+
+function fetchForecast(
+    setForecasts: Dispatch<SetStateAction<WeatherForecastItem[] | null>>,
+    entity: string,
+    forecastType: string,
+) {
     haWebSocket
-        .callServiceWithResponse("weather", "get_forecasts", {
+        .callServiceWithResponse<WeatherForecastResponse>("weather", "get_forecasts", {
             entity_id: entity,
             type: forecastType,
         })
         .then((response) => {
-            setForecasts(response?.response?.[entity]?.forecast);
+            setForecasts(response?.response?.[entity]?.forecast ?? null);
             console.log("Response: ", response);
         })
         .catch((error) => {
@@ -74,7 +91,7 @@ function fetchForecast(setForecasts: React.Dispatch<React.SetStateAction<any>>, 
         });
 }
 
-function WeatherIcon({ condition, ...props }: any) {
+function WeatherIcon({ condition, ...props }: { condition: string } & Omit<ComponentProps<typeof Icon>, "path">) {
     switch (condition) {
         case "clear-night":
             return <Icon path={mdiWeatherNight} {...props} />;
@@ -116,7 +133,7 @@ export function Weather({
     maximumForecastShown = 7,
     OptionalFeatures,
 }: WeatherProps) {
-    const [forecasts, setForecasts] = useState<any[] | null>(null);
+    const [forecasts, setForecasts] = useState<WeatherForecastItem[] | null>(null);
 
     useEffect(() => {
         // Fetch on mount
@@ -190,25 +207,25 @@ export function Weather({
 
             {forecasts && (
                 <div className="bg-accent flex rounded-lg p-2">
-                    {forecasts.map((forecast: any, index: number) => {
+                    {forecasts.map((forecast, index) => {
                         if (index === 0 || index > maximumForecastShown) return null;
                         return (
                             <div
-                                key={index}
+                                key={forecast.datetime}
                                 className={cn(
                                     "flex flex-col items-center",
                                     forecastType === "daily" && "w-10", // e.g. slightly wider for daily
                                     forecastType === "hourly" && "w-20", // narrower for hourly
                                 )}
                             >
-                                {forecastType == "daily" && (
+                                {forecastType === "daily" && (
                                     <p>
                                         {Intl.DateTimeFormat("en-US", { weekday: "short" }).format(
                                             new Date(forecast.datetime),
                                         )}
                                     </p>
                                 )}
-                                {forecastType == "hourly" && (
+                                {forecastType === "hourly" && (
                                     <p>
                                         {new Intl.DateTimeFormat("en-US", {
                                             hour: "2-digit",
