@@ -1,0 +1,136 @@
+name: Worker Preview
+
+on:
+    pull_request:
+        types: [opened, synchronize, reopened, closed]
+        paths-ignore:
+            - "**/README.md"
+
+permissions:
+    contents: read
+    pull-requests: write
+
+concurrency:
+    group: preview-${{ github.event.pull_request.number }}
+    cancel-in-progress: ${{ github.event.action != 'closed' }}
+
+jobs:
+    deploy-preview:
+        if: >-
+            github.event.action != 'closed' &&
+            github.event.pull_request.head.repo.full_name == github.repository &&
+            contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association)
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Set up pnpm
+              uses: pnpm/action-setup@v4
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: pnpm
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Build registry and OpenNext bundle
+              run: pnpm registry:build && pnpm exec opennextjs-cloudflare build
+
+            - name: Deploy Worker Preview
+              id: preview
+              env:
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+              run: |
+                  pnpm exec wrangler preview --name "pr-${{ github.event.pull_request.number }}" --json | tee preview-output.txt
+                  node -e '
+                    const fs = require("fs");
+                    const text = fs.readFileSync("preview-output.txt", "utf8");
+                    const match = text.match(/^\{\s*\n[\s\S]*\n\}$/m);
+                    if (!match) throw new Error("Could not find JSON output from wrangler preview");
+                    const data = JSON.parse(match[0]);
+                    const previewUrl = data.preview?.urls?.[0] ?? "";
+                    const deploymentUrl = data.deployment?.urls?.[0] ?? "";
+                    fs.appendFileSync(process.env.GITHUB_OUTPUT, `preview_url=${previewUrl}\ndeployment_url=${deploymentUrl}\n`);
+                  '
+
+            - name: Comment Preview URL on PR
+              uses: actions/github-script@v7
+              with:
+                  script: |
+                      const marker = "<!-- cloudflare-worker-preview -->";
+                      const previewUrl = "${{ steps.preview.outputs.preview_url }}";
+                      const deploymentUrl = "${{ steps.preview.outputs.deployment_url }}";
+                      const lines = [
+                          marker,
+                          "### Cloudflare Worker Preview",
+                          "",
+                          previewUrl ? `- **Preview URL:** ${previewUrl}` : null,
+                          deploymentUrl ? `- **Deployment URL:** ${deploymentUrl}` : null,
+                          `- **Commit:** \`${context.payload.pull_request.head.sha.slice(0, 7)}\``,
+                      ].filter(Boolean);
+                      const body = lines.join("\n");
+
+                      let existing;
+                      for await (const { data: comments } of github.paginate.iterator(
+                          github.rest.issues.listComments,
+                          {
+                              owner: context.repo.owner,
+                              repo: context.repo.repo,
+                              issue_number: context.issue.number,
+                              per_page: 100,
+                          },
+                      )) {
+                          existing = comments.find((c) => c.body?.includes(marker));
+                          if (existing) break;
+                      }
+                      if (existing) {
+                          await github.rest.issues.updateComment({
+                              owner: context.repo.owner,
+                              repo: context.repo.repo,
+                              comment_id: existing.id,
+                              body,
+                          });
+                      } else {
+                          await github.rest.issues.createComment({
+                              owner: context.repo.owner,
+                              repo: context.repo.repo,
+                              issue_number: context.issue.number,
+                              body,
+                          });
+                      }
+
+    delete-preview:
+        if: >-
+            github.event.action == 'closed' &&
+            github.event.pull_request.head.repo.full_name == github.repository &&
+            contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association)
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Set up pnpm
+              uses: pnpm/action-setup@v4
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: pnpm
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Delete Worker Preview
+              continue-on-error: true
+              env:
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+              run: pnpm exec wrangler preview delete --name "pr-${{ github.event.pull_request.number }}" --skip-confirmation
