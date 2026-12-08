@@ -1,6 +1,6 @@
-import { lexend, funnel } from "@/lib/fonts";
-import { cn } from "@/lib/utils";
+import { funnel, lexend } from "@/lib/fonts";
 import { LogoBordered } from "@/lib/svg";
+import { cn } from "@/lib/utils";
 
 export default function OGPage() {
     return (

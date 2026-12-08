@@ -1,17 +1,17 @@
-    {
-        "root": true,
-        "pages": [
-            "---Introduction---",
-            "index",
-            "[Showcase](/docs/showcase)",
-            "...(root)",
-            "---Setup---",
-            "...installation",
-            "---Advanced---",
-            "...advanced",
-            "---Components---",
-            "...components",
-            "---Misc---",
-            "...misc"
-        ]
-    }
+{
+    "root": true,
+    "pages": [
+        "---Introduction---",
+        "index",
+        "[Showcase](/docs/showcase)",
+        "...(root)",
+        "---Setup---",
+        "...installation",
+        "---Advanced---",
+        "...advanced",
+        "---Components---",
+        "...components",
+        "---Misc---",
+        "...misc"
+    ]
+}

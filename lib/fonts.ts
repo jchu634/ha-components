@@ -1,4 +1,4 @@
-import { Lexend_Deca, Funnel_Display } from "next/font/google";
+import { Funnel_Display, Lexend_Deca } from "next/font/google";
 
 export const lexend = Lexend_Deca({
     subsets: ["latin"],

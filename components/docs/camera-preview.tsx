@@ -1,12 +1,12 @@
 "use client";
 
 import {
-    MediaController,
     MediaControlBar,
-    MediaPlayButton,
-    MediaMuteButton,
-    MediaVolumeRange,
+    MediaController,
     MediaFullscreenButton,
+    MediaMuteButton,
+    MediaPlayButton,
+    MediaVolumeRange,
 } from "media-chrome/react";
 import { StatusIndicator } from "@/components/ha-ui/ui/status-indicator";
 

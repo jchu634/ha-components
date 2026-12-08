@@ -1,6 +1,6 @@
-import { defineDocs } from "fumadocs-mdx/macro";
 import { loader } from "fumadocs-core/source";
 import { metaSchema, pageSchema } from "fumadocs-core/source/schema";
+import { defineDocs } from "fumadocs-mdx/macro";
 import { z } from "zod";
 
 export const docs = defineDocs({

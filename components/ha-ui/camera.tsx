@@ -1,19 +1,19 @@
 "use client";
-import { useEffect, useRef } from "react";
 import {
-    MediaController,
     MediaControlBar,
-    MediaVolumeRange,
-    MediaPlayButton,
-    MediaMuteButton,
+    MediaController,
     MediaFullscreenButton,
+    MediaMuteButton,
+    MediaPlayButton,
+    MediaVolumeRange,
 } from "media-chrome/react";
-import { ENV } from "@/lib/haAuth";
-import { useWebRTC, type WebRTCConnection } from "@/lib/video-rtc";
-import { StatusIndicator } from "@/components/ha-ui/ui/status-indicator";
+import { useEffect, useRef } from "react";
 import { RetryButton } from "@/components/ha-ui/ui/retry-button";
-import type { EntityId } from "@/types/entity-types";
+import { StatusIndicator } from "@/components/ha-ui/ui/status-indicator";
+import { ENV } from "@/lib/haAuth";
 import { cn } from "@/lib/utils";
+import { useWebRTC, type WebRTCConnection } from "@/lib/video-rtc";
+import type { EntityId } from "@/types/entity-types";
 
 type AspectRatio = "1/1" | "4/3" | "16/9";
 

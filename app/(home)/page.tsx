@@ -1,16 +1,15 @@
 "use client";
 
-import Link from "next/link";
-import { lexend, funnel } from "@/lib/fonts";
-import { cn } from "@/lib/utils";
-import { Logo } from "@/lib/svg";
-import { Button } from "@/components/ui/button";
 import { ArrowRight, Code2, Palette, Zap } from "lucide-react";
-import { GHLogoDarkIcon, GHLogoIcon } from "@/lib/svg";
+import Link from "next/link";
 import CameraPreview from "@/components/docs/camera-preview";
 import LightPreview from "@/components/docs/light-preview";
 import TogglePreview from "@/components/docs/toggle-preview";
 import ThemeToggle from "@/components/theme-toggle";
+import { Button } from "@/components/ui/button";
+import { funnel, lexend } from "@/lib/fonts";
+import { GHLogoDarkIcon, GHLogoIcon, Logo } from "@/lib/svg";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
     return (
