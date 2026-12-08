@@ -1,11 +1,19 @@
-import { refreshAccessToken, clearTokens, login, getTimeToExpiryMs, ENV } from "@/lib/haAuth";
+import { clearTokens, ENV, getTimeToExpiryMs, login, refreshAccessToken } from "@/lib/haAuth";
+
+export interface HAEntityState {
+    entity_id: string;
+    state: string;
+    attributes: Record<string, unknown>;
+}
+
+type StateListener<T = HAEntityState> = (state: T) => void;
 
 class HAWebSocket {
     private ws: WebSocket | null = null;
     private msgId = 1;
     private refreshTimer: number | null = null;
 
-    private stateListeners: Map<string, ((state: any) => void)[]> = new Map();
+    private stateListeners: Map<string, StateListener<never>[]> = new Map();
 
     async connect(baseUrl: string, token: string, useProxy: boolean = false): Promise<void> {
         return new Promise((resolve, reject) => {
@@ -84,7 +92,7 @@ class HAWebSocket {
                 const newToken = newTokens.access_token;
                 console.log("[HA WS] Proactive refresh OK; reconnecting WS");
                 await this.reconnect(baseUrl, newToken, useProxy);
-            } catch (e) {
+            } catch {
                 console.warn("[HA WS] Proactive refresh failed; restarting auth");
                 clearTokens();
                 login();
@@ -112,7 +120,7 @@ class HAWebSocket {
         this.clearRefreshTimer();
     }
 
-    getState(entityId: string): Promise<any> {
+    getState<T = HAEntityState>(entityId: string): Promise<T | null> {
         return new Promise((resolve, reject) => {
             const id = ++this.msgId;
             const TIMEOUT_MS = 10000;
@@ -135,8 +143,8 @@ class HAWebSocket {
                     clearTimeout(timeoutId);
                     this.ws?.removeEventListener("message", handleMessage);
                     if (msg.success && Array.isArray(msg.result)) {
-                        const entity = msg.result.find((e: any) => e.entity_id === entityId);
-                        resolve(entity);
+                        const entity = msg.result.find((e: HAEntityState) => e.entity_id === entityId) ?? null;
+                        resolve(entity as T | null);
                     } else {
                         resolve(null);
                     }
@@ -154,24 +162,28 @@ class HAWebSocket {
         });
     }
 
-    addStateListener(entityId: string, cb: (newState: any) => void) {
+    addStateListener<T = HAEntityState>(entityId: string, cb: StateListener<T>) {
         const listeners = this.stateListeners.get(entityId) || [];
-        listeners.push(cb);
+        listeners.push(cb as StateListener<never>);
         this.stateListeners.set(entityId, listeners);
     }
 
-    removeStateListener(entityId: string, cb: (newState: any) => void) {
+    removeStateListener<T = HAEntityState>(entityId: string, cb: StateListener<T>) {
         let listeners = this.stateListeners.get(entityId) || [];
-        listeners = listeners.filter((fn) => fn !== cb);
+        listeners = listeners.filter((fn) => fn !== (cb as StateListener<never>));
         this.stateListeners.set(entityId, listeners);
     }
 
-    private notifyStateListeners(entityId: string, newState: any) {
+    private notifyStateListeners(entityId: string, newState: HAEntityState) {
         const listeners = this.stateListeners.get(entityId);
-        if (listeners) listeners.forEach((fn) => fn(newState));
+        if (listeners) {
+            for (const fn of listeners) {
+                (fn as StateListener<HAEntityState>)(newState);
+            }
+        }
     }
 
-    callService(domain: string, service: string, serviceData: any) {
+    callService(domain: string, service: string, serviceData: Record<string, unknown>) {
         const id = ++this.msgId;
         this.ws?.send(
             JSON.stringify({
@@ -183,7 +195,11 @@ class HAWebSocket {
             }),
         );
     }
-    callServiceWithResponse(domain: string, service: string, serviceData: Record<string, any> = {}): Promise<any> {
+    callServiceWithResponse<T = unknown>(
+        domain: string,
+        service: string,
+        serviceData: Record<string, unknown> = {},
+    ): Promise<T> {
         return new Promise((resolve, reject) => {
             const id = ++this.msgId;
 
@@ -215,7 +231,7 @@ class HAWebSocket {
             );
         });
     }
-    fireEvent(eventType: string, eventData: Record<string, any> = {}): Promise<void> {
+    fireEvent(eventType: string, eventData: Record<string, unknown> = {}): Promise<void> {
         return new Promise((resolve, reject) => {
             const id = ++this.msgId;
 

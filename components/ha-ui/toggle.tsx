@@ -1,8 +1,8 @@
 "use client";
-import type { EntityId } from "@/types/entity-types";
 import { useEffect, useState } from "react";
 import { Switch } from "@/components/ha-ui/ui/switch";
 import { haWebSocket } from "@/lib/haWebsocket";
+import type { EntityId } from "@/types/entity-types";
 
 type ToggleProps = React.ComponentProps<typeof Switch> & {
     /**
@@ -29,7 +29,7 @@ export function Toggle({
             }
         });
         // Subscribe to state updates
-        const handler = (newState: any) => {
+        const handler = (newState: { state: string }) => {
             setMonitoredState(newState.state === "on");
         };
         haWebSocket.addStateListener(entity, handler);

@@ -1,8 +1,8 @@
 "use client";
 import CameraPreview from "@/components/docs/camera-preview";
-import TriggerPreview from "@/components/docs/trigger-preview";
 import LightPreview from "@/components/docs/light-preview";
 import TogglePreview from "@/components/docs/toggle-preview";
+import TriggerPreview from "@/components/docs/trigger-preview";
 import WeatherPreview from "@/components/docs/weather-preview";
 
 export default function Home() {

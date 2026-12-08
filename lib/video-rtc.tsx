@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type ConnectionStatus = "connecting" | "connected" | "disconnected" | "error";
 
@@ -85,6 +85,7 @@ export function useWebRTC({
     const optionsRef = useRef({ enabled, autoReconnect, maxReconnectAttempts, retryDelay });
     const mediaStreamRef = useRef<MediaStream | null>(null);
     const reconnectAttemptsRef = useRef(0);
+    const connectRef = useRef<() => Promise<void>>(null);
 
     // Update options ref when they change
     useEffect(() => {
@@ -99,7 +100,67 @@ export function useWebRTC({
         reconnectAttemptsRef.current = reconnectAttempts;
     }, [reconnectAttempts]);
 
-    const connect = async () => {
+    const cleanup = useCallback(() => {
+        if (wsRef.current) {
+            try {
+                wsRef.current.close();
+            } catch {
+                // ignore
+            }
+            wsRef.current = null;
+        }
+        if (pcRef.current) {
+            try {
+                pcRef.current.close();
+            } catch {
+                // ignore
+            }
+            pcRef.current = null;
+        }
+        if (reconnectTimerRef.current) {
+            clearTimeout(reconnectTimerRef.current);
+            reconnectTimerRef.current = null;
+        }
+        if (mediaStreamRef.current) {
+            for (const track of mediaStreamRef.current.getTracks()) {
+                track.stop();
+            }
+            setMediaStream(null);
+        }
+    }, []);
+
+    const handleDisconnect = useCallback(
+        (reason: string) => {
+            const opts = optionsRef.current;
+            cleanup();
+
+            if (opts.autoReconnect && reconnectAttemptsRef.current < opts.maxReconnectAttempts) {
+                setStatus("disconnected");
+                setError(new Error(reason));
+
+                reconnectTimerRef.current = window.setTimeout(() => {
+                    setReconnectAttempts((prev) => prev + 1);
+                    connectRef.current?.();
+                }, opts.retryDelay);
+            } else {
+                setStatus("error");
+                setError(new Error(reason));
+            }
+        },
+        [cleanup],
+    );
+
+    const handleError = useCallback(
+        (err: Error) => {
+            console.error("[useWebRTC] Error:", err);
+            cleanup();
+            setStatus("error");
+            setError(err);
+        },
+        [cleanup],
+    );
+
+    const connect = useCallback(async () => {
         const opts = optionsRef.current;
         if (!opts.enabled || isConnectingRef.current) return;
         isConnectingRef.current = true;
@@ -187,59 +248,11 @@ export function useWebRTC({
         } finally {
             isConnectingRef.current = false;
         }
-    };
+    }, [wsSrc, proxy, media, handleDisconnect, handleError]);
 
-    const handleDisconnect = (reason: string) => {
-        const opts = optionsRef.current;
-        cleanup();
-
-        if (opts.autoReconnect && reconnectAttemptsRef.current < opts.maxReconnectAttempts) {
-            setStatus("disconnected");
-            setError(new Error(reason));
-
-            reconnectTimerRef.current = window.setTimeout(() => {
-                setReconnectAttempts((prev) => prev + 1);
-                connect();
-            }, opts.retryDelay);
-        } else {
-            setStatus("error");
-            setError(new Error(reason));
-        }
-    };
-
-    const handleError = (err: Error) => {
-        console.error("[useWebRTC] Error:", err);
-        cleanup();
-        setStatus("error");
-        setError(err);
-    };
-
-    const cleanup = () => {
-        if (wsRef.current) {
-            try {
-                wsRef.current.close();
-            } catch {
-                // ignore
-            }
-            wsRef.current = null;
-        }
-        if (pcRef.current) {
-            try {
-                pcRef.current.close();
-            } catch {
-                // ignore
-            }
-            pcRef.current = null;
-        }
-        if (reconnectTimerRef.current) {
-            clearTimeout(reconnectTimerRef.current);
-            reconnectTimerRef.current = null;
-        }
-        if (mediaStreamRef.current) {
-            mediaStreamRef.current.getTracks().forEach((track) => track.stop());
-            setMediaStream(null);
-        }
-    };
+    useEffect(() => {
+        connectRef.current = connect;
+    }, [connect]);
 
     const retry = () => {
         if (reconnectTimerRef.current) {
@@ -260,7 +273,7 @@ export function useWebRTC({
         return () => {
             cleanup();
         };
-    }, [enabled, wsSrc, proxy, media]);
+    }, [enabled, connect, cleanup]);
 
     return {
         status,

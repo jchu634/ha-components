@@ -1,7 +1,7 @@
-import WebSocket from "ws";
-import * as fs from "fs";
+import * as fs from "node:fs";
+import { createRequire } from "node:module";
 import dotenv from "dotenv";
-import { createRequire } from "module";
+import WebSocket from "ws";
 
 // ---------- Env Variable Fetch + Validation ----------
 dotenv.config();

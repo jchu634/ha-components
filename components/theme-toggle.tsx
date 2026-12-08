@@ -1,17 +1,16 @@
-import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
 import { motion } from "motion/react";
+import { useTheme } from "next-themes";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export default function ThemeToggle({ className, ...props }: any) {
+export default function ThemeToggle({ className, ...props }: React.ComponentProps<typeof Button>) {
     const { theme, setTheme } = useTheme();
 
     return (
         <motion.div whileTap={{ scale: 1.05 }} whileHover={{ scale: 1.05 }}>
             <Button
-                onClick={() => setTheme(theme == "dark" ? "theme-light" : "dark")}
+                onClick={() => setTheme(theme === "dark" ? "theme-light" : "dark")}
                 className={`group ${className ?? ""}`}
                 {...props}
             >

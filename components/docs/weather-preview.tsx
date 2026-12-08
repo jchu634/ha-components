@@ -1,27 +1,28 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import Icon from "@mdi/react";
 import {
-    mdiWeatherNight,
+    mdiAlertCircleCheckOutline,
     mdiWeatherCloudy,
     mdiWeatherFog,
-    mdiWeatherLightningRainy,
     mdiWeatherHail,
     mdiWeatherLightning,
-    mdiWeatherPouring,
-    mdiWeatherSunny,
-    mdiWeatherRainy,
+    mdiWeatherLightningRainy,
+    mdiWeatherNight,
     mdiWeatherPartlyCloudy,
-    mdiWeatherSnowyRainy,
+    mdiWeatherPouring,
+    mdiWeatherRainy,
     mdiWeatherSnowy,
+    mdiWeatherSnowyRainy,
+    mdiWeatherSunny,
     mdiWeatherWindy,
     mdiWeatherWindyVariant,
-    mdiAlertCircleCheckOutline,
 } from "@mdi/js";
+import Icon from "@mdi/react";
 import { RefreshCcwIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 import { cn } from "@/lib/utils";
+
 type OptionalWeatherFeatures = "rain_chance" | "temperature" | "wind_speed" | "humidity";
 
 interface WeatherProps {
@@ -37,7 +38,7 @@ interface WeatherProps {
 }
 
 // ---------- Utility Functions ----------
-function WeatherIcon({ condition, ...props }: any) {
+function WeatherIcon({ condition, ...props }: { condition: string } & Omit<React.ComponentProps<typeof Icon>, "path">) {
     switch (condition) {
         case "clear-night":
             return <Icon path={mdiWeatherNight} {...props} />;
@@ -207,7 +208,7 @@ export default function WeatherPreview({
 
             {forecasts && (
                 <div className="bg-accent flex rounded-lg p-2">
-                    {forecasts.map((forecast: any, index: number) => {
+                    {forecasts.map((forecast, index: number) => {
                         if (index === 0 || index > maximumForecastShown) return null;
                         // clone the base date object
                         const displayDate = new Date(now);
@@ -222,17 +223,17 @@ export default function WeatherPreview({
 
                         return (
                             <div
-                                key={index}
+                                key={displayDate.toISOString()}
                                 className={cn(
                                     "flex flex-col items-center",
                                     forecastType === "daily" && "w-10", // e.g. slightly wider for daily
                                     forecastType === "hourly" && "w-20", // narrower for hourly
                                 )}
                             >
-                                {forecastType == "daily" && (
+                                {forecastType === "daily" && (
                                     <p>{Intl.DateTimeFormat("en-US", { weekday: "short" }).format(displayDate)}</p>
                                 )}
-                                {forecastType == "hourly" && (
+                                {forecastType === "hourly" && (
                                     <p>
                                         {Intl.DateTimeFormat("en-US", {
                                             hour: "2-digit",

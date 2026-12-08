@@ -1,7 +1,3 @@
-    {
-        "pages": [
-            "installation",
-            "auth",
-            "deployment"
-        ]
-    }
+{
+    "pages": ["installation", "auth", "deployment"]
+}

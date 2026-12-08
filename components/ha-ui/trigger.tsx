@@ -1,7 +1,7 @@
 "use client";
-import type { EntityId } from "@/types/entity-types";
 import { Button } from "@/components/ui/button";
 import { haWebSocket } from "@/lib/haWebsocket";
+import type { EntityId } from "@/types/entity-types";
 
 type TriggerProps = React.ComponentProps<typeof Button> & {
     /**
