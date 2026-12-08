@@ -1,15 +1,14 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef } from "react";
+import { PaintbrushVerticalIcon, PowerIcon, SettingsIcon, ThermometerIcon, XIcon } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { RgbColorPicker } from "react-colorful";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ha-ui/ui/accordion";
+import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ha-ui/ui/popover";
 import { Slider } from "@/components/ha-ui/ui/slider";
 import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ha-ui/ui/accordion";
-import { RgbColorPicker } from "react-colorful";
-import { PowerIcon, SettingsIcon, ThermometerIcon, PaintbrushVerticalIcon, XIcon } from "lucide-react";
-import { Popover, PopoverTrigger, PopoverContent, PopoverClose } from "@/components/ha-ui/ui/popover";
-
-import type { EntityId } from "@/types/entity-types";
 import { haWebSocket } from "@/lib/haWebsocket";
+import type { EntityId } from "@/types/entity-types";
 
 export type LightVariants = "Default" | "Accordion" | "Popup" | "SeperatePopups";
 
@@ -48,7 +47,7 @@ interface LightVariantProps {
 }
 
 // ---------- Utility Functions ----------
-function throttle<F extends (...args: any[]) => void>(fn: F, limit: number) {
+function throttle<F extends (...args: never[]) => void>(fn: F, limit: number) {
     let inThrottle = false;
     let lastArgs: Parameters<F> | null = null;
     return (...args: Parameters<F>) => {
@@ -72,15 +71,17 @@ function throttle<F extends (...args: any[]) => void>(fn: F, limit: number) {
 // Valid for ~1000K - 40000K
 function kelvinToRGB(kelvin: number): [number, number, number] {
     const temperature = kelvin / 100;
-    let red, green, blue;
+    let red: number;
+    let green: number;
+    let blue: number;
 
     if (temperature <= 66) {
         red = 255;
         green = 99.4708025861 * Math.log(temperature) - 161.1195681661;
         blue = temperature <= 19 ? 0 : 138.5177312231 * Math.log(temperature - 10) - 305.0447927307;
     } else {
-        red = 329.698727446 * Math.pow(temperature - 60, -0.1332047592);
-        green = 288.1221695283 * Math.pow(temperature - 60, -0.0755148492);
+        red = 329.698727446 * (temperature - 60) ** -0.1332047592;
+        green = 288.1221695283 * (temperature - 60) ** -0.0755148492;
         blue = 255;
     }
 
@@ -281,7 +282,7 @@ function HiddenAccordionVariant(props: LightVariantProps) {
                                                     : "w-full"
                                             }
                                         >
-                                            Switch to {props.activeMode == "color_temp" ? "RGB" : "Temperature"}
+                                            Switch to {props.activeMode === "color_temp" ? "RGB" : "Temperature"}
                                         </Button>
                                     )}
                             </div>
@@ -396,7 +397,7 @@ function PopupVariant(props: LightVariantProps) {
                                                     : ""
                                             }
                                         >
-                                            Switch to {props.activeMode == "color_temp" ? "RGB" : "Temperature"}
+                                            Switch to {props.activeMode === "color_temp" ? "RGB" : "Temperature"}
                                         </Button>
                                     )}
                             </div>
@@ -561,6 +562,21 @@ function SeperatePopupVariant(props: LightVariantProps) {
     );
 }
 
+interface LightEntityAttributes {
+    brightness?: number | null;
+    color_temp_kelvin?: number | null;
+    rgb_color?: [number, number, number] | null;
+    color_mode?: string | null;
+    supported_color_modes?: string[];
+    min_color_temp_kelvin?: number;
+    max_color_temp_kelvin?: number;
+}
+
+interface LightEntityState {
+    state: string;
+    attributes?: LightEntityAttributes;
+}
+
 export function Light({ entity, overrideSupportColorRGB = false, variant = "Default" }: LightProps) {
     const [brightness, setBrightness] = useState(128);
     const [colorTempK, setColorTempK] = useState<number | null>(null);
@@ -618,7 +634,7 @@ export function Light({ entity, overrideSupportColorRGB = false, variant = "Defa
 
     useEffect(() => {
         // Load Initial State
-        haWebSocket.getState(entity).then((data) => {
+        haWebSocket.getState<LightEntityState>(entity).then((data) => {
             if (data) {
                 const { attributes } = data;
                 setState(data.state);
@@ -631,7 +647,7 @@ export function Light({ entity, overrideSupportColorRGB = false, variant = "Defa
                 if (
                     attributes?.rgb_color !== undefined &&
                     attributes?.rgb_color !== null &&
-                    activeMode !== "color_temp"
+                    attributes?.color_mode !== "color_temp"
                 ) {
                     setRgbColor(attributes.rgb_color);
                 }
@@ -643,8 +659,8 @@ export function Light({ entity, overrideSupportColorRGB = false, variant = "Defa
                 const modes: string[] = attributes?.supported_color_modes || [];
                 if (modes.includes("color_temp")) {
                     setSupportsColorTemp(true);
-                    setMinTemp(attributes.min_color_temp_kelvin || 2000);
-                    setMaxTemp(attributes.max_color_temp_kelvin || 6500);
+                    setMinTemp(attributes?.min_color_temp_kelvin || 2000);
+                    setMaxTemp(attributes?.max_color_temp_kelvin || 6500);
                 }
                 if (
                     modes.includes("hs") ||
@@ -658,7 +674,7 @@ export function Light({ entity, overrideSupportColorRGB = false, variant = "Defa
             }
         });
         // Subscribe to state updates
-        const handler = (newState: any) => {
+        const handler = (newState: LightEntityState) => {
             setState(newState.state);
             const { attributes } = newState;
 

@@ -1,8 +1,8 @@
 "use client";
 
 import { type ReactNode, useEffect, useState } from "react";
+import { ENV, exchangeCodeForToken, getAccessToken, login } from "@/lib/haAuth";
 import { haWebSocket } from "@/lib/haWebsocket";
-import { getAccessToken, login, exchangeCodeForToken, ENV } from "@/lib/haAuth";
 
 export function HomeAssistantProvider({ children, useProxy = false }: { children: ReactNode; useProxy?: boolean }) {
     const [ready, setReady] = useState(false);
@@ -27,22 +27,21 @@ export function HomeAssistantProvider({ children, useProxy = false }: { children
         } else {
             login(); // redirect to HA OAuth2
         }
-    }, []);
+    }, [token]);
 
     useEffect(() => {
         if (!token) return;
-        if (useProxy && !ENV.PROXY_URL) {
+        const currentToken = token;
+        const wsUrl = useProxy ? ENV.PROXY_URL : `${ENV.HA_HOST}:${ENV.HA_PORT}`;
+        if (useProxy && !wsUrl) {
             console.error("PROXY_URL is required when useProxy is enabled");
             return;
         }
+        const targetUrl = wsUrl ?? `${ENV.HA_HOST}:${ENV.HA_PORT}`;
 
         async function connect() {
             try {
-                await haWebSocket.connect(
-                    useProxy ? ENV.PROXY_URL! : `${ENV.HA_HOST}:${ENV.HA_PORT}`,
-                    token!,
-                    useProxy,
-                );
+                await haWebSocket.connect(targetUrl, currentToken, useProxy);
                 setReady(true);
             } catch (err) {
                 console.error("Failed to connect to HA WebSocket:", err);
