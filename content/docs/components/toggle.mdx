@@ -25,9 +25,7 @@ import { Button } from "@/components/ui/button";
 </Tabs>
 
 ## About
-This component wraps your installed shadcn Switch and triggers a HA service (e.g. automations).\
-This is primarily intended for toggling HA entities.\
-Use this instead of [trigger](/docs/components/trigger-button) if you want to be able to see the current state of an entity.
+Toggle follows the state of a Home Assistant entity. Use [Trigger](/docs/components/trigger-button) for actions that don't have an on/off state.
 
 The Switch keeps the long 6rem × 2rem shape through a thin wrapper around the installed shadcn Switch.
 Set `--switch-width` and `--switch-height` through the `style` prop to change its dimensions. The thumb size and travel adjust automatically.

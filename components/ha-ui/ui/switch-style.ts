@@ -9,7 +9,7 @@ export type SwitchStyle = CSSProperties & {
 };
 
 export const switchClassName =
-    "h-(--switch-height)! w-(--switch-width)! border-(length:--switch-padding)! [&_[data-slot=switch-thumb]]:size-(--switch-thumb-size)! [&_[data-slot=switch-thumb]]:translate-x-0! [&:is([aria-checked=true],[data-checked],[data-selected])_[data-slot=switch-thumb]]:translate-x-(--switch-thumb-travel)! rtl:[&:is([aria-checked=true],[data-checked],[data-selected])_[data-slot=switch-thumb]]:-translate-x-(--switch-thumb-travel)!";
+    "h-(--switch-height)! w-(--switch-width)! border-(length:--switch-padding)! [&_[data-slot=switch-thumb]]:size-(--switch-thumb-size)! [&_[data-slot=switch-thumb]]:translate-x-0! [&:not([aria-checked=true],[data-checked],[data-selected])_[data-slot=switch-thumb]]:bg-indigo-950! dark:[&:not([aria-checked=true],[data-checked],[data-selected])_[data-slot=switch-thumb]]:bg-foreground! [&:is([aria-checked=true],[data-checked],[data-selected])_[data-slot=switch-thumb]]:translate-x-(--switch-thumb-travel)! rtl:[&:is([aria-checked=true],[data-checked],[data-selected])_[data-slot=switch-thumb]]:-translate-x-(--switch-thumb-travel)!";
 
 export function getSwitchStyle(style?: SwitchStyle): SwitchStyle {
     return {
