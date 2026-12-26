@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+/artifacts/
 
 # next.js
 /.next/
@@ -21,6 +22,7 @@
 /build
 
 # misc
+/TODO.md
 .DS_Store
 *.pem
 
