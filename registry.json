@@ -57,7 +57,7 @@
             "title": "Simple Camera Component",
             "description": "A WebRTC Camera component for go2RTC",
             "dependencies": ["media-chrome"],
-            "registryDependencies": ["tooltip", "button"],
+            "registryDependencies": ["button", "@ha-components/auth", "@ha-components/type-generator"],
             "files": [
                 {
                     "path": "components/ha-ui/camera.tsx",
@@ -76,11 +76,12 @@
                 },
                 {
                     "path": "lib/video-rtc.tsx",
-                    "type": "registry:lib"
+                    "type": "registry:lib",
+                    "target": "lib/video-rtc.tsx"
                 }
             ],
             "meta": {
-                "status": "legacy"
+                "status": "ready"
             }
         },
         {

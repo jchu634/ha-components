@@ -1,7 +1,5 @@
 "use client";
 
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-
 export interface StatusIndicatorProps {
     status: ConnectionStatus;
     error?: Error | null;
@@ -20,13 +18,17 @@ export function StatusIndicator({ status, error }: StatusIndicatorProps) {
     const config = statusConfig[status];
 
     return (
-        <Tooltip>
-            <TooltipTrigger>
-                <div className={`absolute top-2 right-2 h-3 w-3 rounded-full ${config.color} cursor-help`} />
-            </TooltipTrigger>
-            <TooltipContent>
-                <p>{config.text}</p>
-            </TooltipContent>
-        </Tooltip>
+        <button
+            type="button"
+            aria-label={config.text}
+            className={`group/status absolute top-2 right-2 size-3 cursor-help rounded-full focus-visible:ring-2 focus-visible:ring-ring ${config.color}`}
+        >
+            <span
+                role="tooltip"
+                className="pointer-events-none absolute top-full right-0 z-50 mt-2 hidden w-max max-w-60 rounded-md bg-foreground px-3 py-1.5 text-xs text-background group-hover/status:block group-focus-visible/status:block"
+            >
+                {config.text}
+            </span>
+        </button>
     );
 }
