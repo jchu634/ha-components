@@ -1,0 +1,81 @@
+@import "tailwindcss" source(none);
+@source "../../components/ui";
+@source "../../components/ha-ui/toggle.tsx";
+@source "../../components/ha-ui/ui/switch.tsx";
+@source "../../components/ha-ui/ui/switch-style.ts";
+@source "./toggle-comparison.tsx";
+@source "./legacy-switch.tsx";
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-destructive: var(--destructive);
+}
+
+.comparison {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: var(--foreground);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: var(--primary);
+    --muted: var(--secondary);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: var(--secondary);
+    --accent-foreground: var(--primary);
+    --border: oklch(0.922 0 0);
+    --input: var(--border);
+    --ring: oklch(0.708 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+.comparison.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+}
+
+.comparison *,
+.comparison *::before,
+.comparison *::after {
+    border-color: var(--border);
+}
+
+@media (max-width: 480px) {
+    .comparison label {
+        max-width: 5rem;
+    }
+    .comparison section {
+        padding: 0.75rem;
+    }
+    .comparison section > div:has(label) {
+        flex-direction: column;
+        align-items: start;
+    }
+}
