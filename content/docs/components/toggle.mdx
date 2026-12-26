@@ -1,7 +1,7 @@
 ---
 title: Toggle
 description: A toggle for a HA domain service.
-apiLink: https://www.radix-ui.com/primitives/docs/components/switch#api-reference
+apiLink: https://ui.shadcn.com/docs/components/switch
 ---
 
 import TogglePreview from "@/components/docs/toggle-preview.tsx"
@@ -25,9 +25,20 @@ import { Button } from "@/components/ui/button";
 </Tabs>
 
 ## About
-This component is a modified ShadCN switch which triggers a HA service (e.g. automations).\
+This component wraps your installed shadcn Switch and triggers a HA service (e.g. automations).\
 This is primarily intended for toggling HA entities.\
 Use this instead of [trigger](/docs/components/trigger-button) if you want to be able to see the current state of an entity.
+
+The Switch keeps the long 6rem × 2rem shape through a thin wrapper around the installed shadcn Switch.
+Set `--switch-width` and `--switch-height` through the `style` prop to change its dimensions. The thumb size and travel adjust automatically.
+
+```tsx
+<Toggle
+  entity="entityName"
+  domain="light"
+  style={{ "--switch-width": "8rem", "--switch-height": "2rem" }}
+/>
+```
 
 
 ## Setup

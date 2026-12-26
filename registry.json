@@ -93,7 +93,7 @@
             "type": "registry:component",
             "title": "Simple Toggle Switch Component",
             "description": "Switch with an attached Entity trigger",
-            "registryDependencies": ["@ha-components/switch", "@ha-components/auth"],
+            "registryDependencies": ["@ha-components/switch", "@ha-components/auth", "@ha-components/type-generator"],
             "files": [
                 {
                     "path": "components/ha-ui/toggle.tsx",
@@ -214,12 +214,17 @@
         {
             "name": "switch",
             "type": "registry:ui",
-            "dependencies": ["@radix-ui/react-switch"],
+            "registryDependencies": ["switch"],
             "files": [
                 {
                     "path": "components/ha-ui/ui/switch.tsx",
                     "target": "components/ha-ui/ui/switch.tsx",
                     "type": "registry:component"
+                },
+                {
+                    "path": "components/ha-ui/ui/switch-style.ts",
+                    "target": "components/ha-ui/ui/switch-style.ts",
+                    "type": "registry:lib"
                 }
             ]
         }
