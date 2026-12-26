@@ -111,30 +111,6 @@
     --sidebar-ring: oklch(0.556 0 0);
 }
 
-@keyframes accordion-right {
-    from {
-        width: 0;
-    }
-    to {
-        width: var(--radix-accordion-content-width);
-    }
-}
-@keyframes accordion-left {
-    from {
-        width: var(--radix-accordion-content-width);
-    }
-    to {
-        width: 0;
-    }
-}
-
-.animate-accordion-right {
-    animation: accordion-right 0.2s ease-out forwards;
-}
-.animate-accordion-left {
-    animation: accordion-left 0.2s ease-out forwards;
-}
-
 @layer base {
     * {
         @apply border-border outline-ring/50;

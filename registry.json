@@ -124,22 +124,21 @@
             "title": "Simple Light Control Component",
             "description": "A component which allows full control of a light",
             "dependencies": ["react-colorful", "lucide-react"],
-            "registryDependencies": [
-                "button",
-                "@ha-components/accordion",
-                "@ha-components/slider",
-                "@ha-components/popover",
-                "@ha-components/auth"
-            ],
+            "registryDependencies": ["button", "@ha-components/auth", "@ha-components/type-generator"],
             "files": [
                 {
                     "path": "components/ha-ui/light.tsx",
                     "target": "components/ha-ui/light.tsx",
                     "type": "registry:component"
+                },
+                {
+                    "path": "components/ha-ui/light-controls.tsx",
+                    "target": "components/ha-ui/light-controls.tsx",
+                    "type": "registry:component"
                 }
             ],
             "meta": {
-                "status": "legacy"
+                "status": "ready"
             }
         },
         {
