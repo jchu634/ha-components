@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
     ```tsx lineNumbers
       import { Toggle } from "@/components/ha-ui/toggle";
       <Toggle
+        aria-label="Living room light"
         entity="entityName"  
         domain="light"
       />
@@ -27,11 +28,14 @@ import { Button } from "@/components/ui/button";
 ## About
 Toggle follows the state of a Home Assistant entity. Use [Trigger](/docs/components/trigger-button) for actions that don't have an on/off state.
 
+Give the switch a visible label or pass `aria-label` when it stands alone.
+
 The Switch keeps the long 6rem × 2rem shape through a thin wrapper around the installed shadcn Switch.
 Set `--switch-width` and `--switch-height` through the `style` prop to change its dimensions. The thumb size and travel adjust automatically.
 
 ```tsx
 <Toggle
+  aria-label="Living room light"
   entity="entityName"
   domain="light"
   style={{ "--switch-width": "8rem", "--switch-height": "2rem" }}

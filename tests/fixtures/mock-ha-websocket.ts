@@ -1,7 +1,8 @@
 import type { HAEntityState } from "@/lib/haWebsocket";
 import type { EntityId } from "@/types/entity-types";
 
-export const entityId: EntityId = "placeholder.placeholder";
+// The mock has its own entity, independent of the IDs generated from a real Home Assistant instance.
+export const entityId = "placeholder.placeholder" as EntityId;
 type StateListener = (state: HAEntityState) => void;
 type ServiceCall = { domain: string; service: string; entity_id: string };
 

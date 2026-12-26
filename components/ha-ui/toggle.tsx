@@ -40,7 +40,6 @@ export function Toggle({
 
     return (
         <Switch
-            aria-label={props.id ? undefined : entity}
             checked={monitoredState}
             onCheckedChange={() =>
                 haWebSocket.callService(domain, service, {

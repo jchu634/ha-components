@@ -211,7 +211,9 @@ try {
         await expect(control).toBeChecked();
         await expect(page.getByTestId("call-count")).toHaveText("1");
         await expect(page.getByTestId("last-call")).toHaveText("light.toggle → placeholder.placeholder");
-        await expect(page.getByRole("switch").nth(1)).toBeDisabled();
+        const kitchen = page.getByRole("switch").nth(1);
+        await expect(kitchen).toBeDisabled();
+        await expect(kitchen).toHaveAccessibleName("Kitchen light");
         await control.focus();
         await control.press("Space");
         await expect(control).not.toBeChecked();
@@ -234,6 +236,24 @@ try {
         assert.ok(Math.abs((await geometry()).start - 1) < 0.5, `${base}: RTL thumb position`);
         await page.getByRole("button", { name: "Run automation" }).click();
         await expect(page.getByTestId("last-call")).toHaveText("automation.trigger → placeholder.placeholder");
+        const indicator = page.getByRole("button", { name: "Disconnected", exact: true });
+        const tooltip = page.getByRole("tooltip");
+        await indicator.hover();
+        await expect(tooltip).toBeVisible();
+        const tip = await tooltip.getByText("Disconnected").boundingBox();
+        assert.ok(tip);
+        await page.mouse.move(tip.x + tip.width / 2, tip.y + tip.height / 2, { steps: 12 });
+        await expect(tooltip).toBeVisible();
+        await page.mouse.move(0, 0);
+        await expect(tooltip).toBeHidden();
+        await page.keyboard.press("Tab");
+        await expect(indicator).toBeFocused();
+        await expect(tooltip).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(indicator).toBeFocused();
+        await expect(tooltip).toBeHidden();
+        await indicator.hover();
+        await expect(tooltip).toBeVisible();
         await page.getByRole("button", { name: "Retry Connection" }).click();
         await expect(page.getByRole("button", { name: "Connected", exact: true })).toBeVisible();
 
@@ -268,6 +288,7 @@ try {
                 "consumer TypeScript",
                 "initial state",
                 "accessible label",
+                "implicit label",
                 "geometry",
                 "external updates",
                 "service calls",
@@ -277,6 +298,7 @@ try {
                 "RTL",
                 "trigger service",
                 "camera retry",
+                "status tooltip hover and keyboard dismissal",
                 "light popup coverage and temperature",
                 "forecast refresh",
             ],

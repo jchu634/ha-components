@@ -16,7 +16,11 @@ function RegistryControls() {
         <>
             <label htmlFor="lamp">Living room lamp</label>
             <Toggle id="lamp" entity={entityId} domain="light" />
-            <Toggle entity={entityId} domain="light" disabled />
+            {/* biome-ignore lint/a11y/noLabelWithoutControl: Toggle renders the switch being implicitly labelled. */}
+            <label>
+                Kitchen light
+                <Toggle entity={entityId} domain="light" disabled />
+            </label>
             <button type="button" onClick={() => mockEntity.setState("off")}>
                 Set HA off
             </button>
