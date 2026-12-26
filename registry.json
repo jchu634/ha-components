@@ -88,8 +88,8 @@
             "name": "trigger",
             "type": "registry:component",
             "title": "Simple Trigger Button Component",
-            "description": "Button that with an attached Entity trigger",
-            "registryDependencies": ["button", "@ha-components/auth"],
+            "description": "Button that calls a Home Assistant service for an entity",
+            "registryDependencies": ["button", "@ha-components/auth", "@ha-components/type-generator"],
             "files": [
                 {
                     "path": "components/ha-ui/trigger.tsx",
@@ -98,7 +98,7 @@
                 }
             ],
             "meta": {
-                "status": "legacy"
+                "status": "ready"
             }
         },
         {

@@ -21,6 +21,7 @@ export function Trigger({
     children,
     ...props // Button Props
 }: TriggerProps) {
+    const descriptionProps = { title: description, "aria-description": description };
     return (
         <Button
             onClick={() =>
@@ -28,7 +29,7 @@ export function Trigger({
                     entity_id: entity,
                 })
             }
-            title={description}
+            {...descriptionProps}
             {...props}
         >
             {children}
