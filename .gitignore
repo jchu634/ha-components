@@ -14,6 +14,14 @@
 /coverage
 /artifacts/
 
+# Local comparison pages and fixtures
+/app/compare/
+/scripts/compare-toggle.mjs
+/tests/fixtures/legacy-switch.tsx
+/tests/fixtures/legacy-toggle.tsx
+/tests/fixtures/toggle-comparison.css
+/tests/fixtures/toggle-comparison.tsx
+
 # next.js
 /.next/
 /out/

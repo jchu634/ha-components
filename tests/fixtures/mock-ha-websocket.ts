@@ -8,7 +8,14 @@ type ServiceCall = { domain: string; service: string; entity_id: string };
 let entity: HAEntityState = {
     entity_id: entityId,
     state: "on",
-    attributes: { friendly_name: "Living room lamp" },
+    attributes: {
+        friendly_name: "Living room lamp",
+        supported_color_modes: ["rgb", "color_temp"],
+        color_mode: "color_temp",
+        brightness: 130,
+        color_temp_kelvin: 3500,
+        rgb_color: [87, 150, 245],
+    },
 };
 let snapshot: { state: string; calls: ServiceCall[] } = { state: entity.state, calls: [] };
 const stateListeners = new Map<string, Set<StateListener>>();
@@ -33,7 +40,13 @@ export const mockEntity = {
     reset: () => publish("on", []),
 };
 
+let forecastRequests = 0;
 export const haWebSocket = {
+    async callServiceWithResponse(domain: string, service: string, data: { entity_id: string }) {
+        if (domain !== "weather" || service !== "get_forecasts") throw new Error("Unexpected forecast request");
+        const forecast = [{ datetime: "2026-01-01", condition: ++forecastRequests === 1 ? "sunny" : "rainy" }];
+        return { response: { [data.entity_id]: { forecast } } };
+    },
     getState: async (id: string) => (id === entityId ? entity : null),
     addStateListener(id: string, listener: StateListener) {
         const listeners = stateListeners.get(id) ?? new Set<StateListener>();

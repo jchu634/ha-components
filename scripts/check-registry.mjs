@@ -17,6 +17,8 @@ const output = path.join(root, "artifacts", "registry-check");
 const run = promisify(execFile);
 const cli = path.join(root, "node_modules", "shadcn", "dist", "index.js");
 const requests = [];
+const components = ["toggle", "camera", "trigger", "light", "weather"];
+const installItems = [...components, "switch", "auth", "type-generator"];
 const projectConfig = JSON.parse(await readFile(path.join(root, "components.json"), "utf8"));
 assert.equal(projectConfig.registries["@ha-components"], registryUrl);
 const server = createServer(async (request, response) => {
@@ -81,12 +83,15 @@ try {
             }
         }
 
-        for (const name of ["toggle", "switch", "auth", "type-generator"]) {
+        for (const name of installItems) {
             const item = JSON.parse(await readFile(path.join(root, "public", "r", base, `${name}.json`), "utf8"));
+            assert.ok(item.files.length, `${base}/${name} must install files`);
             for (const file of item.files) await writeSource(directory, file.target ?? file.path, file.content);
         }
-        const [upstream] = await getRegistryItems(["switch"], { config: { style }, useCache: false });
-        await writeSource(directory, "components/ui/switch.tsx", upstream.files[0].content);
+        const upstream = await getRegistryItems(["switch", "button"], { config: { style }, useCache: false });
+        for (const item of upstream) {
+            await writeSource(directory, `components/ui/${item.name}.tsx`, item.files[0].content);
+        }
         await writeSource(directory, "lib/utils.ts", await readFile(path.join(root, "lib", "utils.ts"), "utf8"));
         await writeSource(directory, "app/global.css", '@layer ui-sdk;\n@import "tailwindcss";\n');
         await writeSource(
@@ -124,11 +129,19 @@ try {
         const before = requests.length;
         const dryRun = await run(
             process.execPath,
-            [cli, "add", "@ha-components/toggle", "--dry-run", "--yes", "--cwd", directory],
+            [
+                cli,
+                "add",
+                ...components.map((name) => `@ha-components/${name}`),
+                "--dry-run",
+                "--yes",
+                "--cwd",
+                directory,
+            ],
             { cwd: root, windowsHide: true, maxBuffer: 2_000_000 },
         );
         await writeSource(directory, "dry-run.txt", dryRun.stdout + dryRun.stderr);
-        for (const name of ["toggle", "switch", "auth", "type-generator"]) {
+        for (const name of installItems) {
             assert.ok(
                 requests.slice(before).includes(`/r/${style}/${name}.json`),
                 `Missing ${base} dependency: ${name}`,
@@ -147,7 +160,7 @@ try {
         );
 
         const bundle = await build({
-            entryPoints: [path.join(root, "tests", "fixtures", "toggle-comparison.tsx")],
+            entryPoints: [path.join(root, "tests", "fixtures", "registry-controls.tsx")],
             bundle: true,
             write: false,
             minify: true,
@@ -155,31 +168,22 @@ try {
             format: "iife",
             define: { "process.env.NODE_ENV": '"production"' },
             alias: {
-                "@/components/ha-ui/toggle": path.join(directory, "components", "ha-ui", "toggle.tsx"),
-                "@/components/ha-ui/ui/switch": path.join(directory, "components", "ha-ui", "ui", "switch.tsx"),
-                "@/components/ha-ui/ui/switch-style": path.join(
-                    directory,
-                    "components",
-                    "ha-ui",
-                    "ui",
-                    "switch-style.ts",
-                ),
-                "@/components/ui/switch": path.join(directory, "components", "ui", "switch.tsx"),
+                "@/components": path.join(directory, "components"),
                 "@/lib/haWebsocket": path.join(root, "tests", "fixtures", "mock-ha-websocket.ts"),
             },
         });
-        const cssPath = path.join(root, "tests", "fixtures", "toggle-comparison.css");
-        const source = `@layer ui-sdk;\n${await readFile(cssPath, "utf8")}\n@source "${directory.replaceAll("\\", "/")}";`;
+        const cssPath = path.join(root, "tests", "fixtures", "registry-controls.tsx");
+        const source = `@import "tailwindcss" source(none);
+            @source "./registry-controls.tsx";
+            @source "${directory.split(path.sep).join("/")}/components";`;
         const css = await postcss([tailwindcss()]).process(source, { from: cssPath });
         const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css.css}</style></head><body><div id="root"></div><script>${bundle.outputFiles[0].text.replaceAll("</script", "<\\/script")}</script></body></html>`;
-        await writeSource(directory, "comparison.html", html);
         const page = await browser.newPage({ viewport: { width: 728, height: 720 } });
         const errors = [];
         page.on("pageerror", (error) => errors.push(error.message));
         await page.setContent(html);
-        const panel = page.locator("section").nth(1);
-        const control = panel.getByRole("switch").first();
-        const track = panel.locator('[data-slot="switch"]').first();
+        const control = page.getByRole("switch").first();
+        const track = page.locator('[data-slot="switch"]').first();
         await expect(control).toBeChecked();
         await expect(control).toHaveAccessibleName("Living room lamp");
         await finishAnimations(page);
@@ -207,7 +211,7 @@ try {
         await expect(control).toBeChecked();
         await expect(page.getByTestId("call-count")).toHaveText("1");
         await expect(page.getByTestId("last-call")).toHaveText("light.toggle → placeholder.placeholder");
-        await expect(panel.getByRole("switch").nth(1)).toBeDisabled();
+        await expect(page.getByRole("switch").nth(1)).toBeDisabled();
         await control.focus();
         await control.press("Space");
         await expect(control).not.toBeChecked();
@@ -228,14 +232,30 @@ try {
         });
         await finishAnimations(page);
         assert.ok(Math.abs((await geometry()).start - 1) < 0.5, `${base}: RTL thumb position`);
+        await page.getByRole("button", { name: "Run automation" }).click();
+        await expect(page.getByTestId("last-call")).toHaveText("automation.trigger → placeholder.placeholder");
+        await page.getByRole("button", { name: "Retry Connection" }).click();
+        await expect(page.getByRole("button", { name: "Connected", exact: true })).toBeVisible();
+
+        const light = page.getByTestId("light").locator(":scope > div");
+        await page.getByRole("button", { name: "Light controls" }).click();
+        const popup = page.getByRole("dialog", { name: "Light controls" });
+        await expect(popup).toBeVisible();
+        const bounds = await light.boundingBox();
+        const overlay = await popup.boundingBox();
+        assert.ok(bounds && overlay);
+        assert.ok(overlay.y <= bounds.y && overlay.y + overlay.height >= bounds.y + bounds.height);
+        assert.ok(overlay.x <= bounds.x && overlay.x + overlay.width >= bounds.x + bounds.width);
+        await popup.getByRole("slider", { name: "Color temperature" }).press("ArrowUp");
+        await expect(page.getByTestId("last-call")).toHaveText("light.turn_on → placeholder.placeholder");
+        await page.keyboard.press("Escape");
+        await expect(popup).toBeHidden();
+
+        const forecast = page.getByTestId("forecast");
+        await expect(forecast).toContainText("sunny");
+        await forecast.getByRole("button").click();
+        await expect(forecast).toContainText("rainy");
         assert.deepEqual(errors, []);
-        await track.evaluate((element) => {
-            element.removeAttribute("dir");
-            element.style.setProperty("--switch-width", "6rem");
-            element.style.setProperty("--switch-height", "2rem");
-        });
-        await finishAnimations(page);
-        await page.screenshot({ path: path.join(directory, "comparison.png"), fullPage: true });
         await page.close();
         report.push({
             base,
@@ -255,6 +275,10 @@ try {
                 "keyboard",
                 "custom dimensions",
                 "RTL",
+                "trigger service",
+                "camera retry",
+                "light popup coverage and temperature",
+                "forecast refresh",
             ],
         });
         console.log(`PASS ${base}`);
