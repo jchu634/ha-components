@@ -22,8 +22,6 @@ import LightPreview from "@/components/docs/light-preview";
 ## About
 This component provides several customisable Light control components, with a colour picker built using [react-colorful](https://omgovich.github.io/react-colorful/).
 
-Light uses your project's shadcn Button and theme colours. The vertical sliders, horizontal accordion and popups work across Base UI, UI SDK, React Aria and Radix projects. The popups require a browser with native popover support.
-
 ## Setup
 ### Installation
 <Tabs items={['npm', 'pnpm', 'yarn', 'bun', 'Manual']}>
@@ -90,7 +88,3 @@ e.g. `light.HA_light_entity`
 When communicating capabilities, when a bulb is off, Home Assistant will not communicate if a light can support colour.\
 If you know that light supports colour, you can pass the prop `overrideSupportColorRGB={true}`.\
 This will force the UI to show the RGB colour picker, which prevents the sudden appearence of the RGB colour picker when the light is turned on.
-
-
-
-  

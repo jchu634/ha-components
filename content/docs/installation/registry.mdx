@@ -14,58 +14,5 @@ Keep your existing shadcn `style` and add this entry to `components.json`:
     }
 }
 ```
-
-The registry serves Base UI, Radix, UI SDK, and React Aria variants. The shadcn CLI replaces `{style}` with your configured style, such as `base-nova` or `ui-sdk-nova`.
+The shadcn CLI replaces `{style}` with your configured style, such as `base-nova` or `ui-sdk-nova`.\
 Legacy `default`, `new-york`, and `new-york-v4` styles resolve to Radix.
-
-After the generated registries are published, install Toggle with the same command on every base:
-
-```bash
-pnpm dlx shadcn@latest add @ha-components/toggle
-```
-
-Toggle installs a sizing wrapper around your shadcn Switch, the HA connection files, and the entity type generator.
-Its default dimensions are 6rem × 2rem. Set `--switch-width` and `--switch-height` through `style` to change them.
-
-## Migration status
-
-Camera, Light, Toggle, Trigger, Weather and the Switch wrapper are available on all four bases.
-Light uses the installed Button and native controls for its sliders, horizontal accordion and popups.
-
-The standalone Radix Accordion, Popover and Slider helpers remain available at the flat `/r/{name}.json` endpoints.
-Their entries in the style registries are placeholders and install no files or dependencies.
-Flat endpoints resolve HA dependencies through other flat endpoints.
-
-## Build and verify
-
-`registry.json` is the source catalog. Each item's `meta.status` controls publication:
-
-- `shared` publishes the same source on every base.
-- `ready` publishes the migrated component. A `meta.variants` map can select the source for its first file by base.
-- `legacy` publishes the existing implementation at the flat endpoint and a placeholder in the new registries.
-
-Run the build after editing the catalog or component source:
-
-```bash
-pnpm registry:build
-```
-
-The build uses shadcn's registry loader and schemas. It writes the flat registry, four base registries, and aliases for the visual styles supported by the installed CLI to `public/r`.
-The generated files are ignored by Git. Application builds and deployment scripts regenerate them.
-
-Install the browser used by the verification command once:
-
-```bash
-pnpm exec playwright install chromium
-```
-
-Then run:
-
-```bash
-pnpm registry:check
-```
-
-This command checks generated schemas, aliases, placeholders, and CLI dependency resolution.
-It downloads each base's shadcn Switch and Button, compiles consumer fixtures against the installed libraries, and exercises the real components with mocked HA data.
-The browser checks cover state updates, service calls, geometry, disabled controls, keyboard activation, custom dimensions, and right-to-left layout.
-Fixtures and results are written to `artifacts/registry-check`.
