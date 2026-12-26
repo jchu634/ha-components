@@ -6,14 +6,14 @@
     "scripts": {
         "lint": "biome ci .",
         "lint:fix": "biome check --write .",
-        "build": "pnpm install && shadcn build && next build",
+        "build": "pnpm registry:build && next build",
         "dev": "next dev --turbo",
         "start": "next start",
         "generate:entities": "tsx scripts/generate_entities.ts",
-        "registry:build": "node scripts/move_registry.mjs && shadcn build",
-        "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-        "preview:deploy": "node scripts/move_registry.mjs && shadcn build && opennextjs-cloudflare build && wrangler preview",
-        "deploy": "node scripts/move_registry.mjs && shadcn build && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+        "registry:build": "node scripts/build-registry.mjs",
+        "preview": "pnpm registry:build && opennextjs-cloudflare build && opennextjs-cloudflare preview",
+        "preview:deploy": "pnpm registry:build && opennextjs-cloudflare build && wrangler preview",
+        "deploy": "pnpm registry:build && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
         "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
     },
     "dependencies": {

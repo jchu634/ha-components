@@ -11,6 +11,9 @@
         "prefix": ""
     },
     "iconLibrary": "lucide",
+    "registries": {
+        "@ha-components": "https://hacomponents.keshuac.com/r/{style}/{name}.json"
+    },
     "aliases": {
         "components": "@/components",
         "utils": "@/lib/utils",

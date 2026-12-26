@@ -1,6 +1,6 @@
 {
     "$schema": "https://ui.shadcn.com/schema/registry.json",
-    "name": "HA-Components",
+    "name": "ha-components",
     "homepage": "https://hacomponents.keshuac.com",
     "items": [
         {
@@ -20,7 +20,10 @@
                     "target": "types/entity-types.ts",
                     "type": "registry:file"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "shared"
+            }
         },
         {
             "name": "auth",
@@ -31,7 +34,7 @@
                 {
                     "path": "providers/HomeAssistantProvider.tsx",
                     "target": "providers/HomeAssistantProvider.tsx",
-                    "type": "registry:item"
+                    "type": "registry:component"
                 },
                 {
                     "path": "lib/haAuth.ts",
@@ -43,7 +46,10 @@
                     "target": "lib/haWebsocket.ts",
                     "type": "registry:lib"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "shared"
+            }
         },
         {
             "name": "camera",
@@ -72,7 +78,10 @@
                     "path": "lib/video-rtc.tsx",
                     "type": "registry:lib"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "legacy"
+            }
         },
         {
             "name": "trigger",
@@ -86,7 +95,10 @@
                     "target": "components/ha-ui/trigger.tsx",
                     "type": "registry:component"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "legacy"
+            }
         },
         {
             "name": "toggle",
@@ -100,7 +112,10 @@
                     "target": "components/ha-ui/toggle.tsx",
                     "type": "registry:component"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "ready"
+            }
         },
         {
             "name": "light",
@@ -121,7 +136,10 @@
                     "target": "components/ha-ui/light.tsx",
                     "type": "registry:component"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "legacy"
+            }
         },
         {
             "name": "weather",
@@ -135,7 +153,10 @@
                     "target": "components/ha-ui/weather.tsx",
                     "type": "registry:component"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "legacy"
+            }
         },
         {
             "name": "proxy",
@@ -151,12 +172,12 @@
                 {
                     "path": "proxy/proxy_server.py",
                     "target": "proxy/proxy_server.py",
-                    "type": "registry:lib"
+                    "type": "registry:file"
                 },
                 {
                     "path": "proxy/pyproject.toml",
                     "target": "proxy/pyproject.toml",
-                    "type": "registry:lib"
+                    "type": "registry:file"
                 },
                 {
                     "path": "proxy/uv.lock",
@@ -173,7 +194,10 @@
                     "target": "proxy/README.md",
                     "type": "registry:file"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "shared"
+            }
         },
         {
             "name": "accordion",
@@ -185,7 +209,10 @@
                     "target": "components/ha-ui/ui/accordion.tsx",
                     "type": "registry:component"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "legacy"
+            }
         },
         {
             "name": "popover",
@@ -197,7 +224,10 @@
                     "target": "components/ha-ui/ui/popover.tsx",
                     "type": "registry:component"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "legacy"
+            }
         },
         {
             "name": "slider",
@@ -209,7 +239,10 @@
                     "target": "components/ha-ui/ui/slider.tsx",
                     "type": "registry:component"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "legacy"
+            }
         },
         {
             "name": "switch",
@@ -226,7 +259,16 @@
                     "target": "components/ha-ui/ui/switch-style.ts",
                     "type": "registry:lib"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "ready",
+                "variants": {
+                    "radix": "components/ha-ui/ui/switch.tsx",
+                    "base": "components/ha-ui/ui/switch.tsx",
+                    "ui-sdk": "components/ha-ui/ui/switch.tsx",
+                    "aria": "registry/variants/aria/switch.tsx"
+                }
+            }
         }
     ]
 }
