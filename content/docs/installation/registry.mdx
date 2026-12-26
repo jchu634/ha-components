@@ -29,12 +29,12 @@ Its default dimensions are 6rem × 2rem. Set `--switch-width` and `--switch-heig
 
 ## Migration status
 
-Toggle and Switch are ready in every new registry.
-Camera, Trigger, Light, Weather, Accordion, Popover, and Slider are placeholders while their migrations are pending.
-Placeholders include a migration notice and install no files or dependencies.
+Camera, Light, Toggle, Trigger, Weather and the Switch wrapper are available on all four bases.
+Light uses the installed Button and native controls for its sliders, horizontal accordion and popups.
 
-The existing `/r/{name}.json` endpoints retain the legacy implementations and their Radix requirements.
-Their HA dependencies stay on the flat endpoints, so configuring the new namespace does not replace them with placeholders.
+The standalone Radix Accordion, Popover and Slider helpers remain available at the flat `/r/{name}.json` endpoints.
+Their entries in the style registries are placeholders and install no files or dependencies.
+Flat endpoints resolve HA dependencies through other flat endpoints.
 
 ## Build and verify
 
@@ -66,6 +66,6 @@ pnpm registry:check
 ```
 
 This command checks generated schemas, aliases, placeholders, and CLI dependency resolution.
-It downloads each base's shadcn Switch, compiles consumer fixtures against the installed libraries, and exercises the real components with mocked HA data.
+It downloads each base's shadcn Switch and Button, compiles consumer fixtures against the installed libraries, and exercises the real components with mocked HA data.
 The browser checks cover state updates, service calls, geometry, disabled controls, keyboard activation, custom dimensions, and right-to-left layout.
 Fixtures and results are written to `artifacts/registry-check`.
