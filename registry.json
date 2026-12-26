@@ -145,8 +145,8 @@
             "name": "weather",
             "type": "registry:block",
             "title": "Simple Weather Component",
-            "dependencies": ["@mdi/react", "@mdi/js"],
-            "registryDependencies": ["button", "@ha-components/auth"],
+            "dependencies": ["@mdi/react", "@mdi/js", "lucide-react"],
+            "registryDependencies": ["button", "@ha-components/auth", "@ha-components/type-generator"],
             "files": [
                 {
                     "path": "components/ha-ui/weather.tsx",
@@ -155,7 +155,7 @@
                 }
             ],
             "meta": {
-                "status": "legacy"
+                "status": "ready"
             }
         },
         {
