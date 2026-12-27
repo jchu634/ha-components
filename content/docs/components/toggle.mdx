@@ -1,7 +1,7 @@
 ---
 title: Toggle
 description: A toggle for a HA domain service.
-apiLink: https://www.radix-ui.com/primitives/docs/components/switch#api-reference
+apiLink: https://ui.shadcn.com/docs/components/switch
 ---
 
 import TogglePreview from "@/components/docs/toggle-preview.tsx"
@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
     ```tsx lineNumbers
       import { Toggle } from "@/components/ha-ui/toggle";
       <Toggle
+        aria-label="Living room light"
         entity="entityName"  
         domain="light"
       />
@@ -25,9 +26,20 @@ import { Button } from "@/components/ui/button";
 </Tabs>
 
 ## About
-This component is a modified ShadCN switch which triggers a HA service (e.g. automations).\
-This is primarily intended for toggling HA entities.\
-Use this instead of [trigger](/docs/components/trigger-button) if you want to be able to see the current state of an entity.
+Toggle follows the state of a Home Assistant entity. Use [Trigger](/docs/components/trigger-button) for actions that don't have an on/off state.
+
+Give the switch a visible label or pass `aria-label` when it stands alone.
+
+Set `--switch-width` and `--switch-height` through the `style` prop to change its dimensions. The thumb size and travel adjust automatically.
+
+```tsx
+<Toggle
+  aria-label="Living room light"
+  entity="entityName"
+  domain="light"
+  style={{ "--switch-width": "8rem", "--switch-height": "2rem" }}
+/>
+```
 
 
 ## Setup

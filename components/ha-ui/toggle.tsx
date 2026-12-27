@@ -17,6 +17,7 @@ export function Toggle({
     entity,
     domain,
     service = "toggle",
+    style,
     ...props // Switch Props
 }: ToggleProps) {
     const [monitoredState, setMonitoredState] = useState(false);
@@ -45,8 +46,8 @@ export function Toggle({
                     entity_id: entity,
                 })
             }
-            style={{ ["--switch-width" as string]: "6rem", ["--switch-height" as string]: "2rem" }}
+            style={{ "--switch-width": "6rem", "--switch-height": "2rem", ...style }}
             {...props}
-        ></Switch>
+        />
     );
 }

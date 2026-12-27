@@ -1,0 +1,18 @@
+---
+title: Component registries
+description: Install components for your existing shadcn setup.
+---
+
+## Configure the namespace
+
+Keep your existing shadcn `style` and add this entry to `components.json`:
+
+```json
+{
+    "registries": {
+        "@ha-components": "https://hacomponents.keshuac.com/r/{style}/{name}.json"
+    }
+}
+```
+The shadcn CLI replaces `{style}` with your configured style, such as `base-nova` or `ui-sdk-nova`.\
+Legacy `default`, `new-york`, and `new-york-v4` styles resolve to Radix.

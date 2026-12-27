@@ -1,0 +1,312 @@
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import path from "node:path";
+import { promisify } from "node:util";
+import { chromium, expect } from "@playwright/test";
+import tailwindcss from "@tailwindcss/postcss";
+import { build } from "esbuild";
+import postcss from "postcss";
+import { getRegistryItems } from "shadcn/registry";
+import { registryItemSchema } from "shadcn/schema";
+import { getRegistryStyles, registryBases, registryUrl } from "./registry-config.mjs";
+
+const root = process.cwd();
+const output = path.join(root, "artifacts", "registry-check");
+const run = promisify(execFile);
+const cli = path.join(root, "node_modules", "shadcn", "dist", "index.js");
+const requests = [];
+const components = ["toggle", "camera", "trigger", "light", "weather"];
+const installItems = [...components, "switch", "auth", "type-generator"];
+const projectConfig = JSON.parse(await readFile(path.join(root, "components.json"), "utf8"));
+assert.equal(projectConfig.registries["@ha-components"], registryUrl);
+const server = createServer(async (request, response) => {
+    const pathname = new URL(request.url, "http://localhost").pathname;
+    requests.push(pathname);
+    if (!/^\/r\/[a-z0-9/-]+\.json$/.test(pathname)) {
+        response.writeHead(404).end();
+        return;
+    }
+    try {
+        response.setHeader("Content-Type", "application/json");
+        response.end(await readFile(path.join(root, "public", pathname.slice(1))));
+    } catch {
+        response.writeHead(404).end();
+    }
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const origin = `http://127.0.0.1:${server.address().port}`;
+let browser;
+const report = [];
+
+async function writeSource(directory, target, content) {
+    const destination = path.resolve(directory, target);
+    const relative = path.relative(directory, destination);
+    assert.ok(!relative.startsWith("..") && !path.isAbsolute(relative), `Invalid install target: ${target}`);
+    await mkdir(path.dirname(destination), { recursive: true });
+    await writeFile(destination, content);
+}
+
+async function finishAnimations(page) {
+    await page.evaluate(async () => {
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        for (const animation of document.getAnimations()) animation.finish();
+    });
+}
+
+try {
+    browser = await chromium.launch();
+    const flatIndex = JSON.parse(await readFile(path.join(root, "public", "r", "registry.json"), "utf8"));
+    for (const item of flatIndex.items) {
+        assert.ok(item.registryDependencies?.every((dependency) => !dependency.startsWith("@ha-components/")) ?? true);
+    }
+    for (const base of registryBases) {
+        const style = `${base}-nova`;
+        const directory = path.join(output, base);
+        await mkdir(directory, { recursive: true });
+        const index = JSON.parse(await readFile(path.join(root, "public", "r", base, "registry.json"), "utf8"));
+        for (const item of index.items) {
+            const built = registryItemSchema.parse(
+                JSON.parse(await readFile(path.join(root, "public", "r", base, `${item.name}.json`), "utf8")),
+            );
+            if (built.meta.status === "placeholder") {
+                assert.deepEqual(built.files, []);
+                assert.equal(built.dependencies?.length ?? 0, 0);
+                assert.equal(built.registryDependencies?.length ?? 0, 0);
+            }
+            for (const alias of getRegistryStyles(base)) {
+                assert.deepEqual(
+                    JSON.parse(await readFile(path.join(root, "public", "r", alias, `${item.name}.json`), "utf8")),
+                    built,
+                );
+            }
+        }
+
+        for (const name of installItems) {
+            const item = JSON.parse(await readFile(path.join(root, "public", "r", base, `${name}.json`), "utf8"));
+            assert.ok(item.files.length, `${base}/${name} must install files`);
+            for (const file of item.files) await writeSource(directory, file.target ?? file.path, file.content);
+        }
+        const upstream = await getRegistryItems(["switch", "button"], { config: { style }, useCache: false });
+        for (const item of upstream) {
+            await writeSource(directory, `components/ui/${item.name}.tsx`, item.files[0].content);
+        }
+        await writeSource(directory, "lib/utils.ts", await readFile(path.join(root, "lib", "utils.ts"), "utf8"));
+        await writeSource(directory, "app/global.css", '@layer ui-sdk;\n@import "tailwindcss";\n');
+        await writeSource(
+            directory,
+            "package.json",
+            JSON.stringify({
+                name: `registry-check-${base}`,
+                private: true,
+                dependencies: { react: "19.2.3", "react-dom": "19.2.3", next: "16.5.1", tailwindcss: "4.3.5" },
+            }),
+        );
+        await writeSource(
+            directory,
+            "tsconfig.json",
+            JSON.stringify({
+                compilerOptions: {
+                    target: "ESNext",
+                    lib: ["DOM", "DOM.Iterable", "ESNext"],
+                    strict: true,
+                    skipLibCheck: true,
+                    noEmit: true,
+                    esModuleInterop: true,
+                    module: "ESNext",
+                    moduleResolution: "bundler",
+                    jsx: "react-jsx",
+                    paths: { "@/*": ["./*"] },
+                },
+                include: ["**/*.ts", "**/*.tsx"],
+            }),
+        );
+        const config = JSON.parse(await readFile(path.join(root, "components.json"), "utf8"));
+        config.style = style;
+        config.registries["@ha-components"] = `${origin}/r/{style}/{name}.json`;
+        await writeSource(directory, "components.json", JSON.stringify(config));
+        const before = requests.length;
+        const dryRun = await run(
+            process.execPath,
+            [
+                cli,
+                "add",
+                ...components.map((name) => `@ha-components/${name}`),
+                "--dry-run",
+                "--yes",
+                "--cwd",
+                directory,
+            ],
+            { cwd: root, windowsHide: true, maxBuffer: 2_000_000 },
+        );
+        await writeSource(directory, "dry-run.txt", dryRun.stdout + dryRun.stderr);
+        for (const name of installItems) {
+            assert.ok(
+                requests.slice(before).includes(`/r/${style}/${name}.json`),
+                `Missing ${base} dependency: ${name}`,
+            );
+        }
+        await run(
+            process.execPath,
+            [
+                path.join(root, "node_modules", "typescript", "bin", "tsc"),
+                "--project",
+                path.join(directory, "tsconfig.json"),
+                "--pretty",
+                "false",
+            ],
+            { cwd: root, windowsHide: true },
+        );
+
+        const bundle = await build({
+            entryPoints: [path.join(root, "tests", "fixtures", "registry-controls.tsx")],
+            bundle: true,
+            write: false,
+            minify: true,
+            jsx: "automatic",
+            format: "iife",
+            define: { "process.env.NODE_ENV": '"production"' },
+            alias: {
+                "@/components": path.join(directory, "components"),
+                "@/lib/haWebsocket": path.join(root, "tests", "fixtures", "mock-ha-websocket.ts"),
+            },
+        });
+        const cssPath = path.join(root, "tests", "fixtures", "registry-controls.tsx");
+        const source = `@import "tailwindcss" source(none);
+            @source "./registry-controls.tsx";
+            @source "${directory.split(path.sep).join("/")}/components";`;
+        const css = await postcss([tailwindcss()]).process(source, { from: cssPath });
+        const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css.css}</style></head><body><div id="root"></div><script>${bundle.outputFiles[0].text.replaceAll("</script", "<\\/script")}</script></body></html>`;
+        const page = await browser.newPage({ viewport: { width: 728, height: 720 } });
+        const errors = [];
+        page.on("pageerror", (error) => errors.push(error.message));
+        await page.setContent(html);
+        const control = page.getByRole("switch").first();
+        const track = page.locator('[data-slot="switch"]').first();
+        await expect(control).toBeChecked();
+        await expect(control).toHaveAccessibleName("Living room lamp");
+        await finishAnimations(page);
+        const geometry = async () =>
+            track.evaluate((element) => {
+                const bounds = element.getBoundingClientRect();
+                const thumb = element.querySelector('[data-slot="switch-thumb"]').getBoundingClientRect();
+                return {
+                    width: bounds.width,
+                    height: bounds.height,
+                    thumb: thumb.width,
+                    start: thumb.left - bounds.left,
+                    end: bounds.right - thumb.right,
+                };
+            });
+        const initial = await geometry();
+        assert.equal(initial.width, 96);
+        assert.equal(initial.height, 32);
+        assert.equal(initial.thumb, 30);
+        assert.ok(Math.abs(initial.end - 1) < 0.5, `${base}: checked thumb position ${JSON.stringify(initial)}`);
+        await page.getByRole("button", { name: "Set HA off", exact: true }).click();
+        await expect(control).not.toBeChecked();
+        await expect(page.getByTestId("call-count")).toHaveText("0");
+        await track.click();
+        await expect(control).toBeChecked();
+        await expect(page.getByTestId("call-count")).toHaveText("1");
+        await expect(page.getByTestId("last-call")).toHaveText("light.toggle → placeholder.placeholder");
+        const kitchen = page.getByRole("switch").nth(1);
+        await expect(kitchen).toBeDisabled();
+        await expect(kitchen).toHaveAccessibleName("Kitchen light");
+        await control.focus();
+        await control.press("Space");
+        await expect(control).not.toBeChecked();
+        await expect(page.getByTestId("call-count")).toHaveText("2");
+        await page.getByRole("button", { name: "Reset", exact: true }).click();
+        await track.evaluate((element) => {
+            element.style.setProperty("--switch-width", "8rem");
+            element.style.setProperty("--switch-height", "3rem");
+        });
+        await finishAnimations(page);
+        const resized = await geometry();
+        assert.equal(resized.width, 128);
+        assert.equal(resized.height, 48);
+        assert.equal(resized.thumb, 46);
+        assert.ok(Math.abs(resized.end - 1) < 0.5);
+        await track.evaluate((element) => {
+            element.dir = "rtl";
+        });
+        await finishAnimations(page);
+        assert.ok(Math.abs((await geometry()).start - 1) < 0.5, `${base}: RTL thumb position`);
+        await page.getByRole("button", { name: "Run automation" }).click();
+        await expect(page.getByTestId("last-call")).toHaveText("automation.trigger → placeholder.placeholder");
+        const indicator = page.getByRole("button", { name: "Disconnected", exact: true });
+        const tooltip = page.getByRole("tooltip");
+        await indicator.hover();
+        await expect(tooltip).toBeVisible();
+        const tip = await tooltip.getByText("Disconnected").boundingBox();
+        assert.ok(tip);
+        await page.mouse.move(tip.x + tip.width / 2, tip.y + tip.height / 2, { steps: 12 });
+        await expect(tooltip).toBeVisible();
+        await page.mouse.move(0, 0);
+        await expect(tooltip).toBeHidden();
+        await page.keyboard.press("Tab");
+        await expect(indicator).toBeFocused();
+        await expect(tooltip).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(indicator).toBeFocused();
+        await expect(tooltip).toBeHidden();
+        await indicator.hover();
+        await expect(tooltip).toBeVisible();
+        await page.getByRole("button", { name: "Retry Connection" }).click();
+        await expect(page.getByRole("button", { name: "Connected", exact: true })).toBeVisible();
+
+        const light = page.getByTestId("light").locator(":scope > div");
+        await page.getByRole("button", { name: "Light controls" }).click();
+        const popup = page.getByRole("dialog", { name: "Light controls" });
+        await expect(popup).toBeVisible();
+        const bounds = await light.boundingBox();
+        const overlay = await popup.boundingBox();
+        assert.ok(bounds && overlay);
+        assert.ok(overlay.y <= bounds.y && overlay.y + overlay.height >= bounds.y + bounds.height);
+        assert.ok(overlay.x <= bounds.x && overlay.x + overlay.width >= bounds.x + bounds.width);
+        await popup.getByRole("slider", { name: "Color temperature" }).press("ArrowUp");
+        await expect(page.getByTestId("last-call")).toHaveText("light.turn_on → placeholder.placeholder");
+        await page.keyboard.press("Escape");
+        await expect(popup).toBeHidden();
+
+        const forecast = page.getByTestId("forecast");
+        await expect(forecast).toContainText("sunny");
+        await forecast.getByRole("button").click();
+        await expect(forecast).toContainText("rainy");
+        assert.deepEqual(errors, []);
+        await page.close();
+        report.push({
+            base,
+            style,
+            passed: [
+                "registry schemas",
+                "style aliases",
+                "placeholders",
+                "CLI dependency resolution",
+                "consumer TypeScript",
+                "initial state",
+                "accessible label",
+                "implicit label",
+                "geometry",
+                "external updates",
+                "service calls",
+                "disabled",
+                "keyboard",
+                "custom dimensions",
+                "RTL",
+                "trigger service",
+                "camera retry",
+                "status tooltip hover and keyboard dismissal",
+                "light popup coverage and temperature",
+                "forecast refresh",
+            ],
+        });
+        console.log(`PASS ${base}`);
+    }
+    await writeFile(path.join(output, "results.json"), `${JSON.stringify(report, null, 4)}\n`);
+} finally {
+    await browser?.close();
+    await new Promise((resolve) => server.close(resolve));
+}

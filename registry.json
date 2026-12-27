@@ -1,6 +1,6 @@
 {
     "$schema": "https://ui.shadcn.com/schema/registry.json",
-    "name": "HA-Components",
+    "name": "ha-components",
     "homepage": "https://hacomponents.keshuac.com",
     "items": [
         {
@@ -20,7 +20,10 @@
                     "target": "types/entity-types.ts",
                     "type": "registry:file"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "shared"
+            }
         },
         {
             "name": "auth",
@@ -31,7 +34,7 @@
                 {
                     "path": "providers/HomeAssistantProvider.tsx",
                     "target": "providers/HomeAssistantProvider.tsx",
-                    "type": "registry:item"
+                    "type": "registry:component"
                 },
                 {
                     "path": "lib/haAuth.ts",
@@ -43,7 +46,10 @@
                     "target": "lib/haWebsocket.ts",
                     "type": "registry:lib"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "shared"
+            }
         },
         {
             "name": "camera",
@@ -51,7 +57,7 @@
             "title": "Simple Camera Component",
             "description": "A WebRTC Camera component for go2RTC",
             "dependencies": ["media-chrome"],
-            "registryDependencies": ["tooltip", "button"],
+            "registryDependencies": ["button", "@ha-components/auth", "@ha-components/type-generator"],
             "files": [
                 {
                     "path": "components/ha-ui/camera.tsx",
@@ -70,37 +76,47 @@
                 },
                 {
                     "path": "lib/video-rtc.tsx",
-                    "type": "registry:lib"
+                    "type": "registry:lib",
+                    "target": "lib/video-rtc.tsx"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "ready"
+            }
         },
         {
             "name": "trigger",
             "type": "registry:component",
             "title": "Simple Trigger Button Component",
-            "description": "Button that with an attached Entity trigger",
-            "registryDependencies": ["button", "@ha-components/auth"],
+            "description": "Button that calls a Home Assistant service for an entity",
+            "registryDependencies": ["button", "@ha-components/auth", "@ha-components/type-generator"],
             "files": [
                 {
                     "path": "components/ha-ui/trigger.tsx",
                     "target": "components/ha-ui/trigger.tsx",
                     "type": "registry:component"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "ready"
+            }
         },
         {
             "name": "toggle",
             "type": "registry:component",
             "title": "Simple Toggle Switch Component",
             "description": "Switch with an attached Entity trigger",
-            "registryDependencies": ["@ha-components/switch", "@ha-components/auth"],
+            "registryDependencies": ["@ha-components/switch", "@ha-components/auth", "@ha-components/type-generator"],
             "files": [
                 {
                     "path": "components/ha-ui/toggle.tsx",
                     "target": "components/ha-ui/toggle.tsx",
                     "type": "registry:component"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "ready"
+            }
         },
         {
             "name": "light",
@@ -108,34 +124,39 @@
             "title": "Simple Light Control Component",
             "description": "A component which allows full control of a light",
             "dependencies": ["react-colorful", "lucide-react"],
-            "registryDependencies": [
-                "button",
-                "@ha-components/accordion",
-                "@ha-components/slider",
-                "@ha-components/popover",
-                "@ha-components/auth"
-            ],
+            "registryDependencies": ["button", "@ha-components/auth", "@ha-components/type-generator"],
             "files": [
                 {
                     "path": "components/ha-ui/light.tsx",
                     "target": "components/ha-ui/light.tsx",
                     "type": "registry:component"
+                },
+                {
+                    "path": "components/ha-ui/light-controls.tsx",
+                    "target": "components/ha-ui/light-controls.tsx",
+                    "type": "registry:component"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "ready"
+            }
         },
         {
             "name": "weather",
             "type": "registry:block",
             "title": "Simple Weather Component",
-            "dependencies": ["@mdi/react", "@mdi/js"],
-            "registryDependencies": ["button", "@ha-components/auth"],
+            "dependencies": ["@mdi/react", "@mdi/js", "lucide-react"],
+            "registryDependencies": ["button", "@ha-components/auth", "@ha-components/type-generator"],
             "files": [
                 {
                     "path": "components/ha-ui/weather.tsx",
                     "target": "components/ha-ui/weather.tsx",
                     "type": "registry:component"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "ready"
+            }
         },
         {
             "name": "proxy",
@@ -151,12 +172,12 @@
                 {
                     "path": "proxy/proxy_server.py",
                     "target": "proxy/proxy_server.py",
-                    "type": "registry:lib"
+                    "type": "registry:file"
                 },
                 {
                     "path": "proxy/pyproject.toml",
                     "target": "proxy/pyproject.toml",
-                    "type": "registry:lib"
+                    "type": "registry:file"
                 },
                 {
                     "path": "proxy/uv.lock",
@@ -173,7 +194,10 @@
                     "target": "proxy/README.md",
                     "type": "registry:file"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "shared"
+            }
         },
         {
             "name": "accordion",
@@ -185,7 +209,10 @@
                     "target": "components/ha-ui/ui/accordion.tsx",
                     "type": "registry:component"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "legacy"
+            }
         },
         {
             "name": "popover",
@@ -197,7 +224,10 @@
                     "target": "components/ha-ui/ui/popover.tsx",
                     "type": "registry:component"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "legacy"
+            }
         },
         {
             "name": "slider",
@@ -209,19 +239,36 @@
                     "target": "components/ha-ui/ui/slider.tsx",
                     "type": "registry:component"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "legacy"
+            }
         },
         {
             "name": "switch",
             "type": "registry:ui",
-            "dependencies": ["@radix-ui/react-switch"],
+            "registryDependencies": ["switch"],
             "files": [
                 {
                     "path": "components/ha-ui/ui/switch.tsx",
                     "target": "components/ha-ui/ui/switch.tsx",
                     "type": "registry:component"
+                },
+                {
+                    "path": "components/ha-ui/ui/switch-style.ts",
+                    "target": "components/ha-ui/ui/switch-style.ts",
+                    "type": "registry:lib"
                 }
-            ]
+            ],
+            "meta": {
+                "status": "ready",
+                "variants": {
+                    "radix": "components/ha-ui/ui/switch.tsx",
+                    "base": "components/ha-ui/ui/switch.tsx",
+                    "ui-sdk": "components/ha-ui/ui/switch.tsx",
+                    "aria": "registry/variants/aria/switch.tsx"
+                }
+            }
         }
     ]
 }
