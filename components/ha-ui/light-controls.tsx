@@ -44,6 +44,7 @@ type RGB = [number, number, number];
 
 interface LightControlsProps {
     variant: LightVariants;
+    popoverButtonVariants?: typeof buttonVariants;
     on: boolean;
     onToggle: () => void;
     brightness: number;
@@ -114,12 +115,14 @@ function ControlPopover({
     title,
     icon,
     children,
+    variants = buttonVariants,
     onOpen,
     showTitle = false,
 }: {
     title: string;
     icon: React.ReactNode;
     children: React.ReactNode;
+    variants?: typeof buttonVariants;
     onOpen?: () => void;
     showTitle?: boolean;
 }) {
@@ -130,7 +133,7 @@ function ControlPopover({
                 type="button"
                 popoverTarget={id}
                 aria-label={title}
-                className={buttonVariants({ size: "icon", variant: "secondary" })}
+                className={variants({ size: "icon", variant: "secondary" })}
             >
                 {icon}
             </button>
@@ -151,7 +154,7 @@ function ControlPopover({
                         popoverTarget={id}
                         popoverTargetAction="hide"
                         aria-label="Close"
-                        className={buttonVariants({ size: "icon", variant: "ghost" })}
+                        className={variants({ size: "icon", variant: "ghost" })}
                     >
                         <XIcon />
                     </button>
@@ -280,6 +283,7 @@ export function LightControls(props: LightControlsProps) {
                             {supportsColorTemp && (
                                 <ControlPopover
                                     title="Temperature"
+                                    variants={props.popoverButtonVariants}
                                     icon={<ThermometerIcon className="size-6" />}
                                     onOpen={() => setActiveMode("color_temp")}
                                 >
@@ -289,6 +293,7 @@ export function LightControls(props: LightControlsProps) {
                             {supportsColor && (
                                 <ControlPopover
                                     title="RGB"
+                                    variants={props.popoverButtonVariants}
                                     icon={<PaintbrushVerticalIcon className="size-6" />}
                                     onOpen={() => setActiveMode("rgb")}
                                 >
@@ -297,7 +302,12 @@ export function LightControls(props: LightControlsProps) {
                             )}
                         </>
                     ) : (
-                        <ControlPopover title="Light controls" showTitle icon={<SettingsIcon className="size-6" />}>
+                        <ControlPopover
+                            title="Light controls"
+                            variants={props.popoverButtonVariants}
+                            showTitle
+                            icon={<SettingsIcon className="size-6" />}
+                        >
                             {controls}
                         </ControlPopover>
                     )}

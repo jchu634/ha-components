@@ -6,22 +6,21 @@
  */
 
 const viteEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
+const hasProcess = typeof process !== "undefined";
 
 export const ENV = {
-    HA_HOST: typeof process !== "undefined" ? process.env.NEXT_PUBLIC_HA_URL : viteEnv?.VITE_HA_URL, // e.g. homeassistant.local
+    HA_HOST: viteEnv?.VITE_HA_URL ?? (hasProcess ? process.env.NEXT_PUBLIC_HA_URL : undefined),
 
-    HA_PORT: typeof process !== "undefined" ? process.env.NEXT_PUBLIC_HA_PORT : viteEnv?.VITE_HA_PORT, // e.g. 8123
+    HA_PORT: viteEnv?.VITE_HA_PORT ?? (hasProcess ? process.env.NEXT_PUBLIC_HA_PORT : undefined),
 
     // OAuth2 app credentials (must match Home Assistant config)
-    CLIENT_ID: typeof process !== "undefined" ? process.env.NEXT_PUBLIC_HA_CLIENT_ID : viteEnv?.VITE_HA_CLIENT_ID,
+    CLIENT_ID: viteEnv?.VITE_HA_CLIENT_ID ?? (hasProcess ? process.env.NEXT_PUBLIC_HA_CLIENT_ID : undefined),
 
     // Optional override: if set, skip OAuth2
     LONG_LIVED_TOKEN:
-        typeof process !== "undefined"
-            ? process.env.NEXT_PUBLIC_HA_LONG_LIVED_TOKEN
-            : viteEnv?.VITE_HA_LONG_LIVED_TOKEN,
+        viteEnv?.VITE_HA_LONG_LIVED_TOKEN ?? (hasProcess ? process.env.NEXT_PUBLIC_HA_LONG_LIVED_TOKEN : undefined),
 
-    PROXY_URL: typeof process !== "undefined" ? process.env.NEXT_PUBLIC_PROXY_URL : viteEnv?.VITE_PROXY_URL,
+    PROXY_URL: viteEnv?.VITE_PROXY_URL ?? (hasProcess ? process.env.NEXT_PUBLIC_PROXY_URL : undefined),
 };
 
 // Validate required environment variables at module load

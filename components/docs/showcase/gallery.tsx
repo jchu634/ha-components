@@ -104,6 +104,7 @@ const lightVariants = { Default: "Default", Accordion: "Accordion", Popup: "Popu
 function Lighting() {
     const light = useMockLight();
     const contentProps = useContext(MenuContext);
+    const { variants } = useContext(ButtonProvider);
     const [variant, setVariant] = useState<LightVariants>("Default");
     return (
         <Panel
@@ -127,7 +128,7 @@ function Lighting() {
                 </output>
             </div>
             <div data-layout={variant} className={cn(css.light, "flex justify-center-safe overflow-x-auto py-3")}>
-                <LightControls {...light} variant={variant} />
+                <LightControls {...light} variant={variant} popoverButtonVariants={variants} />
             </div>
         </Panel>
     );
