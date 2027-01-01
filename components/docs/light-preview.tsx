@@ -3,15 +3,16 @@
 import { useState } from "react";
 import { LightControls, type LightVariants } from "@/components/ha-ui/light-controls";
 
-export function useMockLight() {
+export function useMockLight(initialBrightness = 130) {
     const [on, setOn] = useState(true);
-    const [brightness, setBrightness] = useState(130);
+    const [brightness, setBrightness] = useState(initialBrightness);
     const [colorTempK, setColorTempK] = useState(3500);
     const [rgbColor, setRgbColor] = useState<[number, number, number]>([87, 150, 245]);
     const [activeMode, setActiveMode] = useState("color_temp");
 
     return {
         on,
+        setOn,
         onToggle: () => setOn(!on),
         brightness,
         setBrightness(value: number) {
