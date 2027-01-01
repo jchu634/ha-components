@@ -1,6 +1,8 @@
+"use client";
+
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
-import type * as React from "react";
+import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -32,6 +34,9 @@ const buttonVariants = cva(
     },
 );
 
+// The docs showcase can supply the primitive used by a consumer's shadcn setup.
+export const ButtonPrimitive = React.createContext<React.ElementType>("button");
+
 function Button({
     className,
     variant,
@@ -42,9 +47,18 @@ function Button({
     VariantProps<typeof buttonVariants> & {
         asChild?: boolean;
     }) {
-    const Comp = asChild ? Slot : "button";
+    const primitive = React.useContext(ButtonPrimitive);
+    const Comp = asChild ? Slot : primitive;
 
-    return <Comp data-slot="button" className={cn(buttonVariants({ variant, size, className }))} {...props} />;
+    return (
+        <Comp
+            data-slot="button"
+            data-variant={variant ?? "default"}
+            data-size={size ?? "default"}
+            className={cn(buttonVariants({ variant, size, className }))}
+            {...props}
+        />
+    );
 }
 
 export { Button, buttonVariants };
