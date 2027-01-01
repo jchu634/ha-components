@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { encodePreset, PRESET_RADII, PRESET_STYLES } from "shadcn/preset";
 import { Button } from "@/components/ui/button";
+import { ChoiceSelect } from "@/components/ui/choice-select";
 import {
     Dialog,
     DialogContent,
@@ -16,7 +17,6 @@ import {
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
-import { ChoiceSelect, PreviewTheme } from "./choice-select";
 import { Gallery } from "./gallery";
 import { bases, defaults, type Settings, surfaces, themes } from "./presets";
 import css from "./preview.module.css";
@@ -289,9 +289,7 @@ export default function Showcase() {
                         </div>
                     </div>
                 </aside>
-                <PreviewTheme value={mode}>
-                    <Gallery settings={settings} />
-                </PreviewTheme>
+                <Gallery settings={settings} mode={mode} />
             </div>
         </div>
     );

@@ -1,11 +1,9 @@
-import { createContext, useContext } from "react";
+"use client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-
-// Radix mounts the open menu outside the gallery, so it needs the same theme explicitly.
-export const PreviewTheme = createContext<"light" | "dark" | undefined>(undefined);
 
 export function ChoiceSelect<T extends string>({
     id,
+    contentProps,
     label,
     value,
     values,
@@ -14,6 +12,7 @@ export function ChoiceSelect<T extends string>({
     className,
 }: {
     id?: string;
+    contentProps?: React.ComponentProps<typeof SelectContent>;
     label: string;
     value: T;
     values: readonly T[];
@@ -21,22 +20,30 @@ export function ChoiceSelect<T extends string>({
     onChange: (value: T) => void;
     className?: string;
 }) {
-    const mode = useContext(PreviewTheme);
+    const items = values.map((option) => ({
+        value: option,
+        label: names?.[option] ?? option.charAt(0).toUpperCase() + option.slice(1),
+    }));
     return (
         <Select
+            items={items}
             value={value}
             onValueChange={(next) => {
-                const option = values.find((item) => item === next);
-                if (option) onChange(option);
+                if (next !== null) onChange(next);
             }}
         >
             <SelectTrigger id={id} size="sm" aria-label={label} className={className}>
                 <SelectValue />
             </SelectTrigger>
-            <SelectContent data-preview-theme={mode} position="popper" align="end" className="border-foreground/30">
-                {values.map((option) => (
+            <SelectContent
+                alignItemWithTrigger={false}
+                align="end"
+                className="border border-foreground/30"
+                {...contentProps}
+            >
+                {items.map(({ value: option, label }) => (
                     <SelectItem key={option} value={option}>
-                        {names?.[option] ?? option.charAt(0).toUpperCase() + option.slice(1)}
+                        {label}
                     </SelectItem>
                 ))}
             </SelectContent>

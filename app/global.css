@@ -2,6 +2,7 @@
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
 @import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 /* A light preview must also opt out of dark utilities inherited from the docs. */
 @custom-variant dark (&:is(.dark *, [data-preview-theme="dark"] *):not(:where([data-preview-theme="light"] *)));

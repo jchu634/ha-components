@@ -5,7 +5,7 @@ import { Switch as SDKSwitch, SwitchThumb } from "@ui-sdk/react/switch";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { Switch as RadixSwitch } from "radix-ui";
-import { type ReactNode, useContext, useState } from "react";
+import { createContext, type ReactNode, useContext, useState } from "react";
 import { Button as AriaButton, Switch as AriaSwitch } from "react-aria-components";
 import CameraPreview from "@/components/docs/camera-preview";
 import { useMockLight } from "@/components/docs/light-preview";
@@ -13,12 +13,15 @@ import WeatherPreview from "@/components/docs/weather-preview";
 import { LightControls, type LightVariants } from "@/components/ha-ui/light-controls";
 import { getSwitchStyle, switchClassName } from "@/components/ha-ui/ui/switch-style";
 import { Button, ButtonPrimitive } from "@/components/ui/button";
+import { ChoiceSelect } from "@/components/ui/choice-select";
 import { cn } from "@/lib/utils";
-import { ChoiceSelect, PreviewTheme } from "./choice-select";
 import { previewStyle, type Settings } from "./presets";
 import css from "./preview.module.css";
 
 const buttons = { base: BaseButton, radix: "button", aria: AriaButton, "ui-sdk": SDKButton } as const;
+
+// Portalled menus need the same scoped palette as their triggers.
+const MenuContext = createContext<{ "data-preview-theme"?: "light" | "dark"; style?: React.CSSProperties }>({});
 
 function DeviceSwitch({ base, name, initial }: { base: Settings["base"]; name: string; initial: boolean }) {
     const [checked, setChecked] = useState(initial);
@@ -101,6 +104,7 @@ const lightVariants = { Default: "Default", Accordion: "Accordion", Popup: "Popu
 
 function Lighting() {
     const light = useMockLight();
+    const contentProps = useContext(MenuContext);
     const [variant, setVariant] = useState<LightVariants>("Default");
     return (
         <Panel
@@ -108,6 +112,7 @@ function Lighting() {
             slug="light"
             action={
                 <ChoiceSelect
+                    contentProps={contentProps}
                     label="Light controls variant"
                     value={variant}
                     values={Object.keys(lightVariants) as LightVariants[]}
@@ -155,6 +160,7 @@ function Camera() {
 }
 
 function Forecast() {
+    const contentProps = useContext(MenuContext);
     const [period, setPeriod] = useState<"daily" | "hourly">("daily");
     return (
         <Panel
@@ -163,6 +169,7 @@ function Forecast() {
             className="w-fit"
             action={
                 <ChoiceSelect
+                    contentProps={contentProps}
                     label="Forecast period"
                     values={["daily", "hourly"] as const}
                     value={period}
@@ -181,37 +188,39 @@ function Forecast() {
     );
 }
 
-export function Gallery({ settings }: { settings: Settings }) {
-    const mode = useContext(PreviewTheme);
+export function Gallery({ settings, mode }: { settings: Settings; mode?: "light" | "dark" }) {
+    const style = { ...previewStyle(settings), colorScheme: mode };
     return (
         <ButtonPrimitive value={buttons[settings.base]}>
-            <section
-                aria-label="Component preview"
-                data-preview-theme={mode}
-                data-style={settings.style}
-                data-base={settings.base}
-                style={{ ...previewStyle(settings), colorScheme: mode }}
-                className={cn(
-                    css.preview,
-                    "flex min-w-0 flex-1 flex-wrap content-center items-start justify-center gap-4 p-2 text-foreground @sm:p-5",
-                )}
-            >
-                <div className="grid min-w-0 max-w-lg flex-[1_1_21rem] gap-4">
-                    <Lighting />
-                    <Panel title="Toggles" slug="toggle">
-                        {["Kitchen lights", "Hallway fan"].map((name, index) => (
-                            <div className="flex items-center justify-between gap-2" key={name}>
-                                {name}
-                                <DeviceSwitch name={name} base={settings.base} initial={index === 0} />
-                            </div>
-                        ))}
-                    </Panel>
-                </div>
-                <div className="grid min-w-0 max-w-lg flex-[1_1_21rem] gap-4">
-                    <Camera />
-                    <Forecast />
-                </div>
-            </section>
+            <MenuContext value={{ "data-preview-theme": mode, style }}>
+                <section
+                    aria-label="Component preview"
+                    data-preview-theme={mode}
+                    data-style={settings.style}
+                    data-base={settings.base}
+                    style={style}
+                    className={cn(
+                        css.preview,
+                        "flex min-w-0 flex-1 flex-wrap content-center items-start justify-center gap-4 p-2 text-foreground @sm:p-5",
+                    )}
+                >
+                    <div className="grid min-w-0 max-w-lg flex-[1_1_21rem] gap-4">
+                        <Lighting />
+                        <Panel title="Toggles" slug="toggle">
+                            {["Kitchen lights", "Hallway fan"].map((name, index) => (
+                                <div className="flex items-center justify-between gap-2" key={name}>
+                                    {name}
+                                    <DeviceSwitch name={name} base={settings.base} initial={index === 0} />
+                                </div>
+                            ))}
+                        </Panel>
+                    </div>
+                    <div className="grid min-w-0 max-w-lg flex-[1_1_21rem] gap-4">
+                        <Camera />
+                        <Forecast />
+                    </div>
+                </section>
+            </MenuContext>
         </ButtonPrimitive>
     );
 }
