@@ -59,7 +59,7 @@ export function Camera({
     aspectRatio = "16/9",
 }: CameraFeedProps) {
     const webRTC = useWebRTC({
-        wsSrc: wsURL || go2rtcUrl(HA_HTTP_URL, entity, ENV.GO2RTC_URL),
+        wsSrc: externalCameraSource ? "" : wsURL || go2rtcUrl(HA_HTTP_URL, entity, ENV.GO2RTC_URL),
         proxy: proxyURL,
         media: "video,audio",
         enabled: !externalCameraSource,
