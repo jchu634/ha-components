@@ -1,0 +1,577 @@
+{
+    "surfaces": {
+        "neutral": {
+            "--background": ["oklch(1 0 0)", "oklch(0.145 0 0)"],
+            "--foreground": ["oklch(0.145 0 0)", "oklch(0.985 0 0)"],
+            "--card": ["oklch(1 0 0)", "oklch(0.205 0 0)"],
+            "--card-foreground": ["oklch(0.145 0 0)", "oklch(0.985 0 0)"],
+            "--popover": ["oklch(1 0 0)", "oklch(0.205 0 0)"],
+            "--popover-foreground": ["oklch(0.145 0 0)", "oklch(0.985 0 0)"],
+            "--primary": ["oklch(0.205 0 0)", "oklch(0.922 0 0)"],
+            "--primary-foreground": ["oklch(0.985 0 0)", "oklch(0.205 0 0)"],
+            "--secondary": ["oklch(0.97 0 0)", "oklch(0.269 0 0)"],
+            "--secondary-foreground": ["oklch(0.205 0 0)", "oklch(0.985 0 0)"],
+            "--muted": ["oklch(0.97 0 0)", "oklch(0.269 0 0)"],
+            "--muted-foreground": ["oklch(0.556 0 0)", "oklch(0.708 0 0)"],
+            "--accent": ["oklch(0.97 0 0)", "oklch(0.269 0 0)"],
+            "--accent-foreground": ["oklch(0.205 0 0)", "oklch(0.985 0 0)"],
+            "--destructive": ["oklch(0.577 0.245 27.325)", "oklch(0.704 0.191 22.216)"],
+            "--border": ["oklch(0.922 0 0)", "oklch(1 0 0 / 10%)"],
+            "--input": ["oklch(0.922 0 0)", "oklch(1 0 0 / 15%)"],
+            "--ring": ["oklch(0.708 0 0)", "oklch(0.556 0 0)"]
+        },
+        "stone": {
+            "--background": ["oklch(1 0 0)", "oklch(0.147 0.004 49.25)"],
+            "--foreground": ["oklch(0.147 0.004 49.25)", "oklch(0.985 0.001 106.423)"],
+            "--card": ["oklch(1 0 0)", "oklch(0.216 0.006 56.043)"],
+            "--card-foreground": ["oklch(0.147 0.004 49.25)", "oklch(0.985 0.001 106.423)"],
+            "--popover": ["oklch(1 0 0)", "oklch(0.216 0.006 56.043)"],
+            "--popover-foreground": ["oklch(0.147 0.004 49.25)", "oklch(0.985 0.001 106.423)"],
+            "--primary": ["oklch(0.216 0.006 56.043)", "oklch(0.923 0.003 48.717)"],
+            "--primary-foreground": ["oklch(0.985 0.001 106.423)", "oklch(0.216 0.006 56.043)"],
+            "--secondary": ["oklch(0.97 0.001 106.424)", "oklch(0.268 0.007 34.298)"],
+            "--secondary-foreground": ["oklch(0.216 0.006 56.043)", "oklch(0.985 0.001 106.423)"],
+            "--muted": ["oklch(0.97 0.001 106.424)", "oklch(0.268 0.007 34.298)"],
+            "--muted-foreground": ["oklch(0.553 0.013 58.071)", "oklch(0.709 0.01 56.259)"],
+            "--accent": ["oklch(0.97 0.001 106.424)", "oklch(0.268 0.007 34.298)"],
+            "--accent-foreground": ["oklch(0.216 0.006 56.043)", "oklch(0.985 0.001 106.423)"],
+            "--destructive": ["oklch(0.577 0.245 27.325)", "oklch(0.704 0.191 22.216)"],
+            "--border": ["oklch(0.923 0.003 48.717)", "oklch(1 0 0 / 10%)"],
+            "--input": ["oklch(0.923 0.003 48.717)", "oklch(1 0 0 / 15%)"],
+            "--ring": ["oklch(0.709 0.01 56.259)", "oklch(0.553 0.013 58.071)"]
+        },
+        "zinc": {
+            "--background": ["oklch(1 0 0)", "oklch(0.141 0.005 285.823)"],
+            "--foreground": ["oklch(0.141 0.005 285.823)", "oklch(0.985 0 0)"],
+            "--card": ["oklch(1 0 0)", "oklch(0.21 0.006 285.885)"],
+            "--card-foreground": ["oklch(0.141 0.005 285.823)", "oklch(0.985 0 0)"],
+            "--popover": ["oklch(1 0 0)", "oklch(0.21 0.006 285.885)"],
+            "--popover-foreground": ["oklch(0.141 0.005 285.823)", "oklch(0.985 0 0)"],
+            "--primary": ["oklch(0.21 0.006 285.885)", "oklch(0.92 0.004 286.32)"],
+            "--primary-foreground": ["oklch(0.985 0 0)", "oklch(0.21 0.006 285.885)"],
+            "--secondary": ["oklch(0.967 0.001 286.375)", "oklch(0.274 0.006 286.033)"],
+            "--secondary-foreground": ["oklch(0.21 0.006 285.885)", "oklch(0.985 0 0)"],
+            "--muted": ["oklch(0.967 0.001 286.375)", "oklch(0.274 0.006 286.033)"],
+            "--muted-foreground": ["oklch(0.552 0.016 285.938)", "oklch(0.705 0.015 286.067)"],
+            "--accent": ["oklch(0.967 0.001 286.375)", "oklch(0.274 0.006 286.033)"],
+            "--accent-foreground": ["oklch(0.21 0.006 285.885)", "oklch(0.985 0 0)"],
+            "--destructive": ["oklch(0.577 0.245 27.325)", "oklch(0.704 0.191 22.216)"],
+            "--border": ["oklch(0.92 0.004 286.32)", "oklch(1 0 0 / 10%)"],
+            "--input": ["oklch(0.92 0.004 286.32)", "oklch(1 0 0 / 15%)"],
+            "--ring": ["oklch(0.705 0.015 286.067)", "oklch(0.552 0.016 285.938)"]
+        },
+        "mauve": {
+            "--background": ["oklch(1 0 0)", "oklch(0.145 0.008 326)"],
+            "--foreground": ["oklch(0.145 0.008 326)", "oklch(0.985 0 0)"],
+            "--card": ["oklch(1 0 0)", "oklch(0.212 0.019 322.12)"],
+            "--card-foreground": ["oklch(0.145 0.008 326)", "oklch(0.985 0 0)"],
+            "--popover": ["oklch(1 0 0)", "oklch(0.212 0.019 322.12)"],
+            "--popover-foreground": ["oklch(0.145 0.008 326)", "oklch(0.985 0 0)"],
+            "--primary": ["oklch(0.212 0.019 322.12)", "oklch(0.922 0.005 325.62)"],
+            "--primary-foreground": ["oklch(0.985 0 0)", "oklch(0.212 0.019 322.12)"],
+            "--secondary": ["oklch(0.96 0.003 325.6)", "oklch(0.263 0.024 320.12)"],
+            "--secondary-foreground": ["oklch(0.212 0.019 322.12)", "oklch(0.985 0 0)"],
+            "--muted": ["oklch(0.96 0.003 325.6)", "oklch(0.263 0.024 320.12)"],
+            "--muted-foreground": ["oklch(0.542 0.034 322.5)", "oklch(0.711 0.019 323.02)"],
+            "--accent": ["oklch(0.96 0.003 325.6)", "oklch(0.263 0.024 320.12)"],
+            "--accent-foreground": ["oklch(0.212 0.019 322.12)", "oklch(0.985 0 0)"],
+            "--destructive": ["oklch(0.577 0.245 27.325)", "oklch(0.704 0.191 22.216)"],
+            "--border": ["oklch(0.922 0.005 325.62)", "oklch(1 0 0 / 10%)"],
+            "--input": ["oklch(0.922 0.005 325.62)", "oklch(1 0 0 / 15%)"],
+            "--ring": ["oklch(0.711 0.019 323.02)", "oklch(0.542 0.034 322.5)"]
+        },
+        "olive": {
+            "--background": ["oklch(1 0 0)", "oklch(0.153 0.006 107.1)"],
+            "--foreground": ["oklch(0.153 0.006 107.1)", "oklch(0.988 0.003 106.5)"],
+            "--card": ["oklch(1 0 0)", "oklch(0.228 0.013 107.4)"],
+            "--card-foreground": ["oklch(0.153 0.006 107.1)", "oklch(0.988 0.003 106.5)"],
+            "--popover": ["oklch(1 0 0)", "oklch(0.228 0.013 107.4)"],
+            "--popover-foreground": ["oklch(0.153 0.006 107.1)", "oklch(0.988 0.003 106.5)"],
+            "--primary": ["oklch(0.228 0.013 107.4)", "oklch(0.93 0.007 106.5)"],
+            "--primary-foreground": ["oklch(0.988 0.003 106.5)", "oklch(0.228 0.013 107.4)"],
+            "--secondary": ["oklch(0.966 0.005 106.5)", "oklch(0.286 0.016 107.4)"],
+            "--secondary-foreground": ["oklch(0.228 0.013 107.4)", "oklch(0.988 0.003 106.5)"],
+            "--muted": ["oklch(0.966 0.005 106.5)", "oklch(0.286 0.016 107.4)"],
+            "--muted-foreground": ["oklch(0.58 0.031 107.3)", "oklch(0.737 0.021 106.9)"],
+            "--accent": ["oklch(0.966 0.005 106.5)", "oklch(0.286 0.016 107.4)"],
+            "--accent-foreground": ["oklch(0.228 0.013 107.4)", "oklch(0.988 0.003 106.5)"],
+            "--destructive": ["oklch(0.577 0.245 27.325)", "oklch(0.704 0.191 22.216)"],
+            "--border": ["oklch(0.93 0.007 106.5)", "oklch(1 0 0 / 10%)"],
+            "--input": ["oklch(0.93 0.007 106.5)", "oklch(1 0 0 / 15%)"],
+            "--ring": ["oklch(0.737 0.021 106.9)", "oklch(0.58 0.031 107.3)"]
+        },
+        "mist": {
+            "--background": ["oklch(1 0 0)", "oklch(0.148 0.004 228.8)"],
+            "--foreground": ["oklch(0.148 0.004 228.8)", "oklch(0.987 0.002 197.1)"],
+            "--card": ["oklch(1 0 0)", "oklch(0.218 0.008 223.9)"],
+            "--card-foreground": ["oklch(0.148 0.004 228.8)", "oklch(0.987 0.002 197.1)"],
+            "--popover": ["oklch(1 0 0)", "oklch(0.218 0.008 223.9)"],
+            "--popover-foreground": ["oklch(0.148 0.004 228.8)", "oklch(0.987 0.002 197.1)"],
+            "--primary": ["oklch(0.218 0.008 223.9)", "oklch(0.925 0.005 214.3)"],
+            "--primary-foreground": ["oklch(0.987 0.002 197.1)", "oklch(0.218 0.008 223.9)"],
+            "--secondary": ["oklch(0.963 0.002 197.1)", "oklch(0.275 0.011 216.9)"],
+            "--secondary-foreground": ["oklch(0.218 0.008 223.9)", "oklch(0.987 0.002 197.1)"],
+            "--muted": ["oklch(0.963 0.002 197.1)", "oklch(0.275 0.011 216.9)"],
+            "--muted-foreground": ["oklch(0.56 0.021 213.5)", "oklch(0.723 0.014 214.4)"],
+            "--accent": ["oklch(0.963 0.002 197.1)", "oklch(0.275 0.011 216.9)"],
+            "--accent-foreground": ["oklch(0.218 0.008 223.9)", "oklch(0.987 0.002 197.1)"],
+            "--destructive": ["oklch(0.577 0.245 27.325)", "oklch(0.704 0.191 22.216)"],
+            "--border": ["oklch(0.925 0.005 214.3)", "oklch(1 0 0 / 10%)"],
+            "--input": ["oklch(0.925 0.005 214.3)", "oklch(1 0 0 / 15%)"],
+            "--ring": ["oklch(0.723 0.014 214.4)", "oklch(0.56 0.021 213.5)"]
+        },
+        "taupe": {
+            "--background": ["oklch(1 0 0)", "oklch(0.147 0.004 49.3)"],
+            "--foreground": ["oklch(0.147 0.004 49.3)", "oklch(0.986 0.002 67.8)"],
+            "--card": ["oklch(1 0 0)", "oklch(0.214 0.009 43.1)"],
+            "--card-foreground": ["oklch(0.147 0.004 49.3)", "oklch(0.986 0.002 67.8)"],
+            "--popover": ["oklch(1 0 0)", "oklch(0.214 0.009 43.1)"],
+            "--popover-foreground": ["oklch(0.147 0.004 49.3)", "oklch(0.986 0.002 67.8)"],
+            "--primary": ["oklch(0.214 0.009 43.1)", "oklch(0.922 0.005 34.3)"],
+            "--primary-foreground": ["oklch(0.986 0.002 67.8)", "oklch(0.214 0.009 43.1)"],
+            "--secondary": ["oklch(0.96 0.002 17.2)", "oklch(0.268 0.011 36.5)"],
+            "--secondary-foreground": ["oklch(0.214 0.009 43.1)", "oklch(0.986 0.002 67.8)"],
+            "--muted": ["oklch(0.96 0.002 17.2)", "oklch(0.268 0.011 36.5)"],
+            "--muted-foreground": ["oklch(0.547 0.021 43.1)", "oklch(0.714 0.014 41.2)"],
+            "--accent": ["oklch(0.96 0.002 17.2)", "oklch(0.268 0.011 36.5)"],
+            "--accent-foreground": ["oklch(0.214 0.009 43.1)", "oklch(0.986 0.002 67.8)"],
+            "--destructive": ["oklch(0.577 0.245 27.325)", "oklch(0.704 0.191 22.216)"],
+            "--border": ["oklch(0.922 0.005 34.3)", "oklch(1 0 0 / 10%)"],
+            "--input": ["oklch(0.922 0.005 34.3)", "oklch(1 0 0 / 15%)"],
+            "--ring": ["oklch(0.714 0.014 41.2)", "oklch(0.547 0.021 43.1)"]
+        }
+    },
+    "themes": {
+        "blue": {
+            "--primary": ["oklch(0.488 0.243 264.376)", "oklch(0.424 0.199 265.638)"],
+            "--primary-foreground": ["oklch(0.97 0.014 254.604)", "oklch(0.97 0.014 254.604)"],
+            "--secondary": ["oklch(0.967 0.001 286.375)", "oklch(0.274 0.006 286.033)"],
+            "--secondary-foreground": ["oklch(0.21 0.006 285.885)", "oklch(0.985 0 0)"]
+        },
+        "violet": {
+            "--primary": ["oklch(0.491 0.27 292.581)", "oklch(0.432 0.232 292.759)"],
+            "--primary-foreground": ["oklch(0.969 0.016 293.756)", "oklch(0.969 0.016 293.756)"],
+            "--secondary": ["oklch(0.967 0.001 286.375)", "oklch(0.274 0.006 286.033)"],
+            "--secondary-foreground": ["oklch(0.21 0.006 285.885)", "oklch(0.985 0 0)"]
+        },
+        "rose": {
+            "--primary": ["oklch(0.514 0.222 16.935)", "oklch(0.455 0.188 13.697)"],
+            "--primary-foreground": ["oklch(0.969 0.015 12.422)", "oklch(0.969 0.015 12.422)"],
+            "--secondary": ["oklch(0.967 0.001 286.375)", "oklch(0.274 0.006 286.033)"],
+            "--secondary-foreground": ["oklch(0.21 0.006 285.885)", "oklch(0.985 0 0)"]
+        },
+        "orange": {
+            "--primary": ["oklch(0.553 0.195 38.402)", "oklch(0.47 0.157 37.304)"],
+            "--primary-foreground": ["oklch(0.98 0.016 73.684)", "oklch(0.98 0.016 73.684)"],
+            "--secondary": ["oklch(0.967 0.001 286.375)", "oklch(0.274 0.006 286.033)"],
+            "--secondary-foreground": ["oklch(0.21 0.006 285.885)", "oklch(0.985 0 0)"]
+        },
+        "emerald": {
+            "--primary": ["oklch(0.508 0.118 165.612)", "oklch(0.432 0.095 166.913)"],
+            "--primary-foreground": ["oklch(0.979 0.021 166.113)", "oklch(0.979 0.021 166.113)"],
+            "--secondary": ["oklch(0.967 0.001 286.375)", "oklch(0.274 0.006 286.033)"],
+            "--secondary-foreground": ["oklch(0.21 0.006 285.885)", "oklch(0.985 0 0)"]
+        },
+        "teal": {
+            "--primary": ["oklch(0.511 0.096 186.391)", "oklch(0.437 0.078 188.216)"],
+            "--primary-foreground": ["oklch(0.984 0.014 180.72)", "oklch(0.984 0.014 180.72)"],
+            "--secondary": ["oklch(0.967 0.001 286.375)", "oklch(0.274 0.006 286.033)"],
+            "--secondary-foreground": ["oklch(0.21 0.006 285.885)", "oklch(0.985 0 0)"]
+        },
+        "pink": {
+            "--primary": ["oklch(0.525 0.223 3.958)", "oklch(0.459 0.187 3.815)"],
+            "--primary-foreground": ["oklch(0.971 0.014 343.198)", "oklch(0.971 0.014 343.198)"],
+            "--secondary": ["oklch(0.967 0.001 286.375)", "oklch(0.274 0.006 286.033)"],
+            "--secondary-foreground": ["oklch(0.21 0.006 285.885)", "oklch(0.985 0 0)"]
+        }
+    },
+    "radii": {
+        "default": "0.625rem",
+        "none": "0",
+        "small": "0.45rem",
+        "medium": "0.625rem",
+        "large": "0.875rem"
+    },
+    "styles": {
+        "nova": {
+            "base": {
+                "button": 0,
+                "switch": 0
+            },
+            "radix": {
+                "button": 0,
+                "switch": 0
+            },
+            "ui-sdk": {
+                "button": 0,
+                "switch": 0
+            },
+            "aria": {
+                "button": 0,
+                "switch": 1
+            }
+        },
+        "vega": {
+            "base": {
+                "button": 1,
+                "switch": 2
+            },
+            "radix": {
+                "button": 1,
+                "switch": 2
+            },
+            "ui-sdk": {
+                "button": 1,
+                "switch": 2
+            },
+            "aria": {
+                "button": 1,
+                "switch": 3
+            }
+        },
+        "maia": {
+            "base": {
+                "button": 2,
+                "switch": 4
+            },
+            "radix": {
+                "button": 2,
+                "switch": 4
+            },
+            "ui-sdk": {
+                "button": 2,
+                "switch": 4
+            },
+            "aria": {
+                "button": 2,
+                "switch": 5
+            }
+        },
+        "lyra": {
+            "base": {
+                "button": 3,
+                "switch": 6
+            },
+            "radix": {
+                "button": 3,
+                "switch": 6
+            },
+            "ui-sdk": {
+                "button": 3,
+                "switch": 6
+            },
+            "aria": {
+                "button": 3,
+                "switch": 7
+            }
+        },
+        "mira": {
+            "base": {
+                "button": 4,
+                "switch": 8
+            },
+            "radix": {
+                "button": 4,
+                "switch": 8
+            },
+            "ui-sdk": {
+                "button": 4,
+                "switch": 8
+            },
+            "aria": {
+                "button": 4,
+                "switch": 9
+            }
+        },
+        "luma": {
+            "base": {
+                "button": 5,
+                "switch": 10
+            },
+            "radix": {
+                "button": 5,
+                "switch": 10
+            },
+            "ui-sdk": {
+                "button": 5,
+                "switch": 10
+            },
+            "aria": {
+                "button": 5,
+                "switch": 11
+            }
+        },
+        "sera": {
+            "base": {
+                "button": 6,
+                "switch": 12
+            },
+            "radix": {
+                "button": 6,
+                "switch": 12
+            },
+            "ui-sdk": {
+                "button": 6,
+                "switch": 12
+            },
+            "aria": {
+                "button": 6,
+                "switch": 13
+            }
+        },
+        "rhea": {
+            "base": {
+                "button": 7,
+                "switch": 14
+            },
+            "radix": {
+                "button": 7,
+                "switch": 14
+            },
+            "ui-sdk": {
+                "button": 7,
+                "switch": 14
+            },
+            "aria": {
+                "button": 7,
+                "switch": 15
+            }
+        }
+    },
+    "buttons": [
+        {
+            "root": "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+            "variant": {
+                "default": "bg-primary text-primary-foreground hover:bg-primary/80",
+                "outline": "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+                "secondary": "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+                "ghost": "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+                "destructive": "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+                "link": "text-primary underline-offset-4 hover:underline"
+            },
+            "size": {
+                "default": "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+                "xs": "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+                "sm": "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+                "lg": "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+                "icon": "size-8",
+                "icon-xs": "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
+                "icon-sm": "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
+                "icon-lg": "size-9"
+            }
+        },
+        {
+            "root": "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+            "variant": {
+                "default": "bg-primary text-primary-foreground hover:bg-primary/80",
+                "outline": "border-border bg-background shadow-xs hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+                "secondary": "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+                "ghost": "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+                "destructive": "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+                "link": "text-primary underline-offset-4 hover:underline"
+            },
+            "size": {
+                "default": "h-9 gap-1.5 px-2.5 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+                "xs": "h-6 gap-1 rounded-[min(var(--radius-md),8px)] px-2 text-xs in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+                "sm": "h-8 gap-1 rounded-[min(var(--radius-md),10px)] px-2.5 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5",
+                "lg": "h-10 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+                "icon": "size-9",
+                "icon-xs": "size-6 rounded-[min(var(--radius-md),8px)] in-data-[slot=button-group]:rounded-md [&_svg:not([class*='size-'])]:size-3",
+                "icon-sm": "size-8 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-md",
+                "icon-lg": "size-10"
+            }
+        },
+        {
+            "root": "group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+            "variant": {
+                "default": "bg-primary text-primary-foreground hover:bg-primary/80",
+                "outline": "border-border bg-input/30 hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+                "secondary": "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+                "ghost": "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+                "destructive": "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+                "link": "text-primary underline-offset-4 hover:underline"
+            },
+            "size": {
+                "default": "h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5",
+                "xs": "h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3",
+                "sm": "h-8 gap-1 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+                "lg": "h-10 gap-1.5 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
+                "icon": "size-9",
+                "icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
+                "icon-sm": "size-8",
+                "icon-lg": "size-10"
+            }
+        },
+        {
+            "root": "group/button inline-flex shrink-0 items-center justify-center rounded-none border border-transparent bg-clip-padding text-xs font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+            "variant": {
+                "default": "bg-primary text-primary-foreground hover:bg-primary/80",
+                "outline": "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+                "secondary": "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+                "ghost": "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+                "destructive": "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+                "link": "text-primary underline-offset-4 hover:underline"
+            },
+            "size": {
+                "default": "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+                "xs": "h-6 gap-1 rounded-none px-2 text-xs has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+                "sm": "h-7 gap-1 rounded-none px-2.5 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+                "lg": "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+                "icon": "size-8",
+                "icon-xs": "size-6 rounded-none [&_svg:not([class*='size-'])]:size-3",
+                "icon-sm": "size-7 rounded-none",
+                "icon-lg": "size-9"
+            }
+        },
+        {
+            "root": "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-xs/relaxed font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+            "variant": {
+                "default": "bg-primary text-primary-foreground hover:bg-primary/80",
+                "outline": "border-border hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-input/30",
+                "secondary": "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+                "ghost": "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+                "destructive": "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+                "link": "text-primary underline-offset-4 hover:underline"
+            },
+            "size": {
+                "default": "h-7 gap-1 px-2 text-xs/relaxed has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+                "xs": "h-5 gap-1 rounded-sm px-2 text-[0.625rem] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-2.5",
+                "sm": "h-6 gap-1 px-2 text-xs/relaxed has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+                "lg": "h-8 gap-1 px-2.5 text-xs/relaxed has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-4",
+                "icon": "size-7 [&_svg:not([class*='size-'])]:size-3.5",
+                "icon-xs": "size-5 rounded-sm [&_svg:not([class*='size-'])]:size-2.5",
+                "icon-sm": "size-6 [&_svg:not([class*='size-'])]:size-3",
+                "icon-lg": "size-8 [&_svg:not([class*='size-'])]:size-4"
+            }
+        },
+        {
+            "root": "group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+            "variant": {
+                "default": "bg-primary text-primary-foreground hover:bg-primary/80",
+                "outline": "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-transparent dark:hover:bg-input/30",
+                "secondary": "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+                "ghost": "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+                "destructive": "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+                "link": "text-primary underline-offset-4 hover:underline"
+            },
+            "size": {
+                "default": "h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5",
+                "xs": "h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3",
+                "sm": "h-8 gap-1 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+                "lg": "h-10 gap-1.5 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
+                "icon": "size-9",
+                "icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
+                "icon-sm": "size-8",
+                "icon-lg": "size-10"
+            }
+        },
+        {
+            "root": "group/button inline-flex shrink-0 items-center justify-center rounded-none border border-transparent bg-clip-padding text-xs font-semibold tracking-widest whitespace-nowrap uppercase transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+            "variant": {
+                "default": "bg-primary text-primary-foreground hover:bg-primary/80",
+                "outline": "border-border bg-transparent hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-input/30",
+                "secondary": "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+                "ghost": "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+                "destructive": "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+                "link": "text-primary underline underline-offset-4 hover:underline"
+            },
+            "size": {
+                "default": "h-10 gap-1.5 px-6 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
+                "xs": "h-7 gap-1 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3",
+                "sm": "h-9 gap-1 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
+                "lg": "h-11 gap-1.5 px-8 has-data-[icon=inline-end]:pr-5 has-data-[icon=inline-start]:pl-5",
+                "icon": "size-10",
+                "icon-xs": "size-7 [&_svg:not([class*='size-'])]:size-3",
+                "icon-sm": "size-9",
+                "icon-lg": "size-11"
+            }
+        },
+        {
+            "root": "group/button inline-flex shrink-0 items-center justify-center rounded-2xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+            "variant": {
+                "default": "bg-primary text-primary-foreground hover:bg-primary/80",
+                "outline": "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-transparent dark:hover:bg-input/30",
+                "secondary": "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+                "ghost": "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+                "destructive": "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+                "link": "text-primary underline-offset-4 hover:underline"
+            },
+            "size": {
+                "default": "h-8 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5",
+                "xs": "h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3",
+                "sm": "h-7 gap-1 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+                "lg": "h-9 gap-1.5 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
+                "icon": "size-8",
+                "icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
+                "icon-sm": "size-7",
+                "icon-lg": "size-9"
+            }
+        }
+    ],
+    "switches": [
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-all outline-none group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-all outline-none not-data-selected:bg-input group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-focus-visible:border-ring data-focus-visible:ring-3 data-focus-visible:ring-ring/50 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/20 data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:not-data-selected:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 data-selected:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-4 group-data-[size=default]/switch:not-data-selected:translate-x-0 group-data-[size=sm]/switch:size-3 group-data-[size=sm]/switch:not-data-selected:translate-x-0 dark:not-data-selected:bg-foreground group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground group-data-[size=default]/switch:data-selected:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-selected:translate-x-[calc(100%-2px)] dark:data-selected:bg-primary-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none not-data-selected:bg-input group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-focus-visible:border-ring data-focus-visible:ring-3 data-focus-visible:ring-ring/50 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/20 data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:not-data-selected:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 data-selected:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-4 group-data-[size=default]/switch:not-data-selected:translate-x-0 group-data-[size=sm]/switch:size-3 group-data-[size=sm]/switch:not-data-selected:translate-x-0 dark:not-data-selected:bg-foreground group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground group-data-[size=default]/switch:data-selected:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-selected:translate-x-[calc(100%-2px)] dark:data-selected:bg-primary-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-all outline-none group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-all outline-none not-data-selected:bg-input group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 data-focus-visible:border-ring data-focus-visible:ring-[3px] data-focus-visible:ring-ring/50 data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/20 data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:not-data-selected:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 data-selected:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-4 group-data-[size=default]/switch:not-data-selected:translate-x-0 group-data-[size=sm]/switch:size-3 group-data-[size=sm]/switch:not-data-selected:translate-x-0 dark:not-data-selected:bg-foreground group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground group-data-[size=default]/switch:data-selected:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-selected:translate-x-[calc(100%-2px)] dark:data-selected:bg-primary-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-all outline-none group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-all outline-none not-data-selected:bg-input group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 data-focus-visible:border-ring data-focus-visible:ring-1 data-focus-visible:ring-ring/50 data-invalid:border-destructive data-invalid:ring-1 data-invalid:ring-destructive/20 data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:not-data-selected:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 data-selected:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-4 group-data-[size=default]/switch:not-data-selected:translate-x-0 group-data-[size=sm]/switch:size-3 group-data-[size=sm]/switch:not-data-selected:translate-x-0 dark:not-data-selected:bg-foreground group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground group-data-[size=default]/switch:data-selected:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-selected:translate-x-[calc(100%-2px)] dark:data-selected:bg-primary-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-all outline-none group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-[size=default]:h-[16.6px] data-[size=default]:w-[28px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-3.5 group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-all outline-none not-data-selected:bg-input group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-focus-visible:border-ring data-focus-visible:ring-2 data-focus-visible:ring-ring/30 data-invalid:border-destructive data-invalid:ring-2 data-invalid:ring-destructive/20 data-[size=default]:h-[16.6px] data-[size=default]:w-[28px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:not-data-selected:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 data-selected:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-3.5 group-data-[size=default]/switch:not-data-selected:translate-x-0 group-data-[size=sm]/switch:size-3 group-data-[size=sm]/switch:not-data-selected:translate-x-0 dark:not-data-selected:bg-foreground group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground group-data-[size=default]/switch:data-selected:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-selected:translate-x-[calc(100%-2px)] dark:data-selected:bg-primary-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-full border-2 transition-all outline-none group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=default]:h-5 data-[size=default]:w-11 data-[size=sm]:h-4 data-[size=sm]:w-7 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary group-has-[:focus-visible]/field-label:data-checked:border-primary data-unchecked:border-transparent data-unchecked:bg-input/90 group-has-[:focus-visible]/field-label:data-unchecked:border-transparent data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block rounded-full bg-background shadow-sm ring-0 transition-transform not-dark:bg-clip-padding group-data-[size=default]/switch:h-4 group-data-[size=default]/switch:w-6 group-data-[size=sm]/switch:h-3 group-data-[size=sm]/switch:w-4 data-checked:translate-x-[calc(100%-8px)] dark:data-checked:bg-primary-foreground data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-full border-2 transition-all outline-none not-data-selected:border-transparent not-data-selected:bg-input/90 group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-focus-visible:border-ring data-focus-visible:ring-3 data-focus-visible:ring-ring/30 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/20 data-[size=default]:h-5 data-[size=default]:w-11 data-[size=sm]:h-4 data-[size=sm]:w-7 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary group-has-[:focus-visible]/field-label:data-checked:border-primary data-unchecked:border-transparent data-unchecked:bg-input/90 group-has-[:focus-visible]/field-label:data-unchecked:border-transparent data-selected:border-primary data-selected:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block rounded-full bg-background shadow-sm ring-0 transition-transform not-dark:bg-clip-padding not-data-selected:translate-x-0 group-data-[size=default]/switch:h-4 group-data-[size=default]/switch:w-6 group-data-[size=sm]/switch:h-3 group-data-[size=sm]/switch:w-4 dark:not-data-selected:bg-foreground data-checked:translate-x-[calc(100%-8px)] dark:data-checked:bg-primary-foreground data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground data-selected:translate-x-[calc(100%-8px)] dark:data-selected:bg-primary-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-none border transition-all outline-none group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-[size=default]:h-4.5 data-[size=default]:w-8.25 data-[size=sm]:h-3.5 data-[size=sm]:w-6.25 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary group-has-[:focus-visible]/field-label:data-checked:border-primary data-unchecked:border-input/50 data-unchecked:bg-input group-has-[:focus-visible]/field-label:data-unchecked:border-input/50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block bg-background ring-0 transition-transform group-data-[size=default]/switch:size-3.5 group-data-[size=sm]/switch:size-2.5 data-checked:translate-x-[calc(100%+2px)] dark:data-checked:bg-primary-foreground data-unchecked:translate-x-0.25 dark:data-unchecked:bg-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-none border transition-all outline-none not-data-selected:border-input/50 not-data-selected:bg-input group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-focus-visible:border-ring data-focus-visible:ring-2 data-focus-visible:ring-ring/30 data-invalid:border-destructive data-invalid:ring-2 data-invalid:ring-destructive/20 data-[size=default]:h-4.5 data-[size=default]:w-8.25 data-[size=sm]:h-3.5 data-[size=sm]:w-6.25 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary group-has-[:focus-visible]/field-label:data-checked:border-primary data-unchecked:border-input/50 data-unchecked:bg-input group-has-[:focus-visible]/field-label:data-unchecked:border-input/50 data-selected:border-primary data-selected:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block bg-background ring-0 transition-transform not-data-selected:translate-x-0.25 group-data-[size=default]/switch:size-3.5 group-data-[size=sm]/switch:size-2.5 dark:not-data-selected:bg-foreground data-checked:translate-x-[calc(100%+2px)] dark:data-checked:bg-primary-foreground data-unchecked:translate-x-0.25 dark:data-unchecked:bg-foreground data-selected:translate-x-[calc(100%+2px)] dark:data-selected:bg-primary-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-2xl border-2 transition-all outline-none group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=default]:h-5 data-[size=default]:w-8 data-[size=sm]:h-4 data-[size=sm]:w-6 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary group-has-[:focus-visible]/field-label:data-checked:border-primary data-unchecked:border-transparent data-unchecked:bg-input/90 group-has-[:focus-visible]/field-label:data-unchecked:border-transparent data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block rounded-2xl bg-background shadow-sm ring-0 transition-transform not-dark:bg-clip-padding group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 data-checked:translate-x-[calc(100%-4px)] dark:data-checked:bg-primary-foreground data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground"
+        },
+        {
+            "track": "peer group/switch relative inline-flex shrink-0 items-center rounded-2xl border-2 transition-all outline-none not-data-selected:border-transparent not-data-selected:bg-input/90 group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-focus-visible:border-ring data-focus-visible:ring-3 data-focus-visible:ring-ring/30 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/20 data-[size=default]:h-5 data-[size=default]:w-8 data-[size=sm]:h-4 data-[size=sm]:w-6 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 dark:data-invalid:border-destructive/50 dark:data-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary group-has-[:focus-visible]/field-label:data-checked:border-primary data-unchecked:border-transparent data-unchecked:bg-input/90 group-has-[:focus-visible]/field-label:data-unchecked:border-transparent data-selected:border-primary data-selected:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "thumb": "pointer-events-none block rounded-2xl bg-background shadow-sm ring-0 transition-transform not-dark:bg-clip-padding not-data-selected:translate-x-0 group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 dark:not-data-selected:bg-foreground data-checked:translate-x-[calc(100%-4px)] dark:data-checked:bg-primary-foreground data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground data-selected:translate-x-[calc(100%-4px)] dark:data-selected:bg-primary-foreground"
+        }
+    ]
+}

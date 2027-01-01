@@ -12,10 +12,10 @@ import { useMockLight } from "@/components/docs/light-preview";
 import WeatherPreview from "@/components/docs/weather-preview";
 import { LightControls, type LightVariants } from "@/components/ha-ui/light-controls";
 import { getSwitchStyle, switchClassName } from "@/components/ha-ui/ui/switch-style";
-import { Button, ButtonProvider, buttonVariants } from "@/components/ui/button";
+import { Button, ButtonProvider } from "@/components/ui/button";
 import { ChoiceSelect } from "@/components/ui/choice-select";
 import { cn } from "@/lib/utils";
-import { previewStyle, type Settings } from "./presets";
+import { previewControls, previewStyle, type Settings } from "./presets";
 import css from "./preview.module.css";
 
 const buttons = { base: BaseButton, radix: "button", aria: AriaButton, "ui-sdk": SDKButton } as const;
@@ -23,26 +23,25 @@ const buttons = { base: BaseButton, radix: "button", aria: AriaButton, "ui-sdk":
 // Portalled menus need the same scoped palette as their triggers.
 const MenuContext = createContext<{ "data-preview-theme"?: "light" | "dark"; style?: React.CSSProperties }>({});
 
-function DeviceSwitch({ base, name, initial }: { base: Settings["base"]; name: string; initial: boolean }) {
+function DeviceSwitch({ settings, name, initial }: { settings: Settings; name: string; initial: boolean }) {
     const [checked, setChecked] = useState(initial);
+    const { base } = settings;
+    const { track, thumb: thumbClass } = previewControls(settings).switch;
     const props = {
+        "data-size": "default",
         "aria-label": name,
         "data-slot": "switch",
         style: getSwitchStyle({ "--switch-width": "6rem", "--switch-height": "2rem" }),
-        className: cn(
-            "inline-flex shrink-0 cursor-pointer items-center border border-transparent outline-none focus-within:ring-3 focus-within:ring-ring/50 transition-colors",
-            checked ? "bg-primary" : "bg-input",
-            switchClassName,
-        ),
+        className: cn(track, switchClassName),
     };
     const thumb = {
         "data-slot": "switch-thumb",
-        className: "pointer-events-none block bg-primary-foreground transition-transform",
+        className: thumbClass,
     };
     if (base === "aria") {
         return (
             <AriaSwitch {...props} isSelected={checked} onChange={setChecked}>
-                <span {...thumb} />
+                <span {...thumb} data-selected={checked || undefined} />
             </AriaSwitch>
         );
     }
@@ -189,9 +188,9 @@ function Forecast() {
 }
 
 export function Gallery({ settings, mode }: { settings: Settings; mode?: "light" | "dark" }) {
-    const style = { ...previewStyle(settings), colorScheme: mode };
+    const style = previewStyle(settings, mode);
     return (
-        <ButtonProvider value={{ component: buttons[settings.base], variants: buttonVariants }}>
+        <ButtonProvider value={{ component: buttons[settings.base], variants: previewControls(settings).button }}>
             <MenuContext value={{ "data-preview-theme": mode, style }}>
                 <section
                     aria-label="Component preview"
@@ -210,7 +209,7 @@ export function Gallery({ settings, mode }: { settings: Settings; mode?: "light"
                             {["Kitchen lights", "Hallway fan"].map((name, index) => (
                                 <div className="flex items-center justify-between gap-2" key={name}>
                                     {name}
-                                    <DeviceSwitch name={name} base={settings.base} initial={index === 0} />
+                                    <DeviceSwitch name={name} settings={settings} initial={index === 0} />
                                 </div>
                             ))}
                         </Panel>

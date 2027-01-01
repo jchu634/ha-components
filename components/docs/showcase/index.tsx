@@ -263,7 +263,7 @@ export default function Showcase() {
                                                 value={theme}
                                                 aria-label={theme}
                                                 title={theme}
-                                                style={{ backgroundColor: themes[theme][0] }}
+                                                style={{ backgroundColor: themes[theme]["--primary"][0] }}
                                                 className={cn(
                                                     "size-6 cursor-pointer border-transparent text-white ring-offset-background after:inset-0 data-checked:ring-1 data-checked:ring-foreground data-checked:ring-offset-2 [&_[data-slot=radio-group-indicator]>span]:bg-white",
                                                     theme === "neutral" && "dark:border-white/40",

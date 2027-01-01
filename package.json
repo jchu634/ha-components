@@ -15,7 +15,8 @@
         "preview": "pnpm registry:build && opennextjs-cloudflare build && opennextjs-cloudflare preview",
         "preview:deploy": "pnpm registry:build && opennextjs-cloudflare build && wrangler preview",
         "deploy": "pnpm registry:build && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-        "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+        "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+        "showcase:sync": "node scripts/sync-showcase.mjs && biome format --write components/docs/showcase/registry.json"
     },
     "dependencies": {
         "@base-ui/react": "^1.9.0",
