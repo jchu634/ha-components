@@ -10,7 +10,8 @@ import {
 import { useEffect, useRef } from "react";
 import { RetryButton } from "@/components/ha-ui/ui/retry-button";
 import { StatusIndicator } from "@/components/ha-ui/ui/status-indicator";
-import { ENV } from "@/lib/haAuth";
+import { ENV, HA_HTTP_URL } from "@/lib/haAuth";
+import { go2rtcUrl } from "@/lib/haUrl";
 import { cn } from "@/lib/utils";
 import { useWebRTC, type WebRTCConnection } from "@/lib/video-rtc";
 import type { EntityId } from "@/types/entity-types";
@@ -58,7 +59,7 @@ export function Camera({
     aspectRatio = "16/9",
 }: CameraFeedProps) {
     const webRTC = useWebRTC({
-        wsSrc: wsURL || `ws://${ENV.HA_HOST}:11984/api/ws?src=${entity}`,
+        wsSrc: wsURL || go2rtcUrl(HA_HTTP_URL, entity, ENV.GO2RTC_URL),
         proxy: proxyURL,
         media: "video,audio",
         enabled: !externalCameraSource,
