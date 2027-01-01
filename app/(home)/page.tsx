@@ -64,14 +64,25 @@ export default function Home() {
                     </p>
 
                     <div className="flex flex-col gap-4 sm:flex-row">
-                        <Button asChild size="lg" className="group gap-2 text-base">
-                            <Link href="/docs">
-                                Get Started
-                                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                            </Link>
+                        <Button
+                            size="lg"
+                            className="group gap-2 text-base"
+                            role="link"
+                            nativeButton={false}
+                            render={<Link href="/docs" />}
+                        >
+                            Get Started
+                            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                         </Button>
-                        <Button asChild size="lg" variant="outline" className="gap-2 text-base">
-                            <Link href="/docs/showcase">View Showcase</Link>
+                        <Button
+                            size="lg"
+                            variant="outline"
+                            className="gap-2 text-base"
+                            role="link"
+                            nativeButton={false}
+                            render={<Link href="/docs/showcase" />}
+                        >
+                            View Showcase
                         </Button>
                     </div>
 
@@ -161,14 +172,24 @@ export default function Home() {
                         minutes.
                     </p>
                     <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                        <Button asChild size="lg" className="group gap-2">
-                            <Link href="/docs/installation/installation">
-                                Read Documentation
-                                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                            </Link>
+                        <Button
+                            size="lg"
+                            className="group gap-2"
+                            role="link"
+                            nativeButton={false}
+                            render={<Link href="/docs/installation/installation" />}
+                        >
+                            Read Documentation
+                            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                         </Button>
-                        <Button asChild size="lg" variant="outline">
-                            <Link href="/docs/advanced/create-your-own">Create Your Own</Link>
+                        <Button
+                            size="lg"
+                            variant="outline"
+                            role="link"
+                            nativeButton={false}
+                            render={<Link href="/docs/advanced/create-your-own" />}
+                        >
+                            Create Your Own
                         </Button>
                     </div>
                 </section>

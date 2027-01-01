@@ -64,13 +64,11 @@ function Setup({ settings }: { settings: Settings }) {
     });
     return (
         <Dialog>
-            <DialogTrigger asChild>
-                <Button size="sm" className="@5xl:flex-1">
-                    <Terminal className="max-[360px]:hidden" />
-                    Use preset
-                </Button>
+            <DialogTrigger render={<Button size="sm" className="@5xl:flex-1" />}>
+                <Terminal className="max-[360px]:hidden" />
+                Use preset
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent className="sm:max-w-lg">
                 <DialogHeader>
                     <DialogTitle>Use preset</DialogTitle>
                     <DialogDescription>
@@ -267,7 +265,7 @@ export default function Showcase() {
                                                 title={theme}
                                                 style={{ backgroundColor: themes[theme][0] }}
                                                 className={cn(
-                                                    "size-6 cursor-pointer border-transparent text-white ring-offset-background data-[state=checked]:ring-1 data-[state=checked]:ring-foreground data-[state=checked]:ring-offset-2 [&_svg]:fill-current",
+                                                    "size-6 cursor-pointer border-transparent text-white ring-offset-background after:inset-0 data-checked:ring-1 data-checked:ring-foreground data-checked:ring-offset-2 [&_[data-slot=radio-group-indicator]>span]:bg-white",
                                                     theme === "neutral" && "dark:border-white/40",
                                                 )}
                                             />

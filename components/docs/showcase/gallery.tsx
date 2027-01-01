@@ -12,7 +12,7 @@ import { useMockLight } from "@/components/docs/light-preview";
 import WeatherPreview from "@/components/docs/weather-preview";
 import { LightControls, type LightVariants } from "@/components/ha-ui/light-controls";
 import { getSwitchStyle, switchClassName } from "@/components/ha-ui/ui/switch-style";
-import { Button, ButtonPrimitive } from "@/components/ui/button";
+import { Button, ButtonProvider, buttonVariants } from "@/components/ui/button";
 import { ChoiceSelect } from "@/components/ui/choice-select";
 import { cn } from "@/lib/utils";
 import { previewStyle, type Settings } from "./presets";
@@ -191,7 +191,7 @@ function Forecast() {
 export function Gallery({ settings, mode }: { settings: Settings; mode?: "light" | "dark" }) {
     const style = { ...previewStyle(settings), colorScheme: mode };
     return (
-        <ButtonPrimitive value={buttons[settings.base]}>
+        <ButtonProvider value={{ component: buttons[settings.base], variants: buttonVariants }}>
             <MenuContext value={{ "data-preview-theme": mode, style }}>
                 <section
                     aria-label="Component preview"
@@ -221,6 +221,6 @@ export function Gallery({ settings, mode }: { settings: Settings; mode?: "light"
                     </div>
                 </section>
             </MenuContext>
-        </ButtonPrimitive>
+        </ButtonProvider>
     );
 }
