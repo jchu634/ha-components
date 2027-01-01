@@ -28,7 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: `https://hacomponents.keshuac.com${page.url}`,
         lastModified: new Date(), // you could add modifiedFromGit if needed
         changeFrequency: "monthly" as const,
-        priority: 0.6,
+        priority: page.url === "/docs/showcase" ? 0.8 : 0.6,
     }));
 
     const posts = await getRegistryEntries();
@@ -39,12 +39,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             lastModified: new Date(),
             changeFrequency: "monthly",
             priority: 1,
-        },
-        {
-            url: "https://hacomponents.keshuac.com/docs/showcase",
-            lastModified: new Date(),
-            changeFrequency: "monthly",
-            priority: 0.8,
         },
         ...docs,
         ...posts,

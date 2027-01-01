@@ -1,0 +1,67 @@
+.showcase :is([data-variant="outline"], [data-slot="select-trigger"]):not(:focus-visible) {
+    border-color: color-mix(in srgb, var(--foreground) 30%, transparent);
+}
+
+.preview {
+    background-color: var(--background);
+    background-image: radial-gradient(var(--border) 0.8px, transparent 0.8px);
+    background-size: 16px 16px;
+}
+
+.preview [data-slot="switch"],
+.preview [data-slot="switch-thumb"] {
+    border-radius: var(--track-radius);
+}
+
+.preview [data-slot="button"],
+.preview button[popovertarget] {
+    border-radius: var(--radius);
+    height: var(--control-height);
+    font-size: var(--control-font);
+    padding: 0 var(--control-padding);
+    box-shadow: none;
+}
+
+.preview [data-size="icon"],
+.preview button[popovertarget] {
+    width: var(--control-height);
+    padding: 0;
+}
+
+.preview [data-size="lg"] {
+    height: calc(var(--control-height) + 0.25rem);
+}
+
+.preview[data-style="sera"] [data-slot="button"] {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+}
+
+.preview:is([data-style="luma"], [data-style="rhea"]) [data-slot="switch-thumb"] {
+    box-shadow: 0 1px 3px #0002;
+}
+
+.light {
+    container: light / inline-size;
+}
+
+/* Reserve space beside the picker for both sliders and the accordion controls. */
+.light[data-layout="Accordion"] [class~="react-colorful"] {
+    max-width: calc(100cqw - 164px);
+}
+
+@container light (width < 19rem) {
+    .light [data-slot="button"][data-size="default"] {
+        padding-inline: 0.25rem;
+        letter-spacing: normal;
+    }
+
+    .light [class~="react-colorful"] {
+        max-width: calc(100cqw - 76px);
+    }
+
+    .light [class~="gap-4"] {
+        column-gap: 0.5rem;
+    }
+}

@@ -3,7 +3,8 @@
 @import "fumadocs-ui/css/preset.css";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* A light preview must also opt out of dark utilities inherited from the docs. */
+@custom-variant dark (&:is(.dark *, [data-preview-theme="dark"] *):not(:where([data-preview-theme="light"] *)));
 
 @theme inline {
     --radius-sm: calc(var(--radius) - 4px);
@@ -43,7 +44,8 @@
     --color-sidebar-ring: var(--sidebar-ring);
 }
 
-:root {
+:root,
+[data-preview-theme="light"] {
     --radius: 0.625rem;
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
@@ -77,7 +79,8 @@
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
 }
-.dark {
+.dark,
+[data-preview-theme="dark"] {
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.205 0 0);
