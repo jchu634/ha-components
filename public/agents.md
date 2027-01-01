@@ -17,9 +17,9 @@ Leave both placeholders literal so shadcn selects the matching files for Base UI
 
 ```json
 {
-  "registries": {
-    "@ha-components": "https://hacomponents.keshuac.com/r/{style}/{name}.json"
-  }
+    "registries": {
+        "@ha-components": "https://hacomponents.keshuac.com/r/{style}/{name}.json"
+    }
 }
 ```
 
@@ -70,11 +70,11 @@ import { Light } from "@/components/ha-ui/light";
 import { HomeAssistantProvider } from "@/providers/HomeAssistantProvider";
 
 export function Dashboard() {
-  return (
-    <HomeAssistantProvider>
-      <Light entity="light.kitchen" />
-    </HomeAssistantProvider>
-  );
+    return (
+        <HomeAssistantProvider>
+            <Light entity="light.kitchen" />
+        </HomeAssistantProvider>
+    );
 }
 ```
 
