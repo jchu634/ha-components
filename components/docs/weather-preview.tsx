@@ -19,6 +19,7 @@ import {
 } from "@mdi/js";
 import Icon from "@mdi/react";
 import { RefreshCcwIcon } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 import { cn } from "@/lib/utils";
@@ -78,7 +79,10 @@ export default function WeatherPreview({
     maximumForecastShown = 7,
     OptionalFeatures,
 }: WeatherProps) {
-    const forecasts = [
+    const [now, setNow] = useState<Date>();
+    const [offset, setOffset] = useState(0);
+    useEffect(() => setNow(new Date()), []);
+    const samples = [
         {
             condition: "windy",
             precipitation_probability: 86,
@@ -161,9 +165,11 @@ export default function WeatherPreview({
         },
     ];
 
-    const now = new Date();
+    // Render local dates only after hydration, since the server can be in a different time zone.
+    if (!now) return <div className="min-h-44" />;
+    const forecasts = [...samples.slice(offset), ...samples.slice(0, offset)];
     return (
-        <div className="not-prose flex w-fit flex-col space-y-4 space-x-4 p-4">
+        <div className="not-prose flex w-fit max-w-full flex-col gap-4 p-4">
             <div className="flex w-full justify-between">
                 {forecasts && (
                     <div className="flex-col">
@@ -177,7 +183,7 @@ export default function WeatherPreview({
 
                         {OptionalFeatures?.includes("humidity") && (
                             <div className="flex">
-                                <p>Humidity: {forecasts[0].humidity}</p>
+                                <p>Humidity: {forecasts[0].humidity}%</p>
                             </div>
                         )}
                         {OptionalFeatures?.includes("rain_chance") && (
@@ -201,13 +207,20 @@ export default function WeatherPreview({
                         )}
                     </div>
                 )}
-                <Button size="icon">
+                <Button
+                    size="icon"
+                    aria-label="Refresh forecast"
+                    onClick={() => {
+                        setOffset((index) => (index + 1) % samples.length);
+                        setNow(new Date());
+                    }}
+                >
                     <RefreshCcwIcon />
                 </Button>
             </div>
 
             {forecasts && (
-                <div className="bg-accent flex rounded-lg p-2">
+                <div className="bg-accent flex justify-between overflow-x-auto rounded-lg p-2">
                     {forecasts.map((forecast, index: number) => {
                         if (index === 0 || index > maximumForecastShown) return null;
                         // clone the base date object

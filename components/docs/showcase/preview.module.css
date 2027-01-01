@@ -1,0 +1,38 @@
+.showcase :is([data-variant="outline"], [data-slot="select-trigger"]):not(:focus-visible) {
+    border-color: color-mix(in srgb, var(--foreground) 30%, transparent);
+}
+
+.preview {
+    background-color: var(--background);
+    background-image: radial-gradient(var(--border) 0.8px, transparent 0.8px);
+    background-size: 16px 16px;
+}
+
+/* Keep white preview cards distinct from the light canvas. */
+.preview[data-preview-theme="light"] {
+    background-color: color-mix(in srgb, var(--background), black 16%);
+}
+
+.light {
+    container: light / inline-size;
+}
+
+/* Reserve space beside the picker for both sliders and the accordion controls. */
+.light[data-layout="Accordion"] [class~="react-colorful"] {
+    max-width: calc(100cqw - 164px);
+}
+
+@container light (width < 19rem) {
+    .light [data-slot="button"][data-size="default"] {
+        padding-inline: 0.25rem;
+        letter-spacing: normal;
+    }
+
+    .light [class~="react-colorful"] {
+        max-width: calc(100cqw - 76px);
+    }
+
+    .light [class~="gap-4"] {
+        column-gap: 0.5rem;
+    }
+}

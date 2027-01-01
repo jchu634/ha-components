@@ -3,7 +3,7 @@
     "pages": [
         "---Introduction---",
         "index",
-        "[Showcase](/docs/showcase)",
+        "showcase",
         "...(root)",
         "---Setup---",
         "...installation",

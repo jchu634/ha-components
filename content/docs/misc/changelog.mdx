@@ -2,56 +2,63 @@
 title: Changelog
 description: HA Components Updates
 ---
+
 ## Overview
+
 HA-Components updates using a rolling release cadence.\
-Despite this, it does utilise a fixed versioning system.
-
-Certain major milestones will be marked by a new version number,\
-Feature and point changes however will not be marked by a new version number.\
-Instead there will be a daily release number created daily, if there were changes made that day.
-
-Versions will be tagged as such:
-- `{Version number}-{date}`
+Nightly releases are dated `YYYY.MM.DD` and published only when there are changes.
 
 ## Changelog
 
+### 2026.12.27
+
+- Updated components to support all new component libraries and styles supported by shadCN.
+
+### 2026.12.09
+
+- CI and documentation fixes
+
 ### 0.2.0-29.12.2025
+
 - Minor bug-fixes
 
 ### 0.2.0 (beta)
+
 - Adjusted generate_entities script
-    - Type file is now written to an "@/" alias resolved path
-    - Entities are now typed
-    - Various tweaks
+  - Type file is now written to an "@/" alias resolved path
+  - Entities are now typed
+  - Various tweaks
 - Video-rtc and camera rewrite
-    - video-rtc has been rewritten from scratch
-    - A retry-button and a status indicator has been added to the camera component
+  - video-rtc has been rewritten from scratch
+  - A retry-button and a status indicator has been added to the camera component
 - Documentation fixes
 
 ### 0.1.0-26.12.2025 (Alpha)
+
 - Improved Vite Compatibility
-    - Weather component now imports properly.
-    - Light sliders no longer have a broken track on Vite
+  - Weather component now imports properly.
+  - Light sliders no longer have a broken track on Vite
 - Documentation fixes
 
 ### 0.1.0-24.12.2025 (Alpha)
+
 - Improved Vite Compatibility
-    - Fixed env variable import issues when using vite.
-    - Fixed ReactNode import to match Vite lint rules
-    - Updated documentation to match actual Vite template
+  - Fixed env variable import issues when using vite.
+  - Fixed ReactNode import to match Vite lint rules
+  - Updated documentation to match actual Vite template
 - Added env variable validation
 - Overhauled type-generation documentation
 - Various Documentation Fixes
 
-
 ### 0.1.0-21.12.2025 (Alpha)
+
 - Overhauled Authentication
-    - Removed need for dedicated Oauth Callback endpoint by directly integrating authCallback functionality into `HomeAssistantProvider`
-    - Updated Auth documentation to reflect changes
-- Changed Vite documentation to no longer rely on TanStack Router 
+  - Removed need for dedicated Oauth Callback endpoint by directly integrating authCallback functionality into `HomeAssistantProvider`
+  - Updated Auth documentation to reflect changes
+- Changed Vite documentation to no longer rely on TanStack Router
 - Added PROXY_URL validation when useProxy is enabled
 - Upgraded website to NextJS 16 and Fumadocs 16
 
-
 ### 0.1.0-alpha
+
 - Initial public release

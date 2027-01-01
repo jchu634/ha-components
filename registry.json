@@ -8,7 +8,7 @@
             "type": "registry:item",
             "title": "Type Generator",
             "description": "Script to generate types",
-            "devDependencies": ["tsx", "ws", "dotenv"],
+            "devDependencies": ["tsx", "ws", "@types/ws", "dotenv"],
             "files": [
                 {
                     "path": "scripts/generate_entities.ts",
