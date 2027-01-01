@@ -2,6 +2,7 @@ import * as fs from "node:fs";
 import { createRequire } from "node:module";
 import dotenv from "dotenv";
 import WebSocket from "ws";
+import { haBaseUrl, haWebSocketUrl } from "@/lib/haUrl";
 
 // ---------- Env Variable Fetch + Validation ----------
 dotenv.config();
@@ -20,9 +21,7 @@ function exitWithError(message: string): never {
 if (!HA_URL) {
     exitWithError("HA_URL is missing");
 }
-if (!HA_PORT) {
-    exitWithError("HA_PORT is missing");
-}
+const socketUrl = haWebSocketUrl(haBaseUrl(HA_URL, HA_PORT));
 
 // (Any Auth token is acceptable)
 const authToken = AUTH_TOKEN || FRAMEWORK_AUTH_TOKEN;
@@ -48,7 +47,7 @@ async function fetchEntities(): Promise<entity[]> {
               ? FRAMEWORK_AUTH_TOKEN
               : undefined;
     return new Promise((resolve, reject) => {
-        const ws = new WebSocket(`ws://${HA_URL}:${HA_PORT}/api/websocket`);
+        const ws = new WebSocket(socketUrl);
 
         ws.on("open", () => {
             console.log("Connected to Home Assistant WebSocket");

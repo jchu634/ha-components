@@ -35,18 +35,14 @@ Add the Auth components:
 
 ### Step 2.2: Set `.env` variables
 #### Vite-based Framework
-If you are using a Vite-based framework, set these variables to match your home assistant config
-```dotenv
-# Example Home Assistant host + port
-VITE_HA_URL=homeassistant.local
-VITE_PUBLIC_HA_PORT=8123
-```
+Set the Home Assistant URL and use your dashboard's origin as the client ID.
 
-Then set `VITE_HA_CLIENT_ID` to your host 
 ```dotenv
-# Example OAuth2 client info
+VITE_HA_URL=https://ha.example.com
 VITE_HA_CLIENT_ID=http://localhost:3000
 ```
+
+For a local instance, you can use `http://homeassistant.local:8123`. See [Auth](/docs/installation/auth) for other URL options.
 
 #### Not Vite-based Framework
 If you are not using a Vite-based framework

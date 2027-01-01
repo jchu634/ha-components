@@ -30,19 +30,15 @@ This Auth setup is written around the default Home Assistant OAuth flow.
 </Tabs>
 
 ## Step 1: Environment Variables
-Set the Environment variables to match your home assistant config
+Enter your Home Assistant URL and set the client ID to your dashboard's origin, including the port if needed.
+You can use `https://`, `http://`, `wss://` or `ws://` for Home Assistant.
+
+Existing hostname and port settings still work. If you switch to a full URL, include any custom port in the URL and remove `NEXT_PUBLIC_HA_PORT` or `VITE_HA_PORT`.
+
 <Tabs items={['NEXT.js', 'Vite', 'Tanstack Start']}>
   <Tab value="NEXT.js">    
     ```dotenv
-    # Example Home Assistant host + port
-    NEXT_PUBLIC_HA_URL=homeassistant.local
-    NEXT_PUBLIC_HA_PORT=8123
-    ```
-    
-    Then set `NEXT_PUBLIC_HA_CLIENT_ID` to your dashboard host 
-
-    ```dotenv
-    # Example OAuth2 client info
+    NEXT_PUBLIC_HA_URL=https://ha.example.com
     NEXT_PUBLIC_HA_CLIENT_ID=http://localhost:3000
     ```
 
@@ -56,14 +52,7 @@ Set the Environment variables to match your home assistant config
   </Tab>
   <Tab value="Vite">
     ```dotenv
-    # Example Home Assistant host + port
-    VITE_HA_URL=homeassistant.local
-    VITE_PUBLIC_HA_PORT=8123
-    ```
-
-    Then set `VITE_HA_CLIENT_ID` to your host 
-    ```dotenv
-    # Example OAuth2 client info
+    VITE_HA_URL=https://ha.example.com
     VITE_HA_CLIENT_ID=http://localhost:3000
     ```
 
@@ -77,15 +66,7 @@ Set the Environment variables to match your home assistant config
   </Tab>
   <Tab value="Tanstack Start">
     ```dotenv
-    # Example Home Assistant host + port
-    VITE_HA_URL=homeassistant.local
-    VITE_PUBLIC_HA_PORT=8123
-    ```
-
-    Then set `VITE_HA_CLIENT_ID` to your host 
-
-    ```dotenv
-    # Example OAuth2 client info
+    VITE_HA_URL=https://ha.example.com
     VITE_HA_CLIENT_ID=http://localhost:3000
     ```
 

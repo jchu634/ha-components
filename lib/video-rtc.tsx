@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { streamWebSocketUrl } from "@/lib/haUrl";
 
 export type ConnectionStatus = "connecting" | "connected" | "disconnected" | "error";
 
@@ -206,9 +207,7 @@ export function useWebRTC({
             };
 
             // 5. Create WebSocket AFTER PeerConnection is fully configured
-            let wsUrl = wsSrc;
-            if (proxy) wsUrl = `${proxy}?target=${encodeURIComponent(wsUrl)}`;
-            const ws = new WebSocket(wsUrl);
+            const ws = new WebSocket(streamWebSocketUrl(wsSrc, proxy));
             wsRef.current = ws;
 
             // 6. WebSocket event handlers

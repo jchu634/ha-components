@@ -9,6 +9,7 @@
             "title": "Type Generator",
             "description": "Script to generate types",
             "devDependencies": ["tsx", "ws", "@types/ws", "dotenv"],
+            "registryDependencies": ["@ha-components/auth"],
             "files": [
                 {
                     "path": "scripts/generate_entities.ts",
@@ -39,6 +40,11 @@
                 {
                     "path": "lib/haAuth.ts",
                     "target": "lib/haAuth.ts",
+                    "type": "registry:lib"
+                },
+                {
+                    "path": "lib/haUrl.ts",
+                    "target": "lib/haUrl.ts",
                     "type": "registry:lib"
                 },
                 {

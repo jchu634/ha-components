@@ -1,4 +1,5 @@
-import { clearTokens, ENV, getTimeToExpiryMs, login, refreshAccessToken } from "@/lib/haAuth";
+import { clearTokens, getTimeToExpiryMs, login, refreshAccessToken } from "@/lib/haAuth";
+import { haWebSocketUrl } from "@/lib/haUrl";
 
 export interface HAEntityState {
     entity_id: string;
@@ -17,10 +18,7 @@ class HAWebSocket {
 
     async connect(baseUrl: string, token: string, useProxy: boolean = false): Promise<void> {
         return new Promise((resolve, reject) => {
-            const HA_HOST = ENV.HA_HOST;
-            const HA_PORT = ENV.HA_PORT;
-            const haWsUrl = `ws://${HA_HOST}:${HA_PORT}/api/websocket`;
-            const fullUrl = useProxy ? `${baseUrl}/ha` : haWsUrl;
+            const fullUrl = haWebSocketUrl(baseUrl, useProxy);
 
             console.log("[HA WS] Connecting:", fullUrl);
             this.ws = new WebSocket(fullUrl);

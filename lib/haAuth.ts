@@ -5,13 +5,21 @@
  * and an optional long-lived token override (NEXT_PUBLIC_HA_LONG_LIVED_TOKEN).
  */
 
+import { haBaseUrl } from "@/lib/haUrl";
+
 const viteEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
 const hasProcess = typeof process !== "undefined";
+const haUrl = viteEnv?.VITE_HA_URL ?? (hasProcess ? process.env.NEXT_PUBLIC_HA_URL : undefined);
+const haPort = viteEnv?.VITE_HA_PORT ?? (hasProcess ? process.env.NEXT_PUBLIC_HA_PORT : undefined);
+
+if (!haUrl) throw new Error("Missing NEXT_PUBLIC_HA_URL or VITE_HA_URL");
+export const HA_HTTP_URL = haBaseUrl(haUrl, haPort);
+const ha = new URL(HA_HTTP_URL);
 
 export const ENV = {
-    HA_HOST: viteEnv?.VITE_HA_URL ?? (hasProcess ? process.env.NEXT_PUBLIC_HA_URL : undefined),
-
-    HA_PORT: viteEnv?.VITE_HA_PORT ?? (hasProcess ? process.env.NEXT_PUBLIC_HA_PORT : undefined),
+    HA_HOST: ha.hostname,
+    HA_PORT: ha.port || (ha.protocol === "https:" ? "443" : "80"),
+    GO2RTC_URL: viteEnv?.VITE_GO2RTC_URL ?? (hasProcess ? process.env.NEXT_PUBLIC_GO2RTC_URL : undefined),
 
     // OAuth2 app credentials (must match Home Assistant config)
     CLIENT_ID: viteEnv?.VITE_HA_CLIENT_ID ?? (hasProcess ? process.env.NEXT_PUBLIC_HA_CLIENT_ID : undefined),
@@ -23,23 +31,7 @@ export const ENV = {
     PROXY_URL: viteEnv?.VITE_PROXY_URL ?? (hasProcess ? process.env.NEXT_PUBLIC_PROXY_URL : undefined),
 };
 
-// Validate required environment variables at module load
-const requiredEnvVars = [
-    { key: "HA_HOST", value: ENV.HA_HOST },
-    { key: "HA_PORT", value: ENV.HA_PORT },
-    { key: "CLIENT_ID", value: ENV.CLIENT_ID },
-];
-
-const missingVars = requiredEnvVars.filter(({ value }) => !value);
-if (missingVars.length > 0) {
-    const missing = missingVars.map(({ key }) => key).join(", ");
-    throw new Error(
-        `Missing required environment variables: ${missing}. ` +
-            `Please set NEXT_PUBLIC_* or VITE_* prefixed versions.`,
-    );
-}
-
-const HA_HTTP_URL = `http://${ENV.HA_HOST}:${ENV.HA_PORT}`;
+if (!ENV.CLIENT_ID) throw new Error("Missing NEXT_PUBLIC_HA_CLIENT_ID or VITE_HA_CLIENT_ID");
 
 const STORAGE_KEY = "ha_tokens";
 

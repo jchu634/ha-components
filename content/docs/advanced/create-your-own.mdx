@@ -4,13 +4,16 @@ description: Creating your own components.
 ---
 
 ## About
+
 Most components in HA-Components are functionally built around the `haWebsocket` lib, which provides a shared websocket adapter to interact with HA via the websocket api.\
 This doc acts as documentation if you want to use its capabilities to build your own components.
 
 ## Pre-Requisites
-To utilise these APIs, you must have [Auth](docs/installation/auth) set-up.
+
+To utilise these APIs, you must have [Auth](/docs/installation/auth) set-up.
 
 Additionally, import `haWebSocket`.
+
 ```jsx
 import { haWebSocket } from "@/lib/haWebsocket";
 ```
@@ -18,6 +21,7 @@ import { haWebSocket } from "@/lib/haWebsocket";
 ## API
 
 ### Controlling Entities
+
 Services are the primary way to control HA entities.\
 See docs [here](https://data.home-assistant.io/docs/services/)
 
@@ -51,6 +55,7 @@ For controlling entities use `haWebSocket.callService`
 </Tabs>
 
 ### Controlling Entities with Returned Data
+
 Some services return data, for those services use `haWebSocket.callServiceWithResponse`
 
 <Tabs items={['Generic', 'Example']}>
@@ -86,10 +91,11 @@ Some services return data, for those services use `haWebSocket.callServiceWithRe
   </Tab>
 </Tabs>
 
-
 ### Fetching Entity State
-For getting the current state of an entity, 
+
+For getting the current state of an entity,
 use `getState`
+
 <Tabs items={['Generic', 'Example']}>
   <Tab value="Generic">    
     ``` jsx
@@ -135,45 +141,91 @@ use `getState`
         return () => haWebSocket.removeStateListener(entity, handler);
     }, [entity]);
     ```
+
   </Tab>
 </Tabs>
 
 ## Exception: Camera
-The camera component does not utilise `haWebSocket` nor does it require Auth.\
-This is because it doesn't touch the HA apis at all, it directly accesses the HA internally hosted Go2RTC server.\
-If you want to write your own camera component, you will need to use the `video-rtc` lib instead.
-<Tabs items={['Generic', 'Example']}>
-  <Tab value="Generic">    
-    ```jsx
-    import { useWebRTCVideo } from "@/lib/video-rtc";
 
-    const camera = useWebRTCVideo({
-        wsSrc: wsURL 
-        retryDelay: retryDelay,
-        maxRetryAttempts: maxRetryAttempts,
-        video: videoProps,
-    });
+The [Camera](/docs/components/camera) component uses a separate WebSocket to negotiate a WebRTC connection with go2rtc.
+The `useWebRTC` hook returns the resulting `MediaStream`, connection status and a manual retry function.
+
+Use `go2rtcUrl(HA_HTTP_URL, entity, ENV.GO2RTC_URL)` to follow the dashboard's camera settings. For example, a go2rtc base URL of `https://video.example.com/rtc` and an entity ID of `camera.door` produce `wss://video.example.com/rtc/api/ws?src=camera.door`.
+
+<Tabs items={['Generic', 'Example']}>
+  <Tab value="Generic">
+    Pass a full stream URL to `wsSrc`. This hook sets reconnect defaults that callers can override.
+
+    ```ts
+    import { useWebRTC, type UseWebRTCOptions } from "@/lib/video-rtc";
+
+    export function useCamera(wsSrc: string, options: Omit<UseWebRTCOptions, "wsSrc"> = {}) {
+        return useWebRTC({
+            wsSrc,
+            media: "video,audio",
+            autoReconnect: true,
+            retryDelay: 5000,
+            maxReconnectAttempts: 5,
+            ...options,
+        });
+    }
     ```
+
   </Tab>
   <Tab value="Example">
-    Example from [`camera`](https://github.com/jchu634/ha-components/blob/main/components/ha-ui/camera.tsx) component
-    ```jsx
-    import { useWebRTCVideo } from "@/lib/video-rtc";
+    This player follows the [camera component](https://github.com/jchu634/ha-components/blob/main/components/ha-ui/camera.tsx). Pass `wsURL` to override the stream for one camera, or pass an existing `WebRTCConnection` as `externalCameraSource` to share a feed between players.
 
-    const camera = useWebRTCVideo({
-        wsSrc: wsURL || `ws://${process.env.NEXT_PUBLIC_HA_URL}:11984/api/ws?src=${entity}`,
-        ...(proxyURL ? { proxy: proxyURL } : {}),
-        retryDelay: 5000, // retry every 5s
-        maxRetryAttempts: 10,
-        video: { autoPlay: true, muted: true, controls: false, tabIndex: -1 },
-    });
-        ...
-    <video
-        slot="media"
-        {...camera.videoProps}
-        className={aspectRatioMap[aspectRatio]}
-    />
+    ```tsx
+    "use client";
 
+    import { useEffect, useRef } from "react";
+    import { ENV, HA_HTTP_URL } from "@/lib/haAuth";
+    import { go2rtcUrl } from "@/lib/haUrl";
+    import { useWebRTC, type WebRTCConnection } from "@/lib/video-rtc";
+    import type { EntityId } from "@/types/entity-types";
+
+    interface CameraFeedProps {
+        entity: EntityId;
+        wsURL?: string;
+        proxyURL?: string;
+        externalCameraSource?: WebRTCConnection;
+    }
+
+    export function CameraFeed({ entity, wsURL, proxyURL, externalCameraSource }: CameraFeedProps) {
+        const video = useRef<HTMLVideoElement>(null);
+        const local = useWebRTC({
+            wsSrc: wsURL || go2rtcUrl(HA_HTTP_URL, entity, ENV.GO2RTC_URL),
+            proxy: proxyURL,
+            enabled: !externalCameraSource,
+            media: "video,audio",
+            autoReconnect: true,
+            retryDelay: 5000,
+            maxReconnectAttempts: 5,
+        });
+        const { mediaStream, status, error, retry } = externalCameraSource ?? local;
+
+        useEffect(() => {
+            const player = video.current;
+            if (!player) return;
+            player.srcObject = mediaStream;
+            return () => {
+                player.srcObject = null;
+            };
+        }, [mediaStream]);
+
+        return (
+            <figure>
+                <video ref={video} autoPlay muted playsInline controls />
+                <figcaption aria-live="polite">{error?.message ?? status}</figcaption>
+                {status === "error" && (
+                    <button type="button" onClick={retry}>Retry stream</button>
+                )}
+            </figure>
+        );
+    }
     ```
+
+    Setting `enabled` to `false` keeps the hook call unconditional without opening a second connection. On cleanup, detach the stream from the video element. Stopping its tracks would interrupt every player sharing that stream.
+
   </Tab>
 </Tabs>
