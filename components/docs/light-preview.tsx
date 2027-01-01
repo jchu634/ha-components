@@ -3,21 +3,30 @@
 import { useState } from "react";
 import { LightControls, type LightVariants } from "@/components/ha-ui/light-controls";
 
-export function useMockLight(initialBrightness = 130) {
-    const [on, setOn] = useState(true);
-    const [brightness, setBrightness] = useState(initialBrightness);
-    const [colorTempK, setColorTempK] = useState(3500);
-    const [rgbColor, setRgbColor] = useState<[number, number, number]>([87, 150, 245]);
+const defaultBrightness = 130;
+const defaultRgb: [number, number, number] = [87, 150, 245];
+
+export function useMockLight(initialBrightness = defaultBrightness, initialTemperature = 3500) {
+    const [on, setOn] = useState(initialBrightness > 0);
+    const [lastBrightness, setLastBrightness] = useState(initialBrightness || defaultBrightness);
+    const [colorTempK, setColorTempK] = useState(initialTemperature);
+    const [rgbColor, setRgbColor] = useState(defaultRgb);
     const [activeMode, setActiveMode] = useState("color_temp");
 
     return {
         on,
-        setOn,
-        onToggle: () => setOn(!on),
-        brightness,
+        onToggle: () => setOn((current) => !current),
+        brightness: on ? lastBrightness : 0,
         setBrightness(value: number) {
             setOn(value > 0);
-            setBrightness(value);
+            if (value > 0) setLastBrightness(value);
+        },
+        applyPreset(brightness: number, temperature: number) {
+            setOn(brightness > 0);
+            setLastBrightness(brightness || defaultBrightness);
+            setColorTempK(temperature);
+            setRgbColor(defaultRgb);
+            setActiveMode("color_temp");
         },
         colorTempK,
         setColorTempK(value: number) {

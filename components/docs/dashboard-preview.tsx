@@ -20,18 +20,15 @@ const scenes = [
 const panel = "flex min-w-0 flex-col justify-between gap-3 rounded-2xl border bg-card p-4 shadow-xs";
 
 export function DashboardPreview() {
-    const light = useMockLight(scenes[0].brightness);
+    const [selectedScene, setSelectedScene] = useState(scenes[0].name);
+    const light = useMockLight(scenes[0].brightness, scenes[0].temperature);
     const [fan, setFan] = useState(scenes[0].fan);
     const [locked, setLocked] = useState(scenes[0].locked);
-    const brightness = light.on ? light.brightness : 0;
     const LockIcon = locked ? LockKeyhole : LockKeyholeOpen;
 
     function applyScene(scene: (typeof scenes)[number]) {
-        light.setActiveMode("color_temp");
-        light.setColorTempK(scene.temperature);
-        // Keep the last brightness so switching the light back on restores it.
-        if (scene.brightness) light.setBrightness(scene.brightness);
-        else light.setOn(false);
+        setSelectedScene(scene.name);
+        light.applyPreset(scene.brightness, scene.temperature);
         setFan(scene.fan);
         setLocked(scene.locked);
     }
@@ -46,12 +43,7 @@ export function DashboardPreview() {
             <div className="grid gap-4 p-3 @md:p-5 @2xl:grid-cols-2 @4xl:grid-cols-[1.35fr_minmax(17rem,1fr)_minmax(16.5rem,1fr)] @5xl:p-6">
                 <fieldset aria-label="Home scenes" className="col-span-full flex min-w-0 gap-2 @md:justify-self-end">
                     {scenes.map((scene) => {
-                        const active =
-                            scene.fan === fan &&
-                            scene.locked === locked &&
-                            scene.brightness === brightness &&
-                            (!light.on ||
-                                (light.activeMode === "color_temp" && light.colorTempK === scene.temperature));
+                        const active = selectedScene === scene.name;
                         return (
                             <TriggerButtonPreview
                                 key={scene.name}
@@ -74,7 +66,7 @@ export function DashboardPreview() {
                             <Lightbulb className="size-5 text-amber-500" /> Ceiling light
                         </h3>
                         <output className="text-sm text-muted-foreground tabular-nums">
-                            {light.on ? `${Math.round((brightness / 255) * 100)}%` : "Off"}
+                            {light.on ? `${Math.round((light.brightness / 255) * 100)}%` : "Off"}
                         </output>
                     </div>
                     <div className={cn(css.light, "flex flex-1 items-center justify-center-safe overflow-x-auto py-1")}>
