@@ -4,14 +4,16 @@ description: How to deploy your app.
 ---
 
 ## Standard hosting (Recommended)
-If you deploy using a node server or via a some other static hosting service, there are no changes needed by HA-Components.
+For an HTTPS dashboard, use `https://` or `wss://` for [Home Assistant](/docs/installation/auth) and any separate [go2rtc server](/docs/components/camera).
+
+If you use a reverse proxy, enter the URL you open in your browser and make sure the proxy supports WebSockets.
 
 
 ## Home Assistant Hosting
 
 ## Step 1: Set up your framework to build statically
 <Callout>
-  Note: remember to set your `NEXT_HA_REDIRECT_URI || VITE_HA_REDIRECT_URL` env variable path to be `/local/auth/callback/index.html` instead of `/auth/callback/`
+  Set `NEXT_PUBLIC_HA_CLIENT_ID` or `VITE_HA_CLIENT_ID` to the origin hosting your dashboard, for example `https://ha.example.com`.
 </Callout>
 <Tabs items={['NEXT.js', 'Vite', 'Tanstack Start']}>
   <Tab value="NEXT.js">    
@@ -47,4 +49,4 @@ To make HA host your build, move your build to the the `/homeassistant/www/` pat
 This can be done several ways e.g. ssh, code server. How it is done is left to your descretion.\
 
 ## Step 3: Access your Dashboard
-You can then access your dashboard by navigating to [http://homeassistant.local:8123/local/index.html](http://homeassistant.local:8123/local/index.html)
+Open `/local/index.html` on your Home Assistant instance, for example `https://ha.example.com/local/index.html` or [http://homeassistant.local:8123/local/index.html](http://homeassistant.local:8123/local/index.html).

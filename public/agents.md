@@ -38,22 +38,23 @@ Review overwrite prompts carefully, especially for shared shadcn primitives and 
 ## Connect to Home Assistant
 
 Set the variables for the app's framework in its local environment.
-Use the Home Assistant hostname without a scheme or port.
+Use the Home Assistant base URL reachable from the browser, including any port or reverse proxy path.
 The OAuth client ID is the dashboard origin, including its actual port.
 
-| Next.js                    | Vite / TanStack Start | Example value           |
-| -------------------------- | --------------------- | ----------------------- |
-| `NEXT_PUBLIC_HA_URL`       | `VITE_HA_URL`         | `homeassistant.local`   |
-| `NEXT_PUBLIC_HA_PORT`      | `VITE_HA_PORT`        | `8123`                  |
-| `NEXT_PUBLIC_HA_CLIENT_ID` | `VITE_HA_CLIENT_ID`   | `http://localhost:3000` |
+| Next.js                    | Vite / TanStack Start | Example value               |
+| -------------------------- | --------------------- | --------------------------- |
+| `NEXT_PUBLIC_HA_URL`       | `VITE_HA_URL`         | `https://ha.example.com`    |
+| `NEXT_PUBLIC_HA_CLIENT_ID` | `VITE_HA_CLIENT_ID`   | `http://localhost:3000`     |
+| `NEXT_PUBLIC_GO2RTC_URL`   | `VITE_GO2RTC_URL`     | `https://video.example.com` |
+
+For HTTPS dashboards, use `https://` or `wss://`. Existing hostname and port settings still work. Set the optional go2rtc URL only when the camera server uses a different address.
 
 Restart the dev server after changing these values.
 Use OAuth for browser sign-in. Keep access tokens out of client-visible variables, source control, logs and chat.
-The supplied direct connection uses HTTP and WebSocket (`ws://`). Check transport requirements before deploying an HTTPS dashboard.
 
 ## Generate entity types
 
-Check where the CLI placed `scripts/generate_entities.ts`. Run it from the app root with the Home Assistant host, port and a private `AUTH_TOKEN` available to the process. The script loads `.env` by default. If the app uses `.env.local`, supply those values to the process explicitly.
+Check where the CLI placed `scripts/generate_entities.ts`. Run it from the app root with the same Home Assistant URL settings and a private `AUTH_TOKEN` available to the process. The script loads `.env` by default. If the app uses `.env.local`, supply those values to the process explicitly.
 
 ```sh
 pnpm exec tsx scripts/generate_entities.ts
