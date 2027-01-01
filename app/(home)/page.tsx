@@ -1,237 +1,148 @@
-"use client";
-
-import { ArrowRight, Code2, Palette, Zap } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
-import CameraPreview from "@/components/docs/camera-preview";
-import LightPreview from "@/components/docs/light-preview";
-import TogglePreview from "@/components/docs/toggle-preview";
+import { DashboardPreview } from "@/components/docs/dashboard-preview";
 import ThemeToggle from "@/components/theme-toggle";
-import { Button } from "@/components/ui/button";
-import { funnel, lexend } from "@/lib/fonts";
-import { GHLogoDarkIcon, GHLogoIcon, Logo } from "@/lib/svg";
+import { funnel } from "@/lib/fonts";
+import { GHLogoIcon, Logo } from "@/lib/svg";
 import { cn } from "@/lib/utils";
 
-export default function Home() {
+const container = "mx-auto w-[90%] max-w-[1180px]";
+const heading = "text-[clamp(1.7rem,3vw,2.15rem)] leading-tight font-semibold tracking-[-0.045em]";
+const description = cn(funnel.className, "text-lg leading-relaxed text-zinc-600 dark:text-zinc-400");
+const action =
+    "inline-flex items-center justify-center gap-2 rounded-lg border-2 px-3 py-3 text-[13px] font-medium transition-colors sm:px-5 sm:text-[15px] [&>svg]:size-4";
+const primary = cn(action, "border-transparent bg-blue-600 text-white hover:bg-blue-700");
+const secondary = cn(
+    action,
+    "border-zinc-300 hover:border-zinc-400 hover:bg-muted dark:border-zinc-600 dark:hover:border-zinc-400",
+);
+
+function Header() {
     return (
-        <div className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-white to-zinc-50 dark:from-zinc-950 dark:to-zinc-900">
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
-
-            <div className="relative mx-auto max-w-7xl px-6 py-12 sm:px-8 lg:px-12">
-                <nav className="mb-16 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <Logo className="size-10 opacity-90" />
-                        <span className={cn("text-xl font-bold text-zinc-900 dark:text-white", lexend.className)}>
-                            HA Components
-                        </span>
-                    </div>
-                    <div className="flex items-center gap-4">
-                        <a
-                            href="https://github.com/jchu634/ha-components"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-2 text-sm text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-                        >
-                            <GHLogoIcon className="hidden size-4 dark:block" />
-                            <GHLogoDarkIcon className="size-4 dark:hidden" />
-                            <span className="hidden sm:inline">GitHub</span>
-                        </a>
-                        <ThemeToggle variant="outline" size="icon" />
-                    </div>
-                </nav>
-
-                <section className="mb-24 flex flex-col space-y-8">
-                    <h1
-                        className={cn(
-                            "max-w-4xl text-6xl font-bold tracking-tight text-zinc-900 sm:text-7xl dark:text-white",
-                            lexend.className,
-                        )}
+        <header className="border-b">
+            <nav aria-label="Main" className={cn(container, "flex h-16 items-center justify-between sm:h-20")}>
+                <Link
+                    href="/"
+                    className="flex items-center gap-1.5 text-[15px] font-semibold tracking-tight sm:gap-2 sm:text-xl"
+                >
+                    <Logo aria-hidden accent="var(--color-blue-600)" className="size-8 sm:size-10" />
+                    HA Components
+                </Link>
+                <div className="flex items-center gap-3 text-sm font-medium sm:gap-7">
+                    <Link href="/docs" aria-label="Documentation" className="py-2 hover:text-blue-500">
+                        <span className="hidden sm:inline">Documentation</span>
+                        <span className="sm:hidden">Docs</span>
+                    </Link>
+                    <a
+                        href="https://github.com/jchu634/ha-components"
+                        aria-label="GitHub"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 py-2 hover:text-blue-500"
                     >
-                        Build Beautiful{" "}
-                        <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-                            Home Assistant
-                        </span>{" "}
-                        Dashboards
-                    </h1>
+                        <GHLogoIcon aria-hidden className="size-[18px] [&_path]:fill-current" />
+                        <span className="hidden sm:inline">GitHub</span>
+                    </a>
+                    <div className="sm:border-l sm:pl-5">
+                        <ThemeToggle
+                            variant="ghost"
+                            size="icon-lg"
+                            className="rounded-full border-2 border-zinc-300 dark:border-zinc-600"
+                        />
+                    </div>
+                </div>
+            </nav>
+        </header>
+    );
+}
 
-                    <p
-                        className={cn(
-                            "max-w-2xl text-xl leading-relaxed text-zinc-600 dark:text-zinc-400",
-                            funnel.className,
-                        )}
-                    >
+function Intro() {
+    return (
+        <section className="border-b">
+            <div className="grid items-center gap-6 py-12 min-[900px]:grid-cols-[53%_44%] min-[900px]:justify-between lg:py-16">
+                <h1 className="text-[min(11.5vw,4.5rem)] leading-[1.03] font-bold tracking-[-0.058em] min-[900px]:text-[min(6.2vw,4.75rem)]">
+                    Build Beautiful{" "}
+                    <span className="block w-fit bg-linear-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent dark:from-blue-400 dark:to-cyan-400">
+                        Home Assistant
+                    </span>{" "}
+                    Dashboards
+                </h1>
+                <div className="max-w-lg">
+                    <p className={cn(description, "text-pretty lg:text-xl")}>
                         Free and open-source components that give you complete control. Copy, paste, and customize to
                         create the perfect smart home interface.
                     </p>
-
-                    <div className="flex flex-col gap-4 sm:flex-row">
-                        <Button
-                            size="lg"
-                            className="group gap-2 text-base"
-                            role="link"
-                            nativeButton={false}
-                            render={<Link href="/docs" />}
-                        >
-                            Get Started
-                            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                        </Button>
-                        <Button
-                            size="lg"
-                            variant="outline"
-                            className="gap-2 text-base"
-                            role="link"
-                            nativeButton={false}
-                            render={<Link href="/docs/showcase" />}
-                        >
+                    <ul className={cn(funnel.className, "mt-5 grid gap-2.5")}>
+                        {[
+                            "Keep the source code in your own project.",
+                            "Style every control with Tailwind CSS and shadcn/ui.",
+                            "Start with ready-made light, camera, and switch controls.",
+                        ].map((message) => (
+                            <li key={message} className="flex items-start gap-2.5">
+                                <Check
+                                    aria-hidden
+                                    className="mt-0.5 size-5 shrink-0 text-blue-600 dark:text-blue-400"
+                                />
+                                {message}
+                            </li>
+                        ))}
+                    </ul>
+                    <div className="mt-7 flex flex-wrap gap-2 sm:gap-3">
+                        <Link className={primary} href="/docs">
+                            Get Started <ArrowRight />
+                        </Link>
+                        <Link className={secondary} href="/docs/showcase">
                             View Showcase
-                        </Button>
+                        </Link>
                     </div>
+                </div>
+            </div>
+        </section>
+    );
+}
 
-                    <div className="flex items-center gap-6 text-sm text-zinc-600 dark:text-zinc-400">
-                        <span>MIT Licensed</span>
-                    </div>
+export default function Home() {
+    return (
+        <div className="min-h-screen bg-white text-zinc-900 dark:bg-zinc-950 dark:text-white">
+            <Header />
+            <main className={container}>
+                <Intro />
+                <section className="pt-10" aria-labelledby="demo-title">
+                    <h2 id="demo-title" className={heading}>
+                        See It In Action
+                    </h2>
+                    <p className={cn(description, "mt-2 mb-6")}>
+                        Interactive components that work seamlessly with Home Assistant
+                    </p>
+                    <DashboardPreview />
                 </section>
-
-                <section className="mt-32 grid gap-8 sm:grid-cols-3">
-                    <FeatureCard
-                        icon={<Code2 className="size-6" />}
-                        title="Full Source Control"
-                        description="Copy the source code directly into your project. No hidden dependencies or black boxes."
-                    />
-                    <FeatureCard
-                        icon={<Palette className="size-6" />}
-                        title="Fully Customizable"
-                        description="Built with Tailwind CSS and shadcn/ui. Style and modify components to match your vision."
-                    />
-                    <FeatureCard
-                        icon={<Zap className="size-6" />}
-                        title="Ready to Use"
-                        description="Pre-built components for lights, cameras, switches, and more. Start building immediately."
-                    />
-                </section>
-
-                <section className="mt-32">
-                    <div className="mb-12">
-                        <h2 className={cn("text-4xl font-bold text-zinc-900 dark:text-white", lexend.className)}>
-                            See It In Action
-                        </h2>
-                        <p className={cn("mt-4 text-lg text-zinc-600 dark:text-zinc-400", funnel.className)}>
-                            Interactive components that work seamlessly with Home Assistant
+                <section className="flex flex-wrap items-center justify-between gap-6 py-14 sm:py-20">
+                    <div>
+                        <h2 className={heading}>Ready to Get Started?</h2>
+                        <p className={cn(description, "mt-3 max-w-lg")}>
+                            Follow the installation guide and start building your custom Home Assistant dashboard in
+                            minutes.
                         </p>
                     </div>
-
-                    <div className="grid gap-8 lg:grid-cols-2">
-                        <ComponentShowcase
-                            title="Camera Controls"
-                            description="Live camera feeds with built-in controls and smooth playback"
-                        >
-                            <div className="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800">
-                                <CameraPreview autoPlay={true} />
-                            </div>
-                        </ComponentShowcase>
-
-                        <ComponentShowcase
-                            title="Light Controls"
-                            description="Intuitive brightness and color controls for your smart lights"
-                        >
-                            <div className="flex h-[20rem] items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50/50 p-8 dark:border-zinc-800 dark:bg-zinc-900/70">
-                                <LightPreview />
-                            </div>
-                        </ComponentShowcase>
-
-                        <ComponentShowcase
-                            title="Toggle Switches"
-                            description="Clean, accessible switches for all your devices"
-                        >
-                            <div className="flex h-[12rem] items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50/50 p-8 dark:border-zinc-800 dark:bg-zinc-900/70">
-                                <TogglePreview />
-                            </div>
-                        </ComponentShowcase>
-
-                        <ComponentShowcase
-                            title="And More"
-                            description="Curtains, triggers, sensors, and custom components"
-                        >
-                            <div className="flex h-[12rem] items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50/50 p-12 dark:border-zinc-800 dark:bg-zinc-900/70">
-                                <div className="text-center">
-                                    <Code2 className="mx-auto mb-4 size-12 text-zinc-400" />
-                                    <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                                        Build your own components with our flexible API
-                                    </p>
-                                </div>
-                            </div>
-                        </ComponentShowcase>
-                    </div>
-                </section>
-
-                <section className="mt-32 rounded-2xl border border-zinc-200 bg-white/50 p-12 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/50">
-                    <h2 className={cn("text-4xl font-bold text-zinc-900 dark:text-white", lexend.className)}>
-                        Ready to Get Started?
-                    </h2>
-                    <p className={cn("mt-4 max-w-5xl text-lg text-zinc-600 dark:text-zinc-400", funnel.className)}>
-                        Follow our installation guide and start building your custom Home Assistant dashboard in
-                        minutes.
-                    </p>
-                    <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                        <Button
-                            size="lg"
-                            className="group gap-2"
-                            role="link"
-                            nativeButton={false}
-                            render={<Link href="/docs/installation/installation" />}
-                        >
-                            Read Documentation
-                            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                        </Button>
-                        <Button
-                            size="lg"
-                            variant="outline"
-                            role="link"
-                            nativeButton={false}
-                            render={<Link href="/docs/advanced/create-your-own" />}
-                        >
+                    <div className="flex flex-wrap gap-3 max-sm:w-full max-sm:*:w-full">
+                        <Link className={primary} href="/docs/installation/installation">
+                            Read Documentation <ArrowRight />
+                        </Link>
+                        <Link className={secondary} href="/docs/advanced/create-your-own">
                             Create Your Own
-                        </Button>
+                        </Link>
                     </div>
                 </section>
-
-                <footer className="mt-24 border-t border-zinc-200 pt-12 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
-                    <p>Created by Joshua Chung (JCHU634). MIT Licensed.</p>
-                </footer>
-            </div>
-        </div>
-    );
-}
-
-function FeatureCard({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
-    return (
-        <div className="group rounded-xl border border-zinc-200 bg-white/50 p-8 backdrop-blur-sm transition-all hover:border-zinc-300 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-zinc-700">
-            <div className="mb-4 inline-flex rounded-lg bg-blue-50 p-3 text-blue-600 transition-transform group-hover:scale-110 dark:bg-blue-950 dark:text-blue-400">
-                {icon}
-            </div>
-            <h3 className={cn("mb-2 text-xl font-semibold text-zinc-900 dark:text-white", lexend.className)}>
-                {title}
-            </h3>
-            <p className={cn("text-zinc-600 dark:text-zinc-400", funnel.className)}>{description}</p>
-        </div>
-    );
-}
-
-function ComponentShowcase({
-    title,
-    description,
-    children,
-}: {
-    title: string;
-    description: string;
-    children: React.ReactNode;
-}) {
-    return (
-        <div className="space-y-4">
-            <div>
-                <h3 className={cn("text-xl font-semibold text-zinc-900 dark:text-white", lexend.className)}>{title}</h3>
-                <p className={cn("mt-1 text-sm text-zinc-600 dark:text-zinc-400", funnel.className)}>{description}</p>
-            </div>
-            {children}
+            </main>
+            <footer
+                className={cn(
+                    container,
+                    "flex flex-wrap justify-between gap-2 border-t py-8 text-sm text-zinc-600 dark:text-zinc-400",
+                )}
+            >
+                <span>Created by Joshua Chung (JCHU634).</span>
+                <span>MIT Licensed.</span>
+            </footer>
         </div>
     );
 }
