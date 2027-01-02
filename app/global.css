@@ -8,6 +8,11 @@
 @custom-variant dark (&:is(.dark *, [data-preview-theme="dark"] *):not(:where([data-preview-theme="light"] *)));
 
 @theme inline {
+    /* The registry compiles these site utilities to the selected preset's Tailwind classes. */
+    --radius-ha-slider: var(--ha-slider, 9999px);
+    --radius-ha-button: var(--ha-button, var(--radius));
+    --radius-ha-group: var(--ha-group, calc(var(--radius) + 4px));
+    --radius-ha-popover: var(--ha-popover, var(--radius));
     --radius-sm: calc(var(--radius) - 4px);
     --radius-md: calc(var(--radius) - 2px);
     --radius-lg: var(--radius);

@@ -1,5 +1,6 @@
 import { cva } from "class-variance-authority";
 import type { PresetBase, PresetConfig } from "shadcn/preset";
+import { controlStyles } from "@/registry/variants/control-styles.mjs";
 import registry from "./registry.json";
 
 export const bases = {
@@ -35,11 +36,24 @@ export function previewControls({ style, base }: Settings) {
     return { button: buttonStyles[indexes.button], switch: registry.switches[indexes.switch] };
 }
 
-export function previewStyle({ baseColor, radius, theme }: Settings, mode?: "light" | "dark") {
+const corners: Record<string, string> = {
+    none: "0px",
+    md: "calc(var(--radius) - 2px)",
+    lg: "var(--radius)",
+    xl: "calc(var(--radius) + 4px)",
+    "2xl": "1rem",
+    "3xl": "1.5rem",
+    "4xl": "2rem",
+    full: "9999px",
+};
+
+export function previewStyle({ baseColor, radius, style, theme }: Settings, mode?: "light" | "dark") {
     const palette = { ...surfaces[baseColor], ...(theme === "neutral" ? {} : themes[theme]) };
+    const controls = controlStyles[style];
     return {
         ...Object.fromEntries(Object.entries(palette).map(([key, values]) => [key, values[mode === "dark" ? 1 : 0]])),
-        "--radius": registry.radii[radius],
+        "--radius": controls.group === "none" ? "0px" : registry.radii[radius],
+        ...Object.fromEntries(Object.entries(controls).map(([role, size]) => [`--ha-${role}`, corners[size]])),
         colorScheme: mode,
     } as React.CSSProperties;
 }

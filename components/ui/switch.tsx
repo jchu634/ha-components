@@ -2,6 +2,10 @@
 
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch";
 import { cn } from "cn";
+import { createContext, type ReactNode, useContext } from "react";
+
+// Only the site's switch needs to preview other shadcn bases.
+export const SwitchPreview = createContext<ReactNode>(null);
 
 function Switch({
     className,
@@ -10,6 +14,8 @@ function Switch({
 }: SwitchPrimitive.Root.Props & {
     size?: "sm" | "default";
 }) {
+    const preview = useContext(SwitchPreview);
+    if (preview) return preview;
     return (
         <SwitchPrimitive.Root
             data-slot="switch"

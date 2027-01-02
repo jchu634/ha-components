@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { useId, useState } from "react";
 import { RgbColorPicker } from "react-colorful";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button, useButtonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export type LightVariants = "Default" | "Accordion" | "Popup" | "SeperatePopups";
@@ -44,7 +44,6 @@ type RGB = [number, number, number];
 
 interface LightControlsProps {
     variant: LightVariants;
-    popoverButtonVariants?: typeof buttonVariants;
     on: boolean;
     onToggle: () => void;
     brightness: number;
@@ -83,8 +82,9 @@ function LightSlider({
     const fraction = max > min ? Math.max(0, Math.min(1, (value - min) / (max - min))) : 0;
     return (
         <div
+            data-slot="slider-track"
             className={cn(
-                "relative min-h-44 w-7.5 shrink-0 rounded-full bg-muted",
+                "relative min-h-44 w-7.5 shrink-0 rounded-ha-slider bg-muted",
                 disabled ? "opacity-40" : "outline-ring outline-offset-4 focus-within:outline-2 active:outline-2",
             )}
             style={{ backgroundImage: gradient }}
@@ -102,12 +102,12 @@ function LightSlider({
                 className="peer absolute inset-0 z-10 m-0 size-full cursor-pointer touch-none opacity-0 [direction:rtl] [writing-mode:vertical-lr] disabled:cursor-default"
             />
             {!gradient && (
-                <span className="absolute inset-0 overflow-hidden rounded-full">
+                <span className="absolute inset-0 overflow-hidden rounded-[inherit]">
                     <span className="absolute inset-x-0 bottom-0 bg-primary" style={{ height: `${fraction * 100}%` }} />
                 </span>
             )}
             <span
-                className="pointer-events-none absolute left-1/2 h-[6px] w-[20px] -translate-x-1/2 rounded bg-indigo-950 shadow-sm outline-1 outline-white peer-hover:ring-2 peer-focus-visible:ring-4 peer-focus-visible:ring-ring"
+                className="pointer-events-none absolute left-1/2 h-[6px] w-[20px] -translate-x-1/2 rounded-[inherit] bg-indigo-950 shadow-sm outline-1 outline-white peer-hover:ring-2 peer-focus-visible:ring-4 peer-focus-visible:ring-ring"
                 style={{ bottom: `calc(${fraction * 100}% - ${fraction * 6}px)` }}
             />
         </div>
@@ -118,17 +118,16 @@ function ControlPopover({
     title,
     icon,
     children,
-    variants = buttonVariants,
     onOpen,
     showTitle = false,
 }: {
     title: string;
     icon: React.ReactNode;
     children: React.ReactNode;
-    variants?: typeof buttonVariants;
     onOpen?: () => void;
     showTitle?: boolean;
 }) {
+    const buttonVariants = useButtonVariants();
     const id = useId();
     return (
         <>
@@ -136,7 +135,7 @@ function ControlPopover({
                 type="button"
                 popoverTarget={id}
                 aria-label={title}
-                className={variants({ size: "icon", variant: "secondary" })}
+                className={buttonVariants({ size: "icon", variant: "secondary" })}
             >
                 {icon}
             </button>
@@ -148,7 +147,7 @@ function ControlPopover({
                 onBeforeToggle={(event) => {
                     if (event.newState === "open") onOpen?.();
                 }}
-                className="fixed inset-0 m-auto w-fit max-w-[calc(100%-1rem)] rounded-md border bg-popover px-4 pb-4 text-popover-foreground shadow-md [position-anchor:--ha-light] supports-[justify-self:anchor-center]:m-0 supports-[justify-self:anchor-center]:[place-self:anchor-center]"
+                className="fixed inset-0 m-auto w-fit max-w-[calc(100%-1rem)] border bg-popover px-4 pb-4 text-popover-foreground shadow-md [position-anchor:--ha-light] supports-[justify-self:anchor-center]:m-0 supports-[justify-self:anchor-center]:[place-self:anchor-center] rounded-ha-popover"
             >
                 <div className="flex items-center justify-end gap-3 py-2">
                     {showTitle && <h3 className="mr-auto">Light Controls</h3>}
@@ -157,7 +156,7 @@ function ControlPopover({
                         popoverTarget={id}
                         popoverTargetAction="hide"
                         aria-label="Close"
-                        className={variants({ size: "icon", variant: "ghost" })}
+                        className={buttonVariants({ size: "icon", variant: "ghost" })}
                     >
                         <XIcon />
                     </button>
@@ -179,7 +178,7 @@ function LightAccordion({ power, children }: { power: React.ReactNode; children:
                     aria-label="Light controls"
                     aria-expanded={expanded}
                     aria-controls={id}
-                    className="w-fit rounded-md bg-secondary p-2 outline-4 focus-visible:ring-4 focus-visible:ring-ring"
+                    className="w-fit bg-secondary p-2 outline-4 focus-visible:ring-4 focus-visible:ring-ring rounded-ha-button"
                     onClick={() => setExpanded(!expanded)}
                 >
                     <ChevronRightIcon
@@ -286,7 +285,6 @@ export function LightControls(props: LightControlsProps) {
                             {supportsColorTemp && (
                                 <ControlPopover
                                     title="Temperature"
-                                    variants={props.popoverButtonVariants}
                                     icon={<ThermometerIcon className="size-6" />}
                                     onOpen={() => setActiveMode("color_temp")}
                                 >
@@ -296,7 +294,6 @@ export function LightControls(props: LightControlsProps) {
                             {supportsColor && (
                                 <ControlPopover
                                     title="RGB"
-                                    variants={props.popoverButtonVariants}
                                     icon={<PaintbrushVerticalIcon className="size-6" />}
                                     onOpen={() => setActiveMode("rgb")}
                                 >
@@ -305,12 +302,7 @@ export function LightControls(props: LightControlsProps) {
                             )}
                         </>
                     ) : (
-                        <ControlPopover
-                            title="Light controls"
-                            variants={props.popoverButtonVariants}
-                            showTitle
-                            icon={<SettingsIcon className="size-6" />}
-                        >
+                        <ControlPopover title="Light controls" showTitle icon={<SettingsIcon className="size-6" />}>
                             {controls}
                         </ControlPopover>
                     )}

@@ -44,6 +44,10 @@ export const ButtonProvider = React.createContext<{ component: React.ElementType
     variants: buttonVariants,
 });
 
+export function useButtonVariants() {
+    return React.useContext(ButtonProvider).variants;
+}
+
 function Button({
     className,
     variant = "default",

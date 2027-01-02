@@ -15,10 +15,10 @@ import WeatherPreview from "@/components/docs/weather-preview";
 import { CurtainControls, type CurtainPreview } from "@/components/ha-ui/curtain-controls";
 import { FanControls, type FanVariants } from "@/components/ha-ui/fan-controls";
 import { LightControls, type LightVariants } from "@/components/ha-ui/light-controls";
-import { ControlStyle, controlStyles } from "@/components/ha-ui/ui/control-style";
 import { getSwitchStyle, switchClassName } from "@/components/ha-ui/ui/switch-style";
 import { Button, ButtonProvider } from "@/components/ui/button";
 import { ChoiceSelect } from "@/components/ui/choice-select";
+import { SwitchPreview } from "@/components/ui/switch";
 import { Toggle } from "@/components/ui/toggle";
 import { cn } from "@/lib/utils";
 import { previewControls, previewStyle, type Settings } from "./presets";
@@ -135,7 +135,6 @@ const lightVariants = { Default: "Default", Accordion: "Accordion", Popup: "Popu
 function Lighting() {
     const light = useMockLight();
     const contentProps = useContext(MenuContext);
-    const { variants } = useContext(ButtonProvider);
     const [variant, setVariant] = useState<LightVariants>("Default");
     return (
         <Panel
@@ -166,7 +165,7 @@ function Lighting() {
                     variant === "Accordion" ? "px-2 py-4" : "py-3",
                 )}
             >
-                <LightControls {...light} variant={variant} popoverButtonVariants={variants} />
+                <LightControls {...light} variant={variant} />
             </div>
         </Panel>
     );
@@ -174,7 +173,7 @@ function Lighting() {
 
 const fanVariants = { VerticalSlider: "Vertical slider", SpeedDial: "Speed dial", SpeedSteps: "Speed steps" };
 
-function Fan({ settings }: { settings: Settings }) {
+function Fan() {
     const contentProps = useContext(MenuContext);
     const [variant, setVariant] = useState<FanVariants>("VerticalSlider");
     const controls = useMockFan();
@@ -249,13 +248,15 @@ function Curtain({ settings }: { settings: Settings }) {
                 ))}
             </fieldset>
             <div className="grid min-h-56 items-center px-1 py-2">
-                <CurtainControls
-                    preview={preview}
-                    position={position}
-                    toggle={enabled.toggle ? { open: toggle.open, control: openSwitch } : undefined}
-                    onPositionChange={enabled.slider ? onPositionChange : undefined}
-                    rocker={enabled.rocker ? rocker : undefined}
-                />
+                <SwitchPreview value={openSwitch}>
+                    <CurtainControls
+                        preview={preview}
+                        position={position}
+                        toggle={enabled.toggle ? toggle : undefined}
+                        onPositionChange={enabled.slider ? onPositionChange : undefined}
+                        rocker={enabled.rocker ? rocker : undefined}
+                    />
+                </SwitchPreview>
             </div>
         </Panel>
     );
@@ -319,35 +320,33 @@ export function Gallery({ settings, mode }: { settings: Settings; mode?: "light"
     const style = previewStyle(settings, mode);
     return (
         <ButtonProvider value={{ component: buttons[settings.base], variants: previewControls(settings).button }}>
-            <ControlStyle value={controlStyles[settings.style]}>
-                <MenuContext value={{ "data-preview-theme": mode, style }}>
-                    <section
-                        aria-label="Component preview"
-                        data-preview-theme={mode}
-                        data-style={settings.style}
-                        data-base={settings.base}
-                        style={style}
-                        className={cn(
-                            css.preview,
-                            "flex min-w-0 flex-1 flex-wrap content-center items-start justify-center gap-4 p-2 text-foreground @sm:p-5",
-                        )}
-                    >
-                        <div className="grid min-w-0 max-w-lg flex-[1_1_21rem] gap-4">
-                            <Lighting />
-                            <Fan settings={settings} />
-                            <Panel title="Toggles" slug="toggle">
-                                <ToggleRow name="Kitchen lights" settings={settings} initial={true} />
-                                <ToggleRow name="Hallway fan" settings={settings} initial={false} />
-                            </Panel>
-                        </div>
-                        <div className="grid min-w-0 max-w-lg flex-[1_1_21rem] gap-4">
-                            <Camera />
-                            <Curtain settings={settings} />
-                            <Forecast />
-                        </div>
-                    </section>
-                </MenuContext>
-            </ControlStyle>
+            <MenuContext value={{ "data-preview-theme": mode, style }}>
+                <section
+                    aria-label="Component preview"
+                    data-preview-theme={mode}
+                    data-style={settings.style}
+                    data-base={settings.base}
+                    style={style}
+                    className={cn(
+                        css.preview,
+                        "flex min-w-0 flex-1 flex-wrap content-center items-start justify-center gap-4 p-2 text-foreground @sm:p-5",
+                    )}
+                >
+                    <div className="grid min-w-0 max-w-lg flex-[1_1_21rem] gap-4">
+                        <Lighting />
+                        <Fan />
+                        <Panel title="Toggles" slug="toggle">
+                            <ToggleRow name="Kitchen lights" settings={settings} initial={true} />
+                            <ToggleRow name="Hallway fan" settings={settings} initial={false} />
+                        </Panel>
+                    </div>
+                    <div className="grid min-w-0 max-w-lg flex-[1_1_21rem] gap-4">
+                        <Camera />
+                        <Curtain settings={settings} />
+                        <Forecast />
+                    </div>
+                </section>
+            </MenuContext>
         </ButtonProvider>
     );
 }

@@ -10,7 +10,8 @@ import { build } from "esbuild";
 import postcss from "postcss";
 import { getRegistryItems } from "shadcn/registry";
 import { registryItemSchema } from "shadcn/schema";
-import { getRegistryStyles, registryBases, registryUrl } from "./registry-config.mjs";
+import { controlStyles } from "../registry/variants/control-styles.mjs";
+import { getRegistryStyles, legacyStyles, registryBases, registryUrl } from "./registry-config.mjs";
 
 const root = process.cwd();
 const output = path.join(root, "artifacts", "registry-check");
@@ -19,6 +20,7 @@ const cli = path.join(root, "node_modules", "shadcn", "dist", "index.js");
 const requests = [];
 const components = ["toggle", "camera", "trigger", "light", "weather", "fan", "curtain"];
 const installItems = [...components, "switch", "entity-state", "auth", "type-generator"];
+const presets = { base: "nova", radix: "sera", "ui-sdk": "luma", aria: "lyra" };
 const projectConfig = JSON.parse(await readFile(path.join(root, "components.json"), "utf8"));
 assert.equal(projectConfig.registries["@ha-components"], registryUrl);
 const server = createServer(async (request, response) => {
@@ -57,6 +59,15 @@ async function finishAnimations(page) {
     });
 }
 
+// Only static corner utilities and the dial's SVG geometry may vary across presets.
+function normalizeCorners(content) {
+    return content
+        .replace(/rounded-(?:full|none|md|lg|xl|[234]xl)\b/g, "rounded")
+        .replace(' className="**:rounded!"', "")
+        .replace('strokeLinecap="butt"', 'strokeLinecap="round"')
+        .replace('rx="0"', 'rx="8"');
+}
+
 try {
     browser = await chromium.launch();
     const flatIndex = JSON.parse(await readFile(path.join(root, "public", "r", "registry.json"), "utf8"));
@@ -64,7 +75,7 @@ try {
         assert.ok(item.registryDependencies?.every((dependency) => !dependency.startsWith("@ha-components/")) ?? true);
     }
     for (const base of registryBases) {
-        const style = `${base}-nova`;
+        const style = `${base}-${presets[base]}`;
         const directory = path.join(output, base);
         await mkdir(directory, { recursive: true });
         const index = JSON.parse(await readFile(path.join(root, "public", "r", base, "registry.json"), "utf8"));
@@ -78,17 +89,34 @@ try {
                 assert.equal(built.registryDependencies?.length ?? 0, 0);
             }
             for (const alias of getRegistryStyles(base)) {
-                assert.deepEqual(
-                    JSON.parse(await readFile(path.join(root, "public", "r", alias, `${item.name}.json`), "utf8")),
-                    built,
+                const variant = JSON.parse(
+                    await readFile(path.join(root, "public", "r", alias, `${item.name}.json`), "utf8"),
                 );
+                if (!legacyStyles.includes(alias) && alias !== `${base}-nova`) {
+                    const preset = alias.slice(base.length + 1);
+                    for (const [i, file] of variant.files.entries()) {
+                        if (!file.path.startsWith("components/ha-ui/")) continue;
+                        if (file.path.endsWith("-controls.tsx")) {
+                            assert.ok(file.content.includes(`rounded-${controlStyles[preset].slider}`), alias);
+                        }
+                        assert.equal(normalizeCorners(file.content), normalizeCorners(built.files[i].content), alias);
+                        file.content = built.files[i].content;
+                    }
+                }
+                assert.deepEqual(variant, built);
             }
         }
 
         for (const name of installItems) {
-            const item = JSON.parse(await readFile(path.join(root, "public", "r", base, `${name}.json`), "utf8"));
+            const item = JSON.parse(await readFile(path.join(root, "public", "r", style, `${name}.json`), "utf8"));
             assert.ok(item.files.length, `${base}/${name} must install files`);
-            for (const file of item.files) await writeSource(directory, file.target ?? file.path, file.content);
+            for (const file of item.files) {
+                assert.doesNotMatch(
+                    file.content,
+                    /rounded-ha-|control-style|ControlStyle|popoverButtonVariants|useButtonVariants|SwitchPreview|components\/docs/,
+                );
+                await writeSource(directory, file.target ?? file.path, file.content);
+            }
         }
         const upstream = await getRegistryItems(["switch", "button"], { config: { style }, useCache: false });
         for (const item of upstream) {
@@ -193,6 +221,19 @@ try {
         await expect(control).toBeChecked();
         await expect(power).toHaveAttribute("aria-pressed", "true");
         await expect(brightness).toHaveValue("130");
+        const square = ["sera", "lyra"].includes(presets[base]);
+        const sliderRadii = await page.locator('[data-slot="slider-track"]').evaluateAll((tracks) =>
+            tracks.map((track) => {
+                const radius = getComputedStyle(track).borderTopLeftRadius;
+                return {
+                    square: radius === "0px",
+                    aligned: Array.from(track.children).every(
+                        (part) => part.matches("input") || getComputedStyle(part).borderTopLeftRadius === radius,
+                    ),
+                };
+            }),
+        );
+        assert.deepEqual(sliderRadii, Array(4).fill({ square, aligned: true }), style);
         await expect(control).toHaveAccessibleName("Living room lamp");
         await finishAnimations(page);
         const geometry = async () =>
@@ -392,6 +433,7 @@ try {
             passed: [
                 "registry schemas",
                 "style aliases",
+                "slider track, fill and thumb radii",
                 "placeholders",
                 "CLI dependency resolution",
                 "consumer TypeScript",

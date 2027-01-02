@@ -64,10 +64,12 @@ function SpeedDial({ speed, step, onSpeedChange }: SpeedProps) {
                             className="text-primary"
                         />
                     )}
-                    <circle
-                        cx="146"
-                        cy="80"
-                        r="8"
+                    <rect
+                        x="138"
+                        y="72"
+                        width="16"
+                        height="16"
+                        rx="8"
                         transform={`rotate(${speed * 2.7} 80 80)`}
                         strokeWidth="4"
                         className="fill-white text-primary drop-shadow-sm"
@@ -122,12 +124,12 @@ function SpeedSteps({ speed, onSpeedChange }: SpeedProps) {
                         type="button"
                         key={step.name}
                         aria-pressed={index === selected}
-                        className="group grid cursor-pointer gap-2 rounded-lg text-sm outline-ring outline-offset-2 focus-visible:outline-2 aria-pressed:font-semibold"
+                        className="group grid cursor-pointer gap-2 text-sm outline-ring outline-offset-2 focus-visible:outline-2 aria-pressed:font-semibold rounded-ha-button"
                         onClick={() => onSpeedChange(step.speed)}
                     >
                         <span
                             className={cn(
-                                "grid place-items-center rounded-lg border transition-colors",
+                                "grid place-items-center rounded-[inherit] border transition-colors",
                                 step.height,
                                 index === selected
                                     ? "border-primary bg-primary text-primary-foreground"
@@ -155,7 +157,10 @@ function SpeedSteps({ speed, onSpeedChange }: SpeedProps) {
 
 function SpeedSlider({ speed, step, onSpeedChange }: SpeedProps) {
     return (
-        <div className="relative min-h-44 w-7.5 shrink-0 rounded-full bg-muted outline-ring outline-offset-4 focus-within:outline-2 active:outline-2">
+        <div
+            data-slot="slider-track"
+            className="relative min-h-44 w-7.5 shrink-0 bg-muted outline-ring outline-offset-4 focus-within:outline-2 active:outline-2 rounded-ha-slider"
+        >
             <input
                 type="range"
                 aria-label="Fan speed"
@@ -166,11 +171,11 @@ function SpeedSlider({ speed, step, onSpeedChange }: SpeedProps) {
                 onChange={(event) => onSpeedChange(event.currentTarget.valueAsNumber)}
                 className="peer absolute inset-0 z-10 m-0 size-full cursor-pointer touch-none opacity-0 [direction:rtl] [writing-mode:vertical-lr]"
             />
-            <span className="absolute inset-0 overflow-hidden rounded-full">
+            <span className="absolute inset-0 overflow-hidden rounded-[inherit]">
                 <span className="absolute inset-x-0 bottom-0 bg-primary" style={{ height: `${speed}%` }} />
             </span>
             <span
-                className="pointer-events-none absolute left-1/2 h-[6px] w-[20px] -translate-x-1/2 rounded bg-indigo-950 shadow-sm outline-1 outline-white peer-hover:ring-2 peer-focus-visible:ring-4 peer-focus-visible:ring-ring"
+                className="pointer-events-none absolute left-1/2 h-[6px] w-[20px] -translate-x-1/2 rounded-[inherit] bg-indigo-950 shadow-sm outline-1 outline-white peer-hover:ring-2 peer-focus-visible:ring-4 peer-focus-visible:ring-ring"
                 style={{ bottom: `calc(${speed}% - ${speed * 0.06}px)` }}
             />
         </div>

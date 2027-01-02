@@ -1,7 +1,7 @@
 "use client";
 
 import { FoldHorizontal, GripVertical, UnfoldHorizontal } from "lucide-react";
-import { type ReactNode, useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { Switch } from "@/components/ha-ui/ui/switch";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +15,7 @@ type RockerProps = {
 type CurtainControlsProps = {
     position: number;
     preview?: CurtainPreview;
-    toggle?: { open: boolean; onOpenChange: (open: boolean) => void } | { open: boolean; control: ReactNode };
+    toggle?: { open: boolean; onOpenChange: (open: boolean) => void };
     onPositionChange?: (position: number) => void;
     rocker?: RockerProps;
 };
@@ -64,13 +64,13 @@ function Rocker({ position, onMove, onStop }: RockerProps & { position: number }
 
     return (
         <div className="grid gap-2">
-            <div className="grid grid-cols-2 gap-1 rounded-xl bg-muted p-1">
+            <div className="grid grid-cols-2 gap-1 bg-muted p-1 rounded-ha-group">
                 {(["open", "close"] as const).map((direction) => (
                     <button
                         type="button"
                         key={direction}
                         disabled={position === (direction === "open" ? 100 : 0)}
-                        className="flex h-16 cursor-pointer touch-none flex-col items-center justify-center gap-1 rounded-lg border bg-card text-sm font-medium shadow-xs outline-ring select-none focus-visible:outline-2 active:bg-primary active:text-primary-foreground disabled:opacity-50"
+                        className="flex h-16 cursor-pointer touch-none flex-col items-center justify-center gap-1 border bg-card text-sm font-medium shadow-xs outline-ring select-none focus-visible:outline-2 active:bg-primary active:text-primary-foreground disabled:opacity-50 rounded-ha-button"
                         onPointerDown={(event) => {
                             if (event.button !== 0 || !event.isPrimary) return;
                             event.currentTarget.focus();
@@ -131,23 +131,22 @@ export function CurtainControls({
             {toggle && (
                 <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 text-sm font-medium">
                     <span className={cn("text-right", toggle.open && "text-muted-foreground")}>Closed</span>
-                    {"control" in toggle ? (
-                        toggle.control
-                    ) : (
-                        <Switch
-                            aria-label="Curtain open"
-                            checked={toggle.open}
-                            onCheckedChange={toggle.onOpenChange}
-                            style={{ "--switch-width": "4rem", "--switch-height": "1.75rem" }}
-                        />
-                    )}
+                    <Switch
+                        aria-label="Curtain open"
+                        checked={toggle.open}
+                        onCheckedChange={toggle.onOpenChange}
+                        style={{ "--switch-width": "4rem", "--switch-height": "1.75rem" }}
+                    />
                     <span className={cn(!toggle.open && "text-muted-foreground")}>Open</span>
                 </div>
             )}
             {onPositionChange && (
-                <div className="relative flex h-9 items-center rounded-full bg-muted ring-1 ring-foreground/50 outline-ring outline-offset-4 focus-within:outline-2 active:outline-2">
+                <div
+                    data-slot="slider-track"
+                    className="relative flex h-9 items-center bg-muted ring-1 ring-foreground/50 outline-ring outline-offset-4 focus-within:outline-2 active:outline-2 rounded-ha-slider"
+                >
                     <div
-                        className="flex h-full items-center justify-end rounded-full bg-primary pr-2"
+                        className="flex h-full items-center justify-end rounded-[inherit] bg-primary pr-2"
                         style={{ width: `calc(2.25rem + (100% - 2.25rem) * ${position / 100})` }}
                     >
                         <GripVertical className="size-5 text-primary-foreground" />

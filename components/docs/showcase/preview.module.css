@@ -17,6 +17,18 @@
     container: light / inline-size;
 }
 
+.preview:is([data-style="sera"], [data-style="lyra"]) [class~="react-colorful"] * {
+    border-radius: 0;
+}
+
+.preview:is([data-style="sera"], [data-style="lyra"]) svg[viewBox="0 0 160 160"] g {
+    stroke-linecap: butt;
+}
+
+.preview:is([data-style="sera"], [data-style="lyra"]) svg[viewBox="0 0 160 160"] rect {
+    rx: 0;
+}
+
 /* Reserve space beside the picker for both sliders and the accordion controls. */
 .light[data-layout="Accordion"] [class~="react-colorful"] {
     max-width: calc(100cqw - 164px);
