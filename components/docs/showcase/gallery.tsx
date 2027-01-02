@@ -18,6 +18,7 @@ import { LightControls, type LightVariants } from "@/components/ha-ui/light-cont
 import { getSwitchStyle, switchClassName } from "@/components/ha-ui/ui/switch-style";
 import { Button, ButtonProvider } from "@/components/ui/button";
 import { ChoiceSelect } from "@/components/ui/choice-select";
+import { Toggle } from "@/components/ui/toggle";
 import { cn } from "@/lib/utils";
 import { previewControls, previewStyle, type Settings } from "./presets";
 import css from "./preview.module.css";
@@ -175,7 +176,7 @@ const fanVariants = { VerticalSlider: "Vertical slider", SpeedDial: "Speed dial"
 function Fan({ settings }: { settings: Settings }) {
     const contentProps = useContext(MenuContext);
     const [variant, setVariant] = useState<FanVariants>("VerticalSlider");
-    const { on, setOn, ...controls } = useMockFan();
+    const controls = useMockFan();
     return (
         <Panel
             title="Fan"
@@ -193,7 +194,13 @@ function Fan({ settings }: { settings: Settings }) {
         >
             <div className="flex items-center justify-between gap-2">
                 Ceiling fan
-                <DeviceSwitch compact settings={settings} name="Ceiling fan" checked={on} onChange={setOn} />
+                <DeviceSwitch
+                    compact
+                    settings={settings}
+                    name="Ceiling fan"
+                    checked={controls.on}
+                    onChange={controls.onPowerChange}
+                />
             </div>
             <div className="grid min-h-56 items-center py-2">
                 <FanControls {...controls} variant={variant} />
@@ -202,12 +209,12 @@ function Fan({ settings }: { settings: Settings }) {
     );
 }
 
-const curtainModes = { toggle: "Open / close", slider: "Slider", rocker: "Rocker" };
+const curtainModes = { toggle: "Toggle", slider: "Slider", rocker: "Rocker" };
 
 function Curtain({ settings }: { settings: Settings }) {
     const contentProps = useContext(MenuContext);
     const [preview, setPreview] = useState<CurtainPreview>("Curtain");
-    const [enabled, setEnabled] = useState({ toggle: true, slider: true, rocker: false });
+    const [enabled, setEnabled] = useState({ toggle: false, slider: true, rocker: false });
     const { position, onPositionChange, toggle, rocker } = useMockCurtain();
     const openSwitch = (
         <DeviceSwitch
@@ -228,11 +235,28 @@ function Curtain({ settings }: { settings: Settings }) {
                     label="Curtain preview"
                     value={preview}
                     values={["Curtain", "Percentage"] as const}
-                    names={{ Curtain: "Split curtain", Percentage: "% open" }}
+                    names={{ Curtain: "Split curtain", Percentage: "Percentage" }}
                     onChange={setPreview}
                 />
             }
         >
+            <fieldset
+                aria-label="Visible curtain controls"
+                className="flex min-w-0 flex-wrap justify-center gap-2 border-b pb-3"
+            >
+                {(Object.keys(curtainModes) as (keyof typeof curtainModes)[]).map((mode) => (
+                    <Toggle
+                        key={mode}
+                        variant="outline"
+                        size="sm"
+                        className="aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                        pressed={enabled[mode]}
+                        onPressedChange={(pressed) => setEnabled((current) => ({ ...current, [mode]: pressed }))}
+                    >
+                        {curtainModes[mode]}
+                    </Toggle>
+                ))}
+            </fieldset>
             <div className="grid min-h-56 items-center px-1 py-2">
                 <CurtainControls
                     preview={preview}
@@ -242,22 +266,6 @@ function Curtain({ settings }: { settings: Settings }) {
                     rocker={enabled.rocker ? rocker : undefined}
                 />
             </div>
-            <fieldset
-                aria-label="Visible curtain controls"
-                className="flex min-w-0 flex-wrap justify-center gap-3 border-t pt-3 text-xs"
-            >
-                {(Object.keys(curtainModes) as (keyof typeof curtainModes)[]).map((mode) => (
-                    <label key={mode} className="flex cursor-pointer items-center gap-1.5">
-                        <input
-                            type="checkbox"
-                            className="size-4 cursor-pointer accent-primary"
-                            checked={enabled[mode]}
-                            onChange={() => setEnabled((current) => ({ ...current, [mode]: !current[mode] }))}
-                        />
-                        {curtainModes[mode]}
-                    </label>
-                ))}
-            </fieldset>
         </Panel>
     );
 }

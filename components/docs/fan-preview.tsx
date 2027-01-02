@@ -11,7 +11,7 @@ export function useMockFan() {
 
     return {
         on,
-        setOn,
+        onPowerChange: setOn,
         speed: on ? speed : 0,
         onSpeedChange(value: number) {
             setOn(value > 0);
@@ -23,15 +23,15 @@ export function useMockFan() {
 }
 
 export default function FanPreview({ variant = "VerticalSlider" }: { variant?: FanVariants }) {
-    const { on, setOn, ...controls } = useMockFan();
+    const controls = useMockFan();
     return (
         <div className="grid gap-4">
             <div className="flex items-center justify-between gap-3">
                 Ceiling fan
                 <Switch
                     aria-label="Ceiling fan"
-                    checked={on}
-                    onCheckedChange={setOn}
+                    checked={controls.on}
+                    onCheckedChange={controls.onPowerChange}
                     style={{ "--switch-width": "4rem", "--switch-height": "1.75rem" }}
                 />
             </div>

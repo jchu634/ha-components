@@ -48,6 +48,9 @@ function RegistryControls() {
             <div data-testid="fan">
                 <Fan entity={fanId} />
             </div>
+            <div data-testid="fan-dial">
+                <Fan entity={fanId} variant="SpeedDial" />
+            </div>
             <div data-testid="curtain">
                 <Curtain entity={coverId} controls={["toggle", "slider", "rocker"]} />
             </div>

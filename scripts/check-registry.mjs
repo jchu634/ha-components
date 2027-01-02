@@ -306,6 +306,7 @@ try {
         await expect(forecast).toContainText("rainy");
 
         const fan = page.getByTestId("fan");
+        const dial = page.getByTestId("fan-dial");
         const curtain = page.getByTestId("curtain");
         const speed = fan.getByRole("slider");
         const position = curtain.getByRole("slider");
@@ -327,7 +328,11 @@ try {
                 entity_id: "fan.living_room",
                 oscillating: true,
             });
-        await fan.getByRole("switch").press("Space");
+        const sliderLeft = await speed.evaluate((element) => element.getBoundingClientRect().left);
+        await speed.press("End");
+        await expect(speed).toHaveValue("100");
+        assert.equal(await speed.evaluate((element) => element.getBoundingClientRect().left), sliderLeft);
+        await fan.getByRole("button", { name: "Turn off" }).click();
         await expect(page.getByTestId("last-call")).toHaveText("fan.turn_off → fan.living_room");
         await position.press("ArrowRight");
         await expect
@@ -360,6 +365,9 @@ try {
         await fan.getByRole("switch").press("Space");
         await expect(page.getByTestId("last-call")).toHaveText("fan.turn_on → fan.living_room");
         await page.getByRole("button", { name: "Three-speed fan" }).click();
+        await page.getByRole("button", { name: "Reset", exact: true }).click();
+        await dial.getByRole("button", { name: "Turn on" }).click();
+        assert.deepEqual(await calls(), [{ domain: "fan", service: "turn_on", entity_id: "fan.living_room" }]);
         await speed.press("ArrowUp");
         await speed.press("ArrowUp");
         await expect
