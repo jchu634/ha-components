@@ -8,6 +8,7 @@ export const docs = defineDocs({
     docs: {
         schema: pageSchema.extend({
             apiLink: z.string().optional(),
+            sourceFile: z.string().optional(),
         }),
     },
     meta: {

@@ -17,8 +17,25 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
 
     return (
         <DocsPage toc={toc} full={page.data.full}>
-            <div className="flex items-center space-x-4">
-                <DocsTitle>{page.data.title} </DocsTitle>
+            <div className="flex flex-wrap items-center gap-3">
+                <DocsTitle>{page.data.title}</DocsTitle>
+                {page.data.sourceFile && (
+                    <Button
+                        size="sm"
+                        variant="outline"
+                        nativeButton={false}
+                        render={
+                            <a
+                                href={`https://github.com/jchu634/ha-components/blob/main/components/ha-ui/${page.data.sourceFile}`}
+                                rel="noreferrer noopener"
+                                target="_blank"
+                            />
+                        }
+                    >
+                        View Source
+                        <ExternalLink />
+                    </Button>
+                )}
                 {page.data.apiLink && (
                     <Button
                         className="w-20 outline"
