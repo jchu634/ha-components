@@ -83,7 +83,10 @@ function LightSlider({
     const fraction = max > min ? Math.max(0, Math.min(1, (value - min) / (max - min))) : 0;
     return (
         <div
-            className={cn("relative min-h-44 w-[30px] shrink-0 rounded-full bg-muted", disabled && "opacity-40")}
+            className={cn(
+                "relative min-h-44 w-7.5 shrink-0 rounded-full bg-muted",
+                disabled ? "opacity-40" : "outline-ring outline-offset-4 focus-within:outline-2 active:outline-2",
+            )}
             style={{ backgroundImage: gradient }}
         >
             <input
