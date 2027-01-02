@@ -15,6 +15,8 @@ type SpeedProps = {
 
 type FanControlsProps = {
     variant?: FanVariants;
+    on: boolean;
+    onPowerChange?: (on: boolean) => void;
     oscillating?: boolean;
     onOscillate?: () => void;
     speed: number;
@@ -177,6 +179,8 @@ function SpeedSlider({ speed, step, onSpeedChange }: SpeedProps) {
 
 export function FanControls({
     variant = "VerticalSlider",
+    on,
+    onPowerChange,
     oscillating = false,
     onOscillate,
     speed,
@@ -197,22 +201,31 @@ export function FanControls({
     if (!onSpeedChange) return oscillate ?? null;
     const speedProps = { speed, step, onSpeedChange };
     if (variant === "SpeedSteps") return <SpeedSteps {...speedProps} />;
+    const power = onPowerChange && (
+        <Button type="button" size="lg" variant="outline" onClick={() => onPowerChange(!on)}>
+            <Power /> {on ? "Turn off" : "Turn on"}
+        </Button>
+    );
     if (variant === "SpeedDial") {
         return (
             <div className="grid justify-items-center gap-2">
                 <SpeedDial {...speedProps} />
-                {oscillate}
+                <div className="flex flex-wrap justify-center gap-2">
+                    {power}
+                    {oscillate}
+                </div>
             </div>
         );
     }
     return (
         <div className="flex justify-center gap-6">
             <SpeedSlider {...speedProps} />
-            <div className="flex flex-col items-center justify-center gap-4">
-                <span className="flex items-center gap-2 text-xl font-semibold tabular-nums">
+            <div className="flex min-w-28 flex-col justify-center gap-2 px-1">
+                <span className="mb-2 flex items-center justify-center gap-2 text-xl font-semibold tabular-nums">
                     <Rotor speed={speed} className="size-6" />
                     {speed ? `${speed}%` : "Off"}
                 </span>
+                {power}
                 {oscillate}
             </div>
         </div>

@@ -35,6 +35,7 @@ export function Fan({ entity, variant = "VerticalSlider" }: FanProps) {
     const power = (features ?? 0) & (TURN_ON | TURN_OFF);
     const canTurnOn = !power || !!(power & TURN_ON);
     const canTurnOff = !power || !!(power & TURN_OFF);
+    const canToggle = on ? canTurnOff : canTurnOn;
     const count =
         typeof percentage_step === "number" && percentage_step > 1
             ? Math.max(1, Math.round(100 / percentage_step))
@@ -64,13 +65,15 @@ export function Fan({ entity, variant = "VerticalSlider" }: FanProps) {
                 <Switch
                     aria-label={name}
                     checked={on}
-                    disabled={on ? !canTurnOff : !canTurnOn}
+                    disabled={!canToggle}
                     onCheckedChange={setPower}
                     style={{ "--switch-width": "4rem", "--switch-height": "1.75rem" }}
                 />
             </div>
             <FanControls
                 variant={variant}
+                on={on}
+                onPowerChange={canToggle ? setPower : undefined}
                 speed={speed}
                 step={100 / count}
                 onSpeedChange={canSetSpeed ? setSpeed : undefined}
