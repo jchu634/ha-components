@@ -206,51 +206,6 @@
             }
         },
         {
-            "name": "accordion",
-            "type": "registry:ui",
-            "dependencies": ["@radix-ui/react-accordion", "lucide-react"],
-            "files": [
-                {
-                    "path": "components/ha-ui/ui/accordion.tsx",
-                    "target": "components/ha-ui/ui/accordion.tsx",
-                    "type": "registry:component"
-                }
-            ],
-            "meta": {
-                "status": "legacy"
-            }
-        },
-        {
-            "name": "popover",
-            "type": "registry:ui",
-            "dependencies": ["@radix-ui/react-popover"],
-            "files": [
-                {
-                    "path": "components/ha-ui/ui/popover.tsx",
-                    "target": "components/ha-ui/ui/popover.tsx",
-                    "type": "registry:component"
-                }
-            ],
-            "meta": {
-                "status": "legacy"
-            }
-        },
-        {
-            "name": "slider",
-            "type": "registry:ui",
-            "dependencies": ["@radix-ui/react-slider"],
-            "files": [
-                {
-                    "path": "components/ha-ui/ui/slider.tsx",
-                    "target": "components/ha-ui/ui/slider.tsx",
-                    "type": "registry:component"
-                }
-            ],
-            "meta": {
-                "status": "legacy"
-            }
-        },
-        {
             "name": "switch",
             "type": "registry:ui",
             "registryDependencies": ["switch"],

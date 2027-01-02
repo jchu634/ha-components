@@ -83,7 +83,10 @@ function LightSlider({
     const fraction = max > min ? Math.max(0, Math.min(1, (value - min) / (max - min))) : 0;
     return (
         <div
-            className={cn("relative min-h-44 w-[30px] shrink-0 rounded-full bg-muted", disabled && "opacity-40")}
+            className={cn(
+                "relative min-h-44 w-7.5 shrink-0 rounded-full bg-muted",
+                disabled ? "opacity-40" : "outline-ring outline-offset-4 focus-within:outline-2 active:outline-2",
+            )}
             style={{ backgroundImage: gradient }}
         >
             <input
@@ -189,7 +192,7 @@ function LightAccordion({ power, children }: { power: React.ReactNode; children:
                 id={id}
                 inert={!expanded}
                 className={cn(
-                    "grid overflow-hidden transition-[grid-template-columns] duration-200 motion-reduce:transition-none",
+                    "-my-4 grid overflow-hidden py-4 transition-[grid-template-columns] duration-200 motion-reduce:transition-none",
                     expanded ? "grid-cols-[1fr]" : "grid-cols-[0fr]",
                 )}
             >

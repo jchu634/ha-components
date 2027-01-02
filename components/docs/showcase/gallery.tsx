@@ -127,7 +127,14 @@ function Lighting() {
                     {light.on ? `${Math.round((light.brightness / 255) * 100)}%` : "Off"}
                 </output>
             </div>
-            <div data-layout={variant} className={cn(css.light, "flex justify-center-safe overflow-x-auto py-3")}>
+            <div
+                data-layout={variant}
+                className={cn(
+                    css.light,
+                    "flex justify-center-safe overflow-x-auto",
+                    variant === "Accordion" ? "px-2 py-4" : "py-3",
+                )}
+            >
                 <LightControls {...light} variant={variant} popoverButtonVariants={variants} />
             </div>
         </Panel>
