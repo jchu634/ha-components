@@ -92,9 +92,9 @@ This component provides several togglable control interfaces controlled via prop
 ### `entity`
 e.g. `cover.living_room`
 - A HA curtain entity name 
-### `preview`
-- The curtain preview to show (Mutually Exclusive)
+### `preview` (Optional)
+Choose one preview. Defaults to `Curtain`.
 - Options: `Curtain`, `Percentage`
-### `controls`
-- The controls to shown (Mutually Inclusive)
+### `controls` (Optional)
+Choose which controls to show. You can combine multiple controls in an array. Defaults to `["slider"]`.
 - Options: [`slider`, `toggle`, `rocker`]

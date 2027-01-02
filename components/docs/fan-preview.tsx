@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { FanControls, type FanVariants } from "@/components/ha-ui/fan-controls";
-import { Switch } from "@/components/ha-ui/ui/switch";
 
 export function useMockFan() {
     const [on, setOn] = useState(true);
@@ -26,15 +25,6 @@ export default function FanPreview({ variant = "VerticalSlider" }: { variant?: F
     const controls = useMockFan();
     return (
         <div className="grid gap-4">
-            <div className="flex items-center justify-between gap-3">
-                Ceiling fan
-                <Switch
-                    aria-label="Ceiling fan"
-                    checked={controls.on}
-                    onCheckedChange={controls.onPowerChange}
-                    style={{ "--switch-width": "4rem", "--switch-height": "1.75rem" }}
-                />
-            </div>
             <FanControls {...controls} variant={variant} />
         </div>
     );
