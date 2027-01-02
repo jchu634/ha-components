@@ -7,6 +7,32 @@ test.beforeEach(async ({ page }) => {
     await page.goto(new URL("/docs/showcase", baseURL).href);
 });
 
+test("the Customise card stays in view and stops at the bottom of the gallery", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 680 });
+    const preview = page.getByRole("region", { name: "Component preview" });
+    const card = page.getByRole("complementary", { name: "Customise" });
+    await preview.evaluate((element) => window.scrollBy(0, element.getBoundingClientRect().top + 150));
+    await expect(card).toBeInViewport({ ratio: 1 });
+    await expect(card.getByRole("button", { name: "Use preset" })).toBeInViewport({ ratio: 1 });
+
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const galleryBottom = await preview.evaluate((element) => element.getBoundingClientRect().bottom);
+    const cardBottom = await card.evaluate((element) => element.getBoundingClientRect().bottom);
+    expect(cardBottom).toBeLessThanOrEqual(galleryBottom);
+});
+
+test("the mobile Customise bar can be opened and closed partway down the gallery", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 740 });
+    await page.evaluate(() => window.scrollTo(0, 800));
+    const customise = page.getByRole("button", { name: "Customise" });
+    await expect(customise).toBeInViewport({ ratio: 1 });
+    await customise.click();
+    await page.getByRole("combobox", { name: "Radius" }).click();
+    await page.getByRole("option").last().click();
+    await page.getByRole("button", { name: "Hide settings" }).click();
+    await expect(customise).toBeInViewport({ ratio: 1 });
+});
+
 test("custom controls follow the selected shadcn style without resetting their values", async ({ page }) => {
     const preview = page.getByRole("region", { name: "Component preview" });
     const tracks = preview.locator('[data-slot="slider-track"]');

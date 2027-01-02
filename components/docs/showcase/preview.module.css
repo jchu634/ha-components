@@ -2,14 +2,23 @@
     border-color: color-mix(in srgb, var(--foreground) 30%, transparent);
 }
 
-.preview {
+/* Paint the gallery palette behind both columns without theming the Customise card. */
+.gallery::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.preview,
+.gallery::before {
     background-color: var(--background);
     background-image: radial-gradient(var(--border) 0.8px, transparent 0.8px);
     background-size: 16px 16px;
 }
 
 /* Keep white preview cards distinct from the light canvas. */
-.preview[data-preview-theme="light"] {
+.gallery[data-preview-theme="light"]::before {
     background-color: color-mix(in srgb, var(--background), black 16%);
 }
 
@@ -17,15 +26,15 @@
     container: light / inline-size;
 }
 
-.preview:is([data-style="sera"], [data-style="lyra"]) [class~="react-colorful"] * {
+.gallery:is([data-style="sera"], [data-style="lyra"]) [class~="react-colorful"] * {
     border-radius: 0;
 }
 
-.preview:is([data-style="sera"], [data-style="lyra"]) svg[viewBox="0 0 160 160"] g {
+.gallery:is([data-style="sera"], [data-style="lyra"]) svg[viewBox="0 0 160 160"] g {
     stroke-linecap: butt;
 }
 
-.preview:is([data-style="sera"], [data-style="lyra"]) svg[viewBox="0 0 160 160"] rect {
+.gallery:is([data-style="sera"], [data-style="lyra"]) svg[viewBox="0 0 160 160"] rect {
     rx: 0;
 }
 

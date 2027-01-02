@@ -158,11 +158,14 @@ export default function Showcase() {
         <div
             className={cn(
                 css.showcase,
-                "not-prose @container overflow-clip rounded-xl border bg-background text-foreground",
+                "not-prose @container isolate overflow-clip rounded-xl border bg-background text-foreground",
             )}
         >
-            <div className="flex flex-col @5xl:flex-row-reverse">
-                <aside aria-label="Customise" className="shrink-0 border-b @5xl:w-72 @5xl:border-b-0 @5xl:border-l">
+            <div className="relative flex flex-col gap-4 p-2 @sm:p-4 @5xl:flex-row-reverse">
+                <aside
+                    aria-label="Customise"
+                    className="sticky top-[calc(var(--fd-docs-row-3)+1rem)] z-30 max-h-[calc(100dvh-var(--fd-docs-row-3)-2rem)] shrink-0 overflow-y-auto rounded-xl border bg-card shadow-md @5xl:w-72 @5xl:self-start"
+                >
                     <div className="flex flex-wrap items-center justify-between gap-y-4 p-3 sm:p-4">
                         <h2 className="hidden font-semibold @5xl:block">Customise</h2>
                         <Button
@@ -212,7 +215,7 @@ export default function Showcase() {
                         <div
                             id="preset-options"
                             className={cn(
-                                "w-full gap-4 @3xl:grid-cols-3 @5xl:grid @5xl:grid-cols-1",
+                                "w-full gap-4 @max-5xl:max-h-[50dvh] @max-5xl:overflow-y-auto @max-5xl:px-1 @3xl:grid-cols-3 @5xl:grid @5xl:grid-cols-1",
                                 expanded ? "grid" : "hidden",
                             )}
                         >

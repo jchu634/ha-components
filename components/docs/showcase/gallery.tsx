@@ -328,8 +328,8 @@ export function Gallery({ settings, mode }: { settings: Settings; mode?: "light"
                     data-base={settings.base}
                     style={style}
                     className={cn(
-                        css.preview,
-                        "flex min-w-0 flex-1 flex-wrap content-center items-start justify-center gap-4 p-2 text-foreground @sm:p-5",
+                        css.gallery,
+                        "flex min-w-0 flex-1 flex-wrap content-center items-start justify-center gap-4 text-foreground",
                     )}
                 >
                     <div className="grid min-w-0 max-w-lg flex-[1_1_21rem] gap-4">
