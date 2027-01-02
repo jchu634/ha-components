@@ -37,17 +37,22 @@ export function HomeAssistantProvider({ children, useProxy = false }: { children
             return;
         }
         const targetUrl = useProxy && ENV.PROXY_URL ? ENV.PROXY_URL : HA_HTTP_URL;
+        let active = true;
 
         async function connect() {
             try {
                 await haWebSocket.connect(targetUrl, currentToken, useProxy);
-                setReady(true);
+                if (active) setReady(true);
             } catch (err) {
-                console.error("Failed to connect to HA WebSocket:", err);
+                if (active) console.error("Failed to connect to HA WebSocket:", err);
             }
         }
 
         connect();
+        return () => {
+            active = false;
+            haWebSocket.disconnect();
+        };
     }, [token, useProxy]);
 
     if (!ready) {

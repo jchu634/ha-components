@@ -127,15 +127,15 @@ export async function exchangeCodeForToken(code: string) {
     return data as Tokens;
 }
 
-/**
- * Refresh access token using stored refresh token.
- */
-export async function refreshAccessToken() {
+export class InvalidRefreshTokenError extends Error {}
+
+export async function refreshAccessToken(signal?: AbortSignal) {
     const tokens = loadTokens();
-    if (!tokens?.refresh_token) throw new Error("No refresh token available");
+    if (!tokens?.refresh_token) throw new InvalidRefreshTokenError("No refresh token available");
 
     log("Refreshing access token...");
     const res = await fetch(`${HA_HTTP_URL}/auth/token`, {
+        signal,
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({
@@ -145,15 +145,18 @@ export async function refreshAccessToken() {
         }),
     });
 
-    const text = await res.text();
+    const data = await res.json();
     if (!res.ok) {
-        log("Refresh failed:", res.status, text);
+        if (data.error === "invalid_grant" || data.error === "access_denied") {
+            throw new InvalidRefreshTokenError("Refresh token rejected");
+        }
         throw new Error(`Refresh failed: ${res.status}`);
     }
-    const data = JSON.parse(text);
-    saveTokens(data);
+    if (!data.access_token || signal?.aborted) throw new Error("No usable access token");
+    const refreshed = { ...data, refresh_token: data.refresh_token ?? tokens.refresh_token };
+    saveTokens(refreshed);
     log("Refresh successful; new access token saved");
-    return data as Tokens;
+    return refreshed as Tokens;
 }
 
 /**
@@ -179,6 +182,7 @@ export function getAccessToken(): string | null {
  * Get time (ms) until current access token expires.
  */
 export function getTimeToExpiryMs(): number | null {
+    if (ENV.LONG_LIVED_TOKEN) return null;
     const t = loadTokens();
     if (!t?.expires_in) return null;
     return t.created_at + t.expires_in * 1000 - Date.now();
