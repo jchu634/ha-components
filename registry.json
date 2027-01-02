@@ -186,7 +186,7 @@
             "name": "curtain",
             "type": "registry:component",
             "title": "Curtain",
-            "description": "Control the position and movement of a Home Assistant cover.",
+            "description": "Control curtains and covers.",
             "dependencies": ["lucide-react"],
             "registryDependencies": ["@ha-components/switch", "@ha-components/entity-state"],
             "files": [

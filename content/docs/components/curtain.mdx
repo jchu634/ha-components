@@ -19,7 +19,7 @@ import CurtainPreview from "@/components/docs/curtain-preview";
             <Curtain
                 entity="cover.living_room"
                 preview="Curtain"
-                controls={["toggle", "slider"]}
+                controls={["slider"]}
             />
         );
     }
@@ -27,16 +27,76 @@ import CurtainPreview from "@/components/docs/curtain-preview";
   </Tab>
 </Tabs>
 
-{/*
+
 ## About
+This component provides several togglable control interfaces controlled via props.
+
 
 ## Setup
 ### Installation
+<Tabs items={['npm', 'pnpm', 'yarn', 'bun', 'Manual']}>
+  <Tab value="npm">    
+    ```bash
+    npx shadcn@latest add @ha-components/curtain
+    ```
+  </Tab>
+  <Tab value="pnpm">
+    ```bash
+    pnpm dlx shadcn@latest add @ha-components/curtain
+    ```
+  </Tab>
+  <Tab value="yarn">
+    ```bash
+    yarn shadcn@latest add @ha-components/curtain
+    ```
+  </Tab>
+  <Tab value="bun">
+    ```bash
+    bunx --bun shadcn@latest add @ha-components/curtain
+    ```
+  </Tab>
+  <Tab value="Manual">
+      TODO COMPLETE ME
+  </Tab>
+</Tabs>
+
+## Previews
+
+<div className="grid gap-4 md:grid-cols-2">
+    <Card>
+        ### Curtain
+        <CurtainPreview preview="Curtain" />
+    </Card>
+    <Card>
+        ### Percentage
+        <CurtainPreview preview="Percentage" />
+    </Card>
+</div>
 
 ## Controls
 
+<div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <Card>
+        ### Slider
+        <CurtainPreview preview="Percentage" controls={["slider"]} />
+    </Card>
+    <Card>
+        ### Toggle
+        <CurtainPreview preview="Percentage" controls={["toggle"]} />
+    </Card>
+    <Card>
+        ### Rocker
+        <CurtainPreview preview="Percentage" controls={["rocker"]} />
+    </Card>
+</div>
+
 ## API (Props)
 ### `entity`
+e.g. `cover.living_room`
+- A HA curtain entity name 
 ### `preview`
+- The curtain preview to show (Mutually Exclusive)
+- Options: `Curtain`, `Percentage`
 ### `controls`
-*/}
+- The controls to shown (Mutually Inclusive)
+- Options: [`slider`, `toggle`, `rocker`]

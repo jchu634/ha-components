@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { CurtainProps } from "@/components/ha-ui/curtain";
 import { CurtainControls } from "@/components/ha-ui/curtain-controls";
 
 function advance(position: number, destination: number) {
@@ -37,7 +38,15 @@ export function useMockCurtain() {
     };
 }
 
-export default function CurtainPreview() {
-    const { position, onPositionChange, toggle } = useMockCurtain();
-    return <CurtainControls position={position} onPositionChange={onPositionChange} toggle={toggle} />;
+export default function CurtainPreview({ preview, controls = ["slider"] }: Pick<CurtainProps, "preview" | "controls">) {
+    const { position, onPositionChange, toggle, rocker } = useMockCurtain();
+    return (
+        <CurtainControls
+            preview={preview}
+            position={position}
+            onPositionChange={controls.includes("slider") ? onPositionChange : undefined}
+            toggle={controls.includes("toggle") ? toggle : undefined}
+            rocker={controls.includes("rocker") ? rocker : undefined}
+        />
+    );
 }

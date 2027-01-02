@@ -19,7 +19,7 @@ const CLOSE = 2;
 const SET_POSITION = 4;
 const STOP = 8;
 
-export function Curtain({ entity, preview = "Curtain", controls = ["toggle", "slider"] }: CurtainProps) {
+export function Curtain({ entity, preview = "Curtain", controls = ["slider"] }: CurtainProps) {
     const state = useEntityState(entity);
     const { current_position, supported_features } = state?.attributes ?? {};
     const available = state && ["open", "closed", "opening", "closing"].includes(state.state);
