@@ -35,8 +35,8 @@ let snapshot: { state: string; calls: ServiceCall[] } = { state: entity.state, c
 const stateListeners = new Map<string, Set<StateListener>>();
 const viewListeners = new Set<() => void>();
 
-function publish(state: string, calls = snapshot.calls) {
-    entity = { ...entity, state };
+function publish(state: string, calls = snapshot.calls, attributes: HAEntityState["attributes"] = {}) {
+    entity = { ...entity, state, attributes: { ...entity.attributes, ...attributes } };
     snapshot = { state, calls };
     for (const listener of stateListeners.get(entityId) ?? []) listener(entity);
     for (const listener of viewListeners) listener();
@@ -50,7 +50,8 @@ export const mockEntity = {
             viewListeners.delete(listener);
         };
     },
-    setState: (state: "on" | "off") => publish(state),
+    setState: (state: "on" | "off", attributes?: HAEntityState["attributes"]) =>
+        publish(state, snapshot.calls, attributes),
     updateDevice(entity_id: string, state: string, attributes: HAEntityState["attributes"]) {
         const next = { entity_id, state, attributes };
         devices.set(entity_id, next);
@@ -81,8 +82,9 @@ export const haWebSocket = {
             for (const listener of viewListeners) listener();
             return;
         }
-        if (data.entity_id !== entityId) throw new Error(`Unknown mock entity: ${data.entity_id}`);
+        const { entity_id, ...attributes } = data;
+        if (entity_id !== entityId) throw new Error(`Unknown mock entity: ${entity_id}`);
         const state = service === "toggle" ? (entity.state === "on" ? "off" : "on") : entity.state;
-        publish(state, [...snapshot.calls, { domain, service, entity_id: data.entity_id }]);
+        publish(state, [...snapshot.calls, { domain, service, ...data }], domain === "light" ? attributes : {});
     },
 };

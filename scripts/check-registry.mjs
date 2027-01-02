@@ -185,8 +185,14 @@ try {
         page.on("pageerror", (error) => errors.push(error.message));
         await page.setContent(html);
         const control = page.getByRole("switch").first();
+        const light = page.getByTestId("light").locator(":scope > div");
+        const power = light.getByRole("button", { name: "Toggle power" });
+        const brightness = light.getByRole("slider", { name: "Brightness" });
+        const calls = async () => JSON.parse(await page.getByTestId("services").textContent());
         const track = page.locator('[data-slot="switch"]').first();
         await expect(control).toBeChecked();
+        await expect(power).toHaveAttribute("aria-pressed", "true");
+        await expect(brightness).toHaveValue("130");
         await expect(control).toHaveAccessibleName("Living room lamp");
         await finishAnimations(page);
         const geometry = async () =>
@@ -208,9 +214,11 @@ try {
         assert.ok(Math.abs(initial.end - 1) < 0.5, `${base}: checked thumb position ${JSON.stringify(initial)}`);
         await page.getByRole("button", { name: "Set HA off", exact: true }).click();
         await expect(control).not.toBeChecked();
+        await expect(power).toHaveAttribute("aria-pressed", "false");
         await expect(page.getByTestId("call-count")).toHaveText("0");
         await track.click();
         await expect(control).toBeChecked();
+        await expect(power).toHaveAttribute("aria-pressed", "true");
         await expect(page.getByTestId("call-count")).toHaveText("1");
         await expect(page.getByTestId("last-call")).toHaveText("light.toggle → placeholder.placeholder");
         const kitchen = page.getByRole("switch").nth(1);
@@ -259,7 +267,17 @@ try {
         await page.getByRole("button", { name: "Retry Connection" }).click();
         await expect(page.getByRole("button", { name: "Connected", exact: true })).toBeVisible();
 
-        const light = page.getByTestId("light").locator(":scope > div");
+        await brightness.press("ArrowUp");
+        await brightness.press("ArrowUp");
+        await expect(brightness).toHaveValue("140");
+        await expect
+            .poll(async () => (await calls()).at(-1))
+            .toEqual({
+                domain: "light",
+                service: "turn_on",
+                entity_id: "placeholder.placeholder",
+                brightness: 140,
+            });
         await page.getByRole("button", { name: "Light controls" }).click();
         const popup = page.getByRole("dialog", { name: "Light controls" });
         await expect(popup).toBeVisible();
@@ -268,8 +286,17 @@ try {
         assert.ok(bounds && overlay);
         assert.ok(overlay.y <= bounds.y && overlay.y + overlay.height >= bounds.y + bounds.height);
         assert.ok(overlay.x <= bounds.x && overlay.x + overlay.width >= bounds.x + bounds.width);
-        await popup.getByRole("slider", { name: "Color temperature" }).press("ArrowUp");
-        await expect(page.getByTestId("last-call")).toHaveText("light.turn_on → placeholder.placeholder");
+        const temperature = popup.getByRole("slider", { name: "Color temperature" });
+        await expect(temperature).toHaveValue("3500");
+        await temperature.press("ArrowUp");
+        await expect
+            .poll(async () => (await calls()).at(-1))
+            .toEqual({
+                domain: "light",
+                service: "turn_on",
+                entity_id: "placeholder.placeholder",
+                color_temp_kelvin: 3550,
+            });
         await page.keyboard.press("Escape");
         await expect(popup).toBeHidden();
 
@@ -283,7 +310,6 @@ try {
         const speed = fan.getByRole("slider");
         const position = curtain.getByRole("slider");
         const oscillate = fan.getByRole("button", { name: "Oscillate" });
-        const calls = async () => JSON.parse(await page.getByTestId("services").textContent());
         await page.getByRole("button", { name: "Reset", exact: true }).click();
         await expect(speed).toHaveValue("42");
         await expect(position).toHaveValue("55");
@@ -320,6 +346,7 @@ try {
             { domain: "cover", service: "stop_cover", entity_id: "cover.living_room" },
         ]);
         await page.getByRole("button", { name: "Update devices" }).click();
+        await expect(brightness).toHaveValue("185");
         await expect(speed).toHaveValue("75");
         await expect(oscillate).toHaveAttribute("aria-pressed", "true");
         await expect(position).toHaveValue("0");

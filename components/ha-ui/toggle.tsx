@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
 import { Switch } from "@/components/ha-ui/ui/switch";
+import { useEntityState } from "@/components/ha-ui/use-entity";
 import { haWebSocket } from "@/lib/haWebsocket";
 import type { EntityId } from "@/types/entity-types";
 
@@ -20,27 +20,11 @@ export function Toggle({
     style,
     ...props // Switch Props
 }: ToggleProps) {
-    const [monitoredState, setMonitoredState] = useState(false);
-
-    useEffect(() => {
-        // Load Initial State
-        haWebSocket.getState(entity).then((data) => {
-            if (data) {
-                setMonitoredState(data.state === "on");
-            }
-        });
-        // Subscribe to state updates
-        const handler = (newState: { state: string }) => {
-            setMonitoredState(newState.state === "on");
-        };
-        haWebSocket.addStateListener(entity, handler);
-
-        return () => haWebSocket.removeStateListener(entity, handler);
-    }, [entity]);
+    const state = useEntityState(entity);
 
     return (
         <Switch
-            checked={monitoredState}
+            checked={state?.state === "on"}
             onCheckedChange={() =>
                 haWebSocket.callService(domain, service, {
                     entity_id: entity,

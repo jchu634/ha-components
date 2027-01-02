@@ -54,6 +54,7 @@ function RegistryControls() {
             <button
                 type="button"
                 onClick={() => {
+                    mockEntity.setState("on", { brightness: 185 });
                     mockEntity.updateDevice(fanId, "on", { supported_features: 51, percentage: 75, oscillating: true });
                     mockEntity.updateDevice(coverId, "closed", { supported_features: 15, current_position: 0 });
                 }}

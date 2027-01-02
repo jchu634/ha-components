@@ -112,7 +112,7 @@
             "type": "registry:component",
             "title": "Simple Toggle Switch Component",
             "description": "Switch with an attached Entity trigger",
-            "registryDependencies": ["@ha-components/switch", "@ha-components/auth", "@ha-components/type-generator"],
+            "registryDependencies": ["@ha-components/switch", "@ha-components/entity-state"],
             "files": [
                 {
                     "path": "components/ha-ui/toggle.tsx",
@@ -130,7 +130,7 @@
             "title": "Simple Light Control Component",
             "description": "A component which allows full control of a light",
             "dependencies": ["react-colorful", "lucide-react"],
-            "registryDependencies": ["button", "@ha-components/auth", "@ha-components/type-generator"],
+            "registryDependencies": ["button", "@ha-components/entity-state"],
             "files": [
                 {
                     "path": "components/ha-ui/light.tsx",
