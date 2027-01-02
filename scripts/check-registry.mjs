@@ -17,8 +17,8 @@ const output = path.join(root, "artifacts", "registry-check");
 const run = promisify(execFile);
 const cli = path.join(root, "node_modules", "shadcn", "dist", "index.js");
 const requests = [];
-const components = ["toggle", "camera", "trigger", "light", "weather"];
-const installItems = [...components, "switch", "auth", "type-generator"];
+const components = ["toggle", "camera", "trigger", "light", "weather", "fan", "curtain"];
+const installItems = [...components, "switch", "entity-state", "auth", "type-generator"];
 const projectConfig = JSON.parse(await readFile(path.join(root, "components.json"), "utf8"));
 assert.equal(projectConfig.registries["@ha-components"], registryUrl);
 const server = createServer(async (request, response) => {
@@ -51,7 +51,9 @@ async function writeSource(directory, target, content) {
 async function finishAnimations(page) {
     await page.evaluate(async () => {
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        for (const animation of document.getAnimations()) animation.finish();
+        for (const animation of document.getAnimations()) {
+            if (animation.effect?.getComputedTiming().endTime !== Infinity) animation.finish();
+        }
     });
 }
 
@@ -275,6 +277,78 @@ try {
         await expect(forecast).toContainText("sunny");
         await forecast.getByRole("button").click();
         await expect(forecast).toContainText("rainy");
+
+        const fan = page.getByTestId("fan");
+        const curtain = page.getByTestId("curtain");
+        const speed = fan.getByRole("slider");
+        const position = curtain.getByRole("slider");
+        const oscillate = fan.getByRole("button", { name: "Oscillate" });
+        const calls = async () => JSON.parse(await page.getByTestId("services").textContent());
+        await page.getByRole("button", { name: "Reset", exact: true }).click();
+        await expect(speed).toHaveValue("42");
+        await expect(position).toHaveValue("55");
+        await speed.press("ArrowUp");
+        await speed.press("ArrowUp");
+        await expect
+            .poll(calls)
+            .toEqual([{ domain: "fan", service: "set_percentage", entity_id: "fan.living_room", percentage: 44 }]);
+        await oscillate.click();
+        await expect
+            .poll(async () => (await calls()).at(-1))
+            .toEqual({
+                domain: "fan",
+                service: "oscillate",
+                entity_id: "fan.living_room",
+                oscillating: true,
+            });
+        await fan.getByRole("switch").press("Space");
+        await expect(page.getByTestId("last-call")).toHaveText("fan.turn_off → fan.living_room");
+        await position.press("ArrowRight");
+        await expect
+            .poll(async () => (await calls()).at(-1))
+            .toEqual({
+                domain: "cover",
+                service: "set_cover_position",
+                entity_id: "cover.living_room",
+                position: 56,
+            });
+        await curtain.getByRole("switch").press("Space");
+        await expect(page.getByTestId("last-call")).toHaveText("cover.close_cover → cover.living_room");
+        await curtain.getByRole("button", { name: "Open" }).press("Space");
+        assert.deepEqual((await calls()).slice(-2), [
+            { domain: "cover", service: "open_cover", entity_id: "cover.living_room" },
+            { domain: "cover", service: "stop_cover", entity_id: "cover.living_room" },
+        ]);
+        await page.getByRole("button", { name: "Update devices" }).click();
+        await expect(speed).toHaveValue("75");
+        await expect(oscillate).toHaveAttribute("aria-pressed", "true");
+        await expect(position).toHaveValue("0");
+        await expect(curtain.getByRole("switch")).not.toBeChecked();
+        await page.getByRole("button", { name: "Basic devices" }).click();
+        await expect(speed).toHaveCount(0);
+        await expect(oscillate).toHaveCount(0);
+        await expect(position).toHaveCount(0);
+        await expect(curtain.getByRole("button")).toHaveCount(0);
+        await expect(curtain.getByRole("switch")).toBeChecked();
+        await fan.getByRole("switch").press("Space");
+        await expect(page.getByTestId("last-call")).toHaveText("fan.turn_on → fan.living_room");
+        await page.getByRole("button", { name: "Three-speed fan" }).click();
+        await speed.press("ArrowUp");
+        await speed.press("ArrowUp");
+        await expect
+            .poll(async () => (await calls()).at(-1))
+            .toEqual({
+                domain: "fan",
+                service: "turn_on",
+                entity_id: "fan.living_room",
+                percentage: 66,
+            });
+        await page.getByRole("button", { name: "Unavailable devices" }).click();
+        await expect(fan).toHaveText("Fan unavailable");
+        await expect(curtain).toHaveText("Curtain unavailable");
+        await page.getByRole("button", { name: "Update devices" }).click();
+        await expect(speed).toHaveValue("75");
+        await expect(position).toHaveValue("0");
         assert.deepEqual(errors, []);
         await page.close();
         report.push({
@@ -301,6 +375,9 @@ try {
                 "status tooltip hover and keyboard dismissal",
                 "light popup coverage and temperature",
                 "forecast refresh",
+                "fan power, speed and oscillation",
+                "curtain position, toggle and press-and-hold",
+                "device capabilities and recovery",
             ],
         });
         console.log(`PASS ${base}`);

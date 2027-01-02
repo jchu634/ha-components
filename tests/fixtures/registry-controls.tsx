@@ -1,12 +1,14 @@
 import { useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
+import { Curtain } from "@/components/ha-ui/curtain";
+import { Fan } from "@/components/ha-ui/fan";
 import { Light } from "@/components/ha-ui/light";
 import { Toggle } from "@/components/ha-ui/toggle";
 import { Trigger } from "@/components/ha-ui/trigger";
 import { RetryButton } from "@/components/ha-ui/ui/retry-button";
 import { StatusIndicator } from "@/components/ha-ui/ui/status-indicator";
 import { Weather } from "@/components/ha-ui/weather";
-import { entityId, mockEntity } from "./mock-ha-websocket";
+import { coverId, entityId, fanId, mockEntity } from "./mock-ha-websocket";
 
 function RegistryControls() {
     const { calls } = useSyncExternalStore(mockEntity.subscribe, mockEntity.getSnapshot);
@@ -29,6 +31,9 @@ function RegistryControls() {
             </button>
             <output data-testid="call-count">{calls.length}</output>
             <output data-testid="last-call">{last && `${last.domain}.${last.service} → ${last.entity_id}`}</output>
+            <output hidden data-testid="services">
+                {JSON.stringify(calls)}
+            </output>
             <Trigger entity={entityId}>Run automation</Trigger>
             <div className="relative h-16">
                 <StatusIndicator status={connected ? "connected" : "disconnected"} />
@@ -40,6 +45,47 @@ function RegistryControls() {
             <div data-testid="forecast">
                 <Weather entity={entityId} refreshIntervalMinutes={0} />
             </div>
+            <div data-testid="fan">
+                <Fan entity={fanId} />
+            </div>
+            <div data-testid="curtain">
+                <Curtain entity={coverId} controls={["toggle", "slider", "rocker"]} />
+            </div>
+            <button
+                type="button"
+                onClick={() => {
+                    mockEntity.updateDevice(fanId, "on", { supported_features: 51, percentage: 75, oscillating: true });
+                    mockEntity.updateDevice(coverId, "closed", { supported_features: 15, current_position: 0 });
+                }}
+            >
+                Update devices
+            </button>
+            <button
+                type="button"
+                onClick={() => {
+                    mockEntity.updateDevice(fanId, "off", { supported_features: 48 });
+                    mockEntity.updateDevice(coverId, "open", { supported_features: 3 });
+                }}
+            >
+                Basic devices
+            </button>
+            <button
+                type="button"
+                onClick={() =>
+                    mockEntity.updateDevice(fanId, "off", { supported_features: 49, percentage_step: 100 / 3 })
+                }
+            >
+                Three-speed fan
+            </button>
+            <button
+                type="button"
+                onClick={() => {
+                    mockEntity.updateDevice(fanId, "unavailable", {});
+                    mockEntity.updateDevice(coverId, "unknown", {});
+                }}
+            >
+                Unavailable devices
+            </button>
         </>
     );
 }

@@ -148,6 +148,62 @@
             }
         },
         {
+            "name": "entity-state",
+            "type": "registry:hook",
+            "title": "Home Assistant entity state",
+            "registryDependencies": ["@ha-components/auth", "@ha-components/type-generator"],
+            "files": [
+                {
+                    "path": "components/ha-ui/use-entity.ts",
+                    "target": "components/ha-ui/use-entity.ts",
+                    "type": "registry:hook"
+                }
+            ],
+            "meta": { "status": "shared" }
+        },
+        {
+            "name": "fan",
+            "type": "registry:component",
+            "title": "Fan",
+            "description": "Control fan power, speed and oscillation.",
+            "dependencies": ["lucide-react"],
+            "registryDependencies": ["button", "@ha-components/switch", "@ha-components/entity-state"],
+            "files": [
+                {
+                    "path": "components/ha-ui/fan.tsx",
+                    "target": "components/ha-ui/fan.tsx",
+                    "type": "registry:component"
+                },
+                {
+                    "path": "components/ha-ui/fan-controls.tsx",
+                    "target": "components/ha-ui/fan-controls.tsx",
+                    "type": "registry:component"
+                }
+            ],
+            "meta": { "status": "ready" }
+        },
+        {
+            "name": "curtain",
+            "type": "registry:component",
+            "title": "Curtain",
+            "description": "Control the position and movement of a Home Assistant cover.",
+            "dependencies": ["lucide-react"],
+            "registryDependencies": ["@ha-components/switch", "@ha-components/entity-state"],
+            "files": [
+                {
+                    "path": "components/ha-ui/curtain.tsx",
+                    "target": "components/ha-ui/curtain.tsx",
+                    "type": "registry:component"
+                },
+                {
+                    "path": "components/ha-ui/curtain-controls.tsx",
+                    "target": "components/ha-ui/curtain-controls.tsx",
+                    "type": "registry:component"
+                }
+            ],
+            "meta": { "status": "ready" }
+        },
+        {
             "name": "weather",
             "type": "registry:block",
             "title": "Simple Weather Component",

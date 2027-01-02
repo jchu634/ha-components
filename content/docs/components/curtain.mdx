@@ -1,0 +1,42 @@
+---
+title: Curtain
+---
+
+import CurtainPreview from "@/components/docs/curtain-preview";
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value="Preview">
+    <div className="not-prose rounded-lg bg-card p-4">
+      <CurtainPreview />
+    </div>
+  </Tab>
+  <Tab value="Code">
+    ```tsx lineNumbers
+    import { Curtain } from "@/components/ha-ui/curtain";
+
+    export default function CurtainExample() {
+        return (
+            <Curtain
+                entity="cover.living_room"
+                preview="Curtain"
+                controls={["toggle", "slider"]}
+            />
+        );
+    }
+    ```
+  </Tab>
+</Tabs>
+
+{/*
+## About
+
+## Setup
+### Installation
+
+## Controls
+
+## API (Props)
+### `entity`
+### `preview`
+### `controls`
+*/}

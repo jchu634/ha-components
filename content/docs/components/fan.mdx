@@ -1,0 +1,35 @@
+---
+title: Fan
+---
+
+import FanPreview from "@/components/docs/fan-preview";
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value="Preview">
+    <div className="not-prose rounded-lg bg-card p-4">
+      <FanPreview />
+    </div>
+  </Tab>
+  <Tab value="Code">
+    ```tsx lineNumbers
+    import { Fan } from "@/components/ha-ui/fan";
+
+    export default function FanExample() {
+        return <Fan entity="fan.living_room" variant="VerticalSlider" />;
+    }
+    ```
+  </Tab>
+</Tabs>
+
+{/*
+## About
+
+## Setup
+### Installation
+
+## Variants
+
+## API (Props)
+### `entity`
+### `variant`
+*/}

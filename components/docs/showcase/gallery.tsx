@@ -8,8 +8,12 @@ import { Switch as RadixSwitch } from "radix-ui";
 import { createContext, type ReactNode, useContext, useState } from "react";
 import { Button as AriaButton, Switch as AriaSwitch } from "react-aria-components";
 import CameraPreview from "@/components/docs/camera-preview";
+import { useMockCurtain } from "@/components/docs/curtain-preview";
+import { useMockFan } from "@/components/docs/fan-preview";
 import { useMockLight } from "@/components/docs/light-preview";
 import WeatherPreview from "@/components/docs/weather-preview";
+import { CurtainControls, type CurtainPreview } from "@/components/ha-ui/curtain-controls";
+import { FanControls, type FanVariants } from "@/components/ha-ui/fan-controls";
 import { LightControls, type LightVariants } from "@/components/ha-ui/light-controls";
 import { getSwitchStyle, switchClassName } from "@/components/ha-ui/ui/switch-style";
 import { Button, ButtonProvider } from "@/components/ui/button";
@@ -23,15 +27,30 @@ const buttons = { base: BaseButton, radix: "button", aria: AriaButton, "ui-sdk":
 // Portalled menus need the same scoped palette as their triggers.
 const MenuContext = createContext<{ "data-preview-theme"?: "light" | "dark"; style?: React.CSSProperties }>({});
 
-function DeviceSwitch({ settings, name, initial }: { settings: Settings; name: string; initial: boolean }) {
-    const [checked, setChecked] = useState(initial);
+function DeviceSwitch({
+    settings,
+    name,
+    checked,
+    onChange,
+    compact,
+}: {
+    settings: Settings;
+    name: string;
+    checked: boolean;
+    onChange: (checked: boolean) => void;
+    compact?: boolean;
+}) {
     const { base } = settings;
     const { track, thumb: thumbClass } = previewControls(settings).switch;
     const props = {
         "data-size": "default",
         "aria-label": name,
         "data-slot": "switch",
-        style: getSwitchStyle({ "--switch-width": "6rem", "--switch-height": "2rem" }),
+        style: getSwitchStyle(
+            compact
+                ? { "--switch-width": "4rem", "--switch-height": "1.75rem" }
+                : { "--switch-width": "6rem", "--switch-height": "2rem" },
+        ),
         className: cn(track, switchClassName),
     };
     const thumb = {
@@ -40,23 +59,33 @@ function DeviceSwitch({ settings, name, initial }: { settings: Settings; name: s
     };
     if (base === "aria") {
         return (
-            <AriaSwitch {...props} isSelected={checked} onChange={setChecked}>
+            <AriaSwitch {...props} isSelected={checked} onChange={onChange}>
                 <span {...thumb} data-selected={checked || undefined} />
             </AriaSwitch>
         );
     }
     if (base === "ui-sdk") {
         return (
-            <SDKSwitch {...props} checked={checked} onCheckedChange={setChecked}>
+            <SDKSwitch {...props} checked={checked} onCheckedChange={onChange}>
                 <SwitchThumb {...thumb} />
             </SDKSwitch>
         );
     }
     const Switch = base === "base" ? BaseSwitch : RadixSwitch;
     return (
-        <Switch.Root {...props} checked={checked} onCheckedChange={setChecked}>
+        <Switch.Root {...props} checked={checked} onCheckedChange={onChange}>
             <Switch.Thumb {...thumb} />
         </Switch.Root>
+    );
+}
+
+function ToggleRow({ settings, name, initial }: { settings: Settings; name: string; initial: boolean }) {
+    const [checked, setChecked] = useState(initial);
+    return (
+        <div className="flex items-center justify-between gap-2">
+            {name}
+            <DeviceSwitch settings={settings} name={name} checked={checked} onChange={setChecked} />
+        </div>
     );
 }
 
@@ -141,6 +170,98 @@ function Lighting() {
     );
 }
 
+const fanVariants = { VerticalSlider: "Vertical slider", SpeedDial: "Speed dial", SpeedSteps: "Speed steps" };
+
+function Fan({ settings }: { settings: Settings }) {
+    const contentProps = useContext(MenuContext);
+    const [variant, setVariant] = useState<FanVariants>("VerticalSlider");
+    const { on, setOn, ...controls } = useMockFan();
+    return (
+        <Panel
+            title="Fan"
+            slug="fan"
+            action={
+                <ChoiceSelect
+                    contentProps={contentProps}
+                    label="Fan controls variant"
+                    value={variant}
+                    values={Object.keys(fanVariants) as FanVariants[]}
+                    names={fanVariants}
+                    onChange={setVariant}
+                />
+            }
+        >
+            <div className="flex items-center justify-between gap-2">
+                Ceiling fan
+                <DeviceSwitch compact settings={settings} name="Ceiling fan" checked={on} onChange={setOn} />
+            </div>
+            <div className="grid min-h-56 items-center py-2">
+                <FanControls {...controls} variant={variant} />
+            </div>
+        </Panel>
+    );
+}
+
+const curtainModes = { toggle: "Open / close", slider: "Slider", rocker: "Rocker" };
+
+function Curtain({ settings }: { settings: Settings }) {
+    const contentProps = useContext(MenuContext);
+    const [preview, setPreview] = useState<CurtainPreview>("Curtain");
+    const [enabled, setEnabled] = useState({ toggle: true, slider: true, rocker: false });
+    const { position, onPositionChange, toggle, rocker } = useMockCurtain();
+    const openSwitch = (
+        <DeviceSwitch
+            compact
+            settings={settings}
+            name="Curtain open"
+            checked={toggle.open}
+            onChange={toggle.onOpenChange}
+        />
+    );
+    return (
+        <Panel
+            title="Curtain"
+            slug="curtain"
+            action={
+                <ChoiceSelect
+                    contentProps={contentProps}
+                    label="Curtain preview"
+                    value={preview}
+                    values={["Curtain", "Percentage"] as const}
+                    names={{ Curtain: "Split curtain", Percentage: "% open" }}
+                    onChange={setPreview}
+                />
+            }
+        >
+            <div className="grid min-h-56 items-center px-1 py-2">
+                <CurtainControls
+                    preview={preview}
+                    position={position}
+                    toggle={enabled.toggle ? { open: toggle.open, control: openSwitch } : undefined}
+                    onPositionChange={enabled.slider ? onPositionChange : undefined}
+                    rocker={enabled.rocker ? rocker : undefined}
+                />
+            </div>
+            <fieldset
+                aria-label="Visible curtain controls"
+                className="flex min-w-0 flex-wrap justify-center gap-3 border-t pt-3 text-xs"
+            >
+                {(Object.keys(curtainModes) as (keyof typeof curtainModes)[]).map((mode) => (
+                    <label key={mode} className="flex cursor-pointer items-center gap-1.5">
+                        <input
+                            type="checkbox"
+                            className="size-4 cursor-pointer accent-primary"
+                            checked={enabled[mode]}
+                            onChange={() => setEnabled((current) => ({ ...current, [mode]: !current[mode] }))}
+                        />
+                        {curtainModes[mode]}
+                    </label>
+                ))}
+            </fieldset>
+        </Panel>
+    );
+}
+
 function Camera() {
     const [connected, setConnected] = useState(true);
     return (
@@ -213,17 +334,15 @@ export function Gallery({ settings, mode }: { settings: Settings; mode?: "light"
                 >
                     <div className="grid min-w-0 max-w-lg flex-[1_1_21rem] gap-4">
                         <Lighting />
+                        <Fan settings={settings} />
                         <Panel title="Toggles" slug="toggle">
-                            {["Kitchen lights", "Hallway fan"].map((name, index) => (
-                                <div className="flex items-center justify-between gap-2" key={name}>
-                                    {name}
-                                    <DeviceSwitch name={name} settings={settings} initial={index === 0} />
-                                </div>
-                            ))}
+                            <ToggleRow name="Kitchen lights" settings={settings} initial={true} />
+                            <ToggleRow name="Hallway fan" settings={settings} initial={false} />
                         </Panel>
                     </div>
                     <div className="grid min-w-0 max-w-lg flex-[1_1_21rem] gap-4">
                         <Camera />
+                        <Curtain settings={settings} />
                         <Forecast />
                     </div>
                 </section>

@@ -3,6 +3,19 @@ import type { EntityId } from "@/types/entity-types";
 
 // The mock has its own entity, independent of the IDs generated from a real Home Assistant instance.
 export const entityId = "placeholder.placeholder" as EntityId;
+export const fanId = "fan.living_room" as EntityId;
+export const coverId = "cover.living_room" as EntityId;
+const devices = new Map<string, HAEntityState>([
+    [
+        fanId,
+        {
+            entity_id: fanId,
+            state: "on",
+            attributes: { friendly_name: "Ceiling fan", supported_features: 51, percentage: 42, oscillating: false },
+        },
+    ],
+    [coverId, { entity_id: coverId, state: "open", attributes: { supported_features: 15, current_position: 55 } }],
+]);
 type StateListener = (state: HAEntityState) => void;
 type ServiceCall = { domain: string; service: string; entity_id: string };
 
@@ -38,6 +51,11 @@ export const mockEntity = {
         };
     },
     setState: (state: "on" | "off") => publish(state),
+    updateDevice(entity_id: string, state: string, attributes: HAEntityState["attributes"]) {
+        const next = { entity_id, state, attributes };
+        devices.set(entity_id, next);
+        for (const listener of stateListeners.get(entity_id) ?? []) listener(next);
+    },
     reset: () => publish("on", []),
 };
 
@@ -48,7 +66,7 @@ export const haWebSocket = {
         const forecast = [{ datetime: "2026-01-01", condition: ++forecastRequests === 1 ? "sunny" : "rainy" }];
         return { response: { [data.entity_id]: { forecast } } };
     },
-    getState: async (id: string) => (id === entityId ? entity : null),
+    getState: async (id: string) => (id === entityId ? entity : (devices.get(id) ?? null)),
     addStateListener(id: string, listener: StateListener) {
         const listeners = stateListeners.get(id) ?? new Set<StateListener>();
         listeners.add(listener);
@@ -58,6 +76,11 @@ export const haWebSocket = {
         stateListeners.get(id)?.delete(listener);
     },
     async callService(domain: string, service: string, data: { entity_id: string }) {
+        if (devices.has(data.entity_id)) {
+            snapshot = { ...snapshot, calls: [...snapshot.calls, { domain, service, ...data }] };
+            for (const listener of viewListeners) listener();
+            return;
+        }
         if (data.entity_id !== entityId) throw new Error(`Unknown mock entity: ${data.entity_id}`);
         const state = service === "toggle" ? (entity.state === "on" ? "off" : "on") : entity.state;
         publish(state, [...snapshot.calls, { domain, service, entity_id: data.entity_id }]);

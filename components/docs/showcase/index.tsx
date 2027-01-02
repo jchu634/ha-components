@@ -85,7 +85,7 @@ function Setup({ settings }: { settings: Settings }) {
                         </Link>{" "}
                         in your project, then install the previewed components.
                     </p>
-                    <CopyCommand command="pnpm dlx shadcn@latest add @ha-components/light @ha-components/toggle @ha-components/camera @ha-components/weather" />
+                    <CopyCommand command="pnpm dlx shadcn@latest add @ha-components/light @ha-components/fan @ha-components/curtain @ha-components/toggle @ha-components/camera @ha-components/weather" />
                 </div>
             </DialogContent>
         </Dialog>
