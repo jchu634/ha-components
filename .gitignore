@@ -71,3 +71,6 @@ data.json
 .venv
 
 .env
+
+# Zed Settings
+/.zed/
