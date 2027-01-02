@@ -192,7 +192,7 @@ function LightAccordion({ power, children }: { power: React.ReactNode; children:
                 id={id}
                 inert={!expanded}
                 className={cn(
-                    "grid overflow-hidden transition-[grid-template-columns] duration-200 motion-reduce:transition-none",
+                    "-my-4 grid overflow-hidden py-4 transition-[grid-template-columns] duration-200 motion-reduce:transition-none",
                     expanded ? "grid-cols-[1fr]" : "grid-cols-[0fr]",
                 )}
             >
